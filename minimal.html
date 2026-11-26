@@ -142,9 +142,17 @@ header{
   border-bottom:1px solid var(--border);
   background:var(--header-bg);
   opacity:0;transform:translateY(-16px);
-  transition:opacity .8s var(--ease), transform .8s var(--ease), background .35s var(--ease);
+  transition:opacity .8s var(--ease), transform .8s var(--ease), background .35s var(--ease), padding .35s var(--ease), box-shadow .35s var(--ease), border-color .35s var(--ease);
 }
 header.ready{opacity:1;transform:translateY(0)}
+header.scrolled{
+  padding:15px clamp(20px,5vw,64px);
+  box-shadow:0 12px 36px rgba(0,0,0,0.35);
+  border-bottom-color:var(--border-focus);
+}
+[data-theme="light"] header.scrolled{
+  box-shadow:0 10px 30px rgba(0,0,0,0.06);
+}
 .brand{display:flex;align-items:center;gap:14px}
 .brand img{height:24px;filter:var(--logo-filter);transition:filter .35s var(--ease)}
 .status-pill{
@@ -159,8 +167,27 @@ header.ready{opacity:1;transform:translateY(0)}
 
 .header-right{display:flex;align-items:center;gap:24px}
 header nav{display:flex;gap:28px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-family:var(--mono)}
-header nav a{color:var(--dim);transition:color .3s;display:inline-block}
-header nav a:hover{color:var(--fg)}
+header nav a{
+  color:var(--dim);
+  transition:color .25s var(--ease);
+  display:inline-block;
+  position:relative;
+  padding:4px 0;
+}
+header nav a::after{
+  content:"";
+  position:absolute;bottom:-2px;left:0;right:0;height:1px;
+  background:var(--accent);
+  box-shadow:0 0 8px var(--accent);
+  transform:scaleX(0);
+  transform-origin:right;
+  transition:transform .3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+header nav a:hover::after, header nav a.active::after{
+  transform:scaleX(1);
+  transform-origin:left;
+}
+header nav a:hover, header nav a.active{color:var(--fg)}
 
 /* Minimalist Theme Toggle Button */
 .theme-toggle{
@@ -172,22 +199,34 @@ header nav a:hover{color:var(--fg)}
   color:var(--dim);
   display:grid;place-items:center;
   cursor:pointer;
-  transition:all .25s var(--ease);
+  transition:transform .3s var(--ease), border-color .25s, color .25s, background .25s;
 }
 .theme-toggle:hover{
   color:var(--fg);
   border-color:var(--border-focus);
   transform:scale(1.08);
 }
+.theme-toggle:active{
+  transform:scale(0.92);
+}
 .theme-toggle svg{
   width:15px;height:15px;
-  transition:transform .4s var(--ease);
+  transition:transform .5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.theme-toggle:hover svg{
+  transform:rotate(30deg);
 }
 .sun-icon{display:block}
 .moon-icon{display:none}
 
 [data-theme="light"] .sun-icon{display:none}
 [data-theme="light"] .moon-icon{display:block}
+
+/* Tactile button press feedback */
+button:active, .c-tab:active, .arrow-btn:active, .contact-link:active, .copy-btn:active{
+  transform:scale(0.96) !important;
+  transition:transform .08s ease-out !important;
+}
 
 /* Hero Section */
 .hero{
@@ -196,19 +235,24 @@ header nav a:hover{color:var(--fg)}
 }
 #stars{position:absolute;inset:0;width:100%;height:100%}
 .hero-glow{
-  position:absolute;width:68vmin;height:68vmin;border-radius:50%;
-  background:radial-gradient(circle,rgba(106,168,255,0.2),rgba(40,80,180,0.05) 50%,transparent 70%);
-  filter:blur(40px);pointer-events:none;
-  animation:aurora 12s ease-in-out infinite alternate;
-}
-@keyframes aurora{
-  0%{transform:translate(-6%, -5%) scale(1)}
-  100%{transform:translate(6%, 5%) scale(1.2)}
+  position:absolute;width:72vmin;height:72vmin;border-radius:50%;
+  background:radial-gradient(circle,rgba(106,168,255,0.22),rgba(40,80,180,0.06) 50%,transparent 70%);
+  filter:blur(50px);pointer-events:none;
+  will-change:transform;
+  transition:transform 0.15s ease-out;
 }
 .hero-content{position:relative;z-index:2;max-width:960px}
 .hero-tag{
   font-family:var(--mono);font-size:11px;letter-spacing:.3em;text-transform:uppercase;
-  color:var(--accent);margin-bottom:20px;display:inline-block;opacity:.85;
+  margin-bottom:20px;display:inline-block;
+  background:linear-gradient(110deg, var(--accent) 0%, #ffffff 45%, var(--accent) 90%);
+  background-size:200% auto;
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;
+  animation:tag-shimmer 5s linear infinite;
+}
+@keyframes tag-shimmer{
+  to{background-position:200% center}
 }
 .hero h1{
   font-weight:200;font-size:clamp(46px,9.5vw,144px);letter-spacing:-.045em;line-height:0.96;
@@ -254,19 +298,22 @@ header nav a:hover{color:var(--fg)}
   position:absolute;inset:0;width:100%;height:100%;
   display:flex;flex-direction:column;justify-content:flex-end;
   padding:clamp(32px,6vw,96px);opacity:0;pointer-events:none;
-  transition:opacity .7s var(--ease), transform .7s var(--ease);
-  transform:scale(1.02);
+  transition:opacity .75s var(--ease);
 }
 .project-slide.active{
-  opacity:1;pointer-events:auto;transform:scale(1);z-index:2;
+  opacity:1;pointer-events:auto;z-index:2;
 }
 
-/* Background Media */
+/* Background Media with Cinematic Scale-Punch on Slide Change */
 .slide-bg{
   position:absolute;inset:-4%;width:108%;height:108%;
   object-fit:cover;filter:brightness(0.65) contrast(1.1);
-  transition:transform 1.2s var(--ease), filter .8s;
-  will-change:transform;
+  transform:scale(1.05);
+  transition:transform 1.8s var(--ease), filter .8s, opacity .75s;
+  will-change:transform, filter;
+}
+.project-slide.active .slide-bg{
+  transform:scale(1);
 }
 .project-slide:hover .slide-bg{filter:brightness(0.78) contrast(1.15)}
 
@@ -286,8 +333,20 @@ header nav a:hover{color:var(--fg)}
 .hud-box{
   position:absolute;border:1px solid rgba(106,168,255,0.6);
   box-shadow:0 0 24px rgba(106,168,255,0.18);
-  display:flex;flex-direction:column;justify-content:space-between;padding:10px;
+  display:flex;flex-direction:column;justify-content:space-between;padding:12px;
   animation:hud-float 6s ease-in-out infinite alternate;
+  overflow:hidden;
+}
+.hud-scanline{
+  position:absolute;left:0;right:0;height:1px;
+  background:linear-gradient(90deg, transparent, var(--accent), transparent);
+  box-shadow:0 0 6px var(--accent);
+  opacity:0.65;pointer-events:none;
+  animation:hud-scan 3.6s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+}
+@keyframes hud-scan{
+  0%{top:0%}
+  100%{top:100%}
 }
 [data-theme="light"] .hud-box{
   border-color:rgba(37,99,235,0.45);
@@ -605,6 +664,8 @@ header nav a:hover{color:var(--fg)}
   padding:clamp(60px,10vw,120px) 0;
   border-top:1px solid var(--border);
   overflow:hidden;position:relative;background:var(--bg);
+  -webkit-mask-image:linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  mask-image:linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
 }
 .partners-header{
   text-align:center;font-family:var(--mono);font-size:11px;letter-spacing:.3em;
@@ -742,12 +803,24 @@ header nav a:hover{color:var(--fg)}
   letter-spacing:.12em;
 }
 .terminal-status-dot{
+  position:relative;
   width:6px;
   height:6px;
   border-radius:50%;
   background:var(--accent);
   box-shadow:0 0 8px var(--accent);
-  animation:pulse-dot 2s infinite;
+}
+.terminal-status-dot::before{
+  content:"";
+  position:absolute;
+  inset:-3px;
+  border-radius:50%;
+  border:1px solid var(--accent);
+  animation:radar-ping 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@keyframes radar-ping{
+  0%{transform:scale(0.6);opacity:0.9}
+  100%{transform:scale(2.5);opacity:0}
 }
 
 .email-box{
@@ -1525,11 +1598,19 @@ function resizeCanvas() {
 resizeCanvas();
 window.addEventListener('resize', resizeCanvas);
 
+const heroGlow = document.querySelector('.hero-glow');
+let glowTargetX = 0, glowTargetY = 0, currentGlowX = 0, currentGlowY = 0;
+
 window.addEventListener('mousemove', e => {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   const rect = canvas.getBoundingClientRect();
   pointer.x = (e.clientX - rect.left) * dpr;
   pointer.y = (e.clientY - rect.top) * dpr;
+
+  if (canvas && e.clientY < canvas.offsetHeight + 100) {
+    glowTargetX = (e.clientX - window.innerWidth / 2) * 0.16;
+    glowTargetY = (e.clientY - window.innerHeight / 2) * 0.16;
+  }
 });
 
 // Trigger intro emblem label
@@ -1539,6 +1620,13 @@ setTimeout(() => {
 
 (function animateStars(now) {
   ctx.clearRect(0, 0, W, H);
+
+  // Responsive mouse-reactive volumetric aurora
+  currentGlowX += (glowTargetX - currentGlowX) * 0.045;
+  currentGlowY += (glowTargetY - currentGlowY) * 0.045;
+  if (heroGlow) {
+    heroGlow.style.transform = `translate(${currentGlowX}px, ${currentGlowY}px)`;
+  }
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   const elapsed = now - introStartTime;
   const linkDist = 130 * dpr;
@@ -1795,6 +1883,9 @@ if (themeToggle) {
   updateThemeUI();
 
   themeToggle.addEventListener('click', () => {
+    themeToggle.style.transform = 'scale(0.85) rotate(180deg)';
+    setTimeout(() => { themeToggle.style.transform = ''; }, 300);
+
     const isLight = document.documentElement.getAttribute('data-theme') === 'light';
     if (isLight) {
       document.documentElement.removeAttribute('data-theme');
@@ -1806,6 +1897,16 @@ if (themeToggle) {
     updateThemeUI();
   });
 }
+
+// Dynamic HUD Scanlines
+document.querySelectorAll('.hud-box').forEach(box => {
+  if (!box.querySelector('.hud-scanline')) {
+    const scan = document.createElement('div');
+    scan.className = 'hud-scanline';
+    scan.setAttribute('aria-hidden', 'true');
+    box.appendChild(scan);
+  }
+});
 </script>
 
 <!-- Lenis Smooth Scroll Engine -->
@@ -1864,6 +1965,44 @@ window.addEventListener('scroll', updateParallax, { passive: true });
 if (lenisInstance) {
   lenisInstance.on('scroll', updateParallax);
 }
+
+// Nav ScrollSpy & Scrolled Header Compression
+const spySections = document.querySelectorAll('section[id]');
+const spyNavLinks = document.querySelectorAll('header nav a');
+function updateNavScrollSpy() {
+  const scrollY = window.scrollY;
+  if (mainHeader) {
+    if (scrollY > 60) {
+      mainHeader.classList.add('scrolled');
+    } else {
+      mainHeader.classList.remove('scrolled');
+    }
+  }
+
+  let activeId = '';
+  const triggerPoint = scrollY + window.innerHeight * 0.35;
+  spySections.forEach(sec => {
+    const top = sec.offsetTop;
+    const height = sec.offsetHeight;
+    if (triggerPoint >= top && triggerPoint < top + height) {
+      activeId = sec.getAttribute('id');
+    }
+  });
+
+  spyNavLinks.forEach(link => {
+    const href = link.getAttribute('href');
+    if (href === `#${activeId}`) {
+      link.classList.add('active');
+    } else {
+      link.classList.remove('active');
+    }
+  });
+}
+window.addEventListener('scroll', updateNavScrollSpy, { passive: true });
+if (lenisInstance) {
+  lenisInstance.on('scroll', updateNavScrollSpy);
+}
+updateNavScrollSpy();
 </script>
 </body>
 </html>
