@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="StelloLabs - AI Designed Around People. We build human-centered AI solutions including Generative AI, Computer Vision, Bioinformatics, and more.">
+    <meta name="keywords"
+        content="AI, Artificial Intelligence, Machine Learning, Computer Vision, Bioinformatics, Agentic AI, StelloLabs">
+    <meta name="author" content="StelloLabs">
+
+    <title>StelloLabs | AI Designed Around People</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="refresh.css">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="logo.png">
+</head>
+
+<body>
+    <a class="skip-link" href="#services">Skip to content</a>
+    <!-- Header -->
+    <header class="header" id="header">
+        <nav class="nav container">
+            <a href="#" class="nav-logo">
+                <img src="logo.png" alt="StelloLabs Logo" class="logo-img">
+                <span class="logo-text">StelloLabs</span>
+            </a>
+
+            <ul class="nav-menu" id="nav-menu">
+                <li class="nav-item">
+                    <a href="#services" class="nav-link">Services</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#about" class="nav-link">About</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#products" class="nav-link">Products</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#testimonials" class="nav-link">Stories</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#contact" class="nav-link nav-link-cta">Contact</a>
+                </li>
+            </ul>
+
+            <!-- Theme Toggle -->
+            <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+                <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="5" />
+                    <path
+                        d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+                </svg>
+                <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                </svg>
+            </button>
+
+            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-controls="nav-menu" aria-expanded="false">
+                <span class="hamburger"></span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="badge-dot"></span>
+                    Your ideas. Our engineering.
+                </div>
+                <h1 class="hero-title">
+                    AI Designed Around <span class="gradient-text">People</span>
+                </h1>
+                <p class="hero-subtitle">
+                    We turn complex challenges into intuitive AI solutions. From computer vision to everyday applications, we build technology that works for people.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#services" class="btn btn-primary">
+                        <span>Explore Services</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
+                    </a>
+                    <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+                </div>
+                <div class="hero-clients">
+                    <span class="clients-label">Intelligent systems. Thoughtful experiences.</span>
+                    <div class="clients-logos">
+                        <div class="client-logo">Enterprise</div>
+                        <div class="client-logo">Healthcare</div>
+                        <div class="client-logo">Startups</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual work-composition"><div class="composition-orbit" aria-hidden="true"></div>
+                <div class="work-caption"><span class="badge-dot"></span> Ideas into working products <span>STELLOLABS / SELECTED WORK</span></div>
+                <a href="#vision-project-title" class="inspection-preview" aria-label="Explore our textile defect detection project">
+                    <div class="inspection-toolbar"><span>Visual inspection</span><span>Illustrative concept</span></div>
+                    <div class="fabric-illustration" aria-hidden="true"><span class="inspection-sweep"></span><span class="fabric-flaw"></span><span class="detection-box"><span>Potential defect</span></span><span class="scan-cross cross-one">+</span><span class="scan-cross cross-two">+</span></div>
+                    <div class="inspection-caption"><div><small>COMPUTER VISION</small><strong>Details make the difference.</strong></div><span aria-hidden="true">↗</span></div>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section - Immersive Design -->
+    <section class="services-immersive" id="services">
+        <!-- Spotlight Glow (follows mouse) -->
+        <div class="spotlight-glow" id="spotlight-glow"></div>
+
+        <div class="container">
+            <div class="section-header section-header-dark">
+                <span class="section-tag">What We Do</span>
+                <h2 class="section-title">Enterprise AI <span class="gradient-text">Solutions</span></h2>
+                <p class="section-subtitle">
+                    From concept to deployment, we build AI systems that transform businesses
+                </p>
+            </div>
+
+            <div class="services-showcase">
+                <article class="solution-card">
+                    <div class="solution-image"><img src="images/generative-ai.png" alt="" loading="lazy" width="1024" height="1024"><span>01</span></div>
+                    <div class="solution-copy"><span class="detail-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z"/></svg></span><h3>Generative & Agentic AI</h3><p>Turn information into useful answers and connected workflows.</p><a href="#contact">Discuss your use case <span aria-hidden="true">↗</span></a></div>
+                </article>
+                <article class="solution-card">
+                    <div class="solution-image"><img src="images/computer-vision.png" alt="" loading="lazy" width="1024" height="1024"><span>02</span></div>
+                    <div class="solution-copy"><span class="detail-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V3h5m8 0h5v5M3 16v5h5m8 0h5v-5"/><circle cx="12" cy="12" r="4"/></svg></span><h3>Computer Vision</h3><p>Bring visual understanding to inspection and quality control.</p><a href="#vision-project-title">Explore our textile project <span aria-hidden="true">↗</span></a></div>
+                </article>
+                <article class="solution-card">
+                    <div class="solution-image"><img src="images/bioinformatics.png" alt="" loading="lazy" width="1024" height="1024"><span>03</span></div>
+                    <div class="solution-copy"><span class="detail-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3c0 8 10 10 10 18M17 3c0 8-10 10-10 18M8 6h8M9 10h6M9 14h6M8 18h8"/></svg></span><h3>Bioinformatics</h3><p>Make complex biological data easier to explore and understand.</p><a href="#contact">Discuss your use case <span aria-hidden="true">↗</span></a></div>
+                </article>
+                <article class="solution-card">
+                    <div class="solution-image"><img src="images/custom-ai.png" alt="" loading="lazy" width="1024" height="1024"><span>04</span></div>
+                    <div class="solution-copy"><span class="detail-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"/></svg></span><h3>Custom AI Solutions</h3><p>Build an application around the way your team actually works.</p><a href="#products">Explore our products <span aria-hidden="true">↗</span></a></div>
+                </article>
+            </div>
+
+            <article class="vision-project" aria-labelledby="vision-project-title">
+                <figure class="project-illustration"><div class="fabric-illustration" aria-hidden="true"><span class="inspection-sweep"></span><span class="fabric-flaw"></span><span class="detection-box"><span>Potential defect</span></span></div><figcaption>Inspection illustration · not a project screenshot</figcaption></figure>
+                <div>
+                    <div class="vision-project-label"><span class="vision-project-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/><path d="M5 12s2.5-4 7-4 7 4 7 4-2.5 4-7 4-7-4-7-4Z"/><circle cx="12" cy="12" r="2"/></svg></span><span>Computer Vision <span class="vision-label-detail">/ Project Experience</span></span></div>
+                    <h3 id="vision-project-title">Textile Defect Detection</h3>
+                    <p>We built a computer vision project to detect defects in cloth, applying AI to a practical manufacturing quality challenge.</p>
+                    <ul class="vision-tags" aria-label="Project categories"><li>Textiles</li><li>Defect detection</li><li>Manufacturing</li></ul>
+                </div>
+                <div class="vision-project-context">
+                    <h4>Visual inspection for manufacturing</h4>
+                    <p>This experience provides a foundation for exploring product and packaging inspection, with detection criteria and validation tailored to each production process.</p>
+                    <a href="#contact" class="btn btn-primary"><span>Discuss a similar project</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+                </div>
+            </article>
+            <div class="delivery-path" aria-labelledby="delivery-title"><div class="delivery-heading"><span class="section-tag">From idea to application</span><h3 id="delivery-title">A clear path forward.</h3></div><ol class="delivery-steps"><li><span class="delivery-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5M8 11h6m-3-3v6"/></svg></span><span class="delivery-step-number">01</span><h4>Define</h4><p>Agree on the problem and what success looks like.</p></li><li><span class="delivery-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"/></svg></span><span class="delivery-step-number">02</span><h4>Build</h4><p>Create the experience, data flow, and AI solution.</p></li><li><span class="delivery-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6l1 2h4v15H4V6h4l1-2Z"/><path d="m8 13 3 3 5-6"/></svg></span><span class="delivery-step-number">03</span><h4>Validate</h4><p>Test against real examples and review the results.</p></li><li><span class="delivery-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5 8a8 8 0 0 1 13-3l2 3M4 16l2 3a8 8 0 0 0 13-3"/></svg></span><span class="delivery-step-number">04</span><h4>Refine</h4><p>Use feedback to improve the next iteration.</p></li></ol></div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <!-- Trust Animation Background -->
+        <div class="trust-bg-animation">
+            <!-- Animated Shield -->
+            <svg class="trust-icon trust-shield" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                    d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z">
+                    <animate attributeName="opacity" values="0.3;0.6;0.3" dur="3s" repeatCount="indefinite" />
+                </path>
+            </svg>
+
+            <!-- Animated Checkmark Circle -->
+            <svg class="trust-icon trust-check" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                    d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z">
+                    <animate attributeName="opacity" values="0.2;0.5;0.2" dur="4s" repeatCount="indefinite" />
+                </path>
+            </svg>
+
+            <!-- Animated Lock -->
+            <svg class="trust-icon trust-lock" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                    d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z">
+                    <animate attributeName="opacity" values="0.25;0.55;0.25" dur="3.5s" repeatCount="indefinite" />
+                </path>
+            </svg>
+
+            <!-- Animated Handshake -->
+            <svg class="trust-icon trust-handshake" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                    d="M11 6H14L17.29 2.7a1 1 0 0 1 1.41 0l2.59 2.59a1 1 0 0 1 0 1.41L18 10H15L12.71 12.29a1 1 0 0 1-1.41 0L8.59 9.59a1 1 0 0 1 0-1.41L11 6zM14.5 17L11 20.5a1.5 1.5 0 0 1-2.12 0l-5.66-5.66a1.5 1.5 0 0 1 0-2.12L6.5 9.5 10 13l4.5 4z M12.5 6.5l1 1-3 3-1-1 3-3z">
+                    <animate attributeName="opacity" values="0.2;0.45;0.2" dur="2.5s" repeatCount="indefinite" />
+                </path>
+            </svg>
+
+            <!-- Animated Star -->
+            <svg class="trust-icon trust-star" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z">
+                    <animate attributeName="opacity" values="0.3;0.6;0.3" dur="2s" repeatCount="indefinite" />
+                </path>
+            </svg>
+
+            <!-- Pulsing Rings -->
+            <div class="pulse-ring ring-1"></div>
+            <div class="pulse-ring ring-2"></div>
+        </div>
+
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-number" data-count="50">50+</span>
+                    <span class="stat-label">Projects Delivered</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">99.9%</span>
+                    <span class="stat-label">Uptime SLA</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">5+</span>
+                    <span class="stat-label">AI Specializations</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">24/7</span>
+                    <span class="stat-label">Support Available</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trusted Partners Section -->
+    <section class="partners" id="partners">
+        <!-- Animated Logo Background -->
+        <div class="partners-bg-animation">
+            <!-- Animated Connection/Network Icon -->
+            <svg class="partner-bg-icon icon-connect" viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="6" cy="6" r="2" />
+                <circle cx="18" cy="6" r="2" />
+                <circle cx="6" cy="18" r="2" />
+                <circle cx="18" cy="18" r="2" />
+                <circle cx="12" cy="12" r="3" />
+                <line x1="8" y1="6" x2="10" y2="10" stroke="currentColor" stroke-width="1" />
+                <line x1="16" y1="6" x2="14" y2="10" stroke="currentColor" stroke-width="1" />
+                <line x1="8" y1="18" x2="10" y2="14" stroke="currentColor" stroke-width="1" />
+                <line x1="16" y1="18" x2="14" y2="14" stroke="currentColor" stroke-width="1" />
+                <animate attributeName="opacity" values="0.1;0.3;0.1" dur="4s" repeatCount="indefinite" />
+            </svg>
+
+            <!-- Globe/World Icon -->
+            <svg class="partner-bg-icon icon-globe" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                    d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z">
+                    <animate attributeName="opacity" values="0.15;0.35;0.15" dur="5s" repeatCount="indefinite" />
+                </path>
+            </svg>
+
+            <!-- Handshake/Partnership -->
+            <svg class="partner-bg-icon icon-partnership" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                    d="M16.48 10.41c-.39.39-1.04.39-1.43 0l-4.47-4.46-7.05 7.04-.66-.63 3.9-3.91-1.18-1.18-3.9 3.9a1 1 0 0 0 0 1.41l5.66 5.66a1 1 0 0 0 1.41 0l7.05-7.05-.33-.78zm2.27 3.39l-7.05 7.05a1 1 0 0 1-1.41 0L4.63 15.2l.71-.71 5.3 5.3 7.05-7.05.66.63-1.18 1.18 3.9-3.9-.71-.71-3.9 3.9a1 1 0 0 0 0 1.41c.39.39 1.02.39 1.41 0l4.48-4.48-.71-.71-3.9 3.91z">
+                    <animate attributeName="opacity" values="0.1;0.25;0.1" dur="3.5s" repeatCount="indefinite" />
+                </path>
+            </svg>
+
+            <!-- Link Chain -->
+            <svg class="partner-bg-icon icon-link" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                    d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z">
+                    <animate attributeName="opacity" values="0.12;0.28;0.12" dur="4.5s" repeatCount="indefinite" />
+                </path>
+            </svg>
+
+            <!-- Growth/Trending Up -->
+            <svg class="partner-bg-icon icon-growth" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z">
+                    <animate attributeName="opacity" values="0.1;0.3;0.1" dur="3s" repeatCount="indefinite" />
+                </path>
+            </svg>
+        </div>
+
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Our Network</span>
+                <h2 class="section-title">Trusted <span class="gradient-text">Partners</span></h2>
+                <p class="section-subtitle">
+                    Collaborating with leading organizations across the globe
+                </p>
+            </div>
+
+            <div class="partners-marquee">
+                <div class="partners-track">
+                    <!-- International Companies -->
+                    <div class="partner-logo"><img
+                            src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg"
+                            alt="Microsoft Azure"></div>
+                    <div class="partner-logo"><img
+                            src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/googlecloud/googlecloud-original.svg"
+                            alt="Google Cloud"></div>
+                    <div class="partner-logo"><img
+                            src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg"
+                            alt="AWS"></div>
+                    <div class="partner-logo"><img src="https://www.vectorlogo.zone/logos/nvidia/nvidia-icon.svg"
+                            alt="NVIDIA"></div>
+                    <!-- TheSolanaLabs -->
+                    <div class="partner-logo"><img src="images/partners/thesolanalabs-logo.png" alt="TheSolanaLabs">
+                    </div>
+                    <!-- Gellf Tech -->
+                    <div class="partner-logo"><img src="images/partners/gellf-tech-logo.png" alt="Gellf Tech"></div>
+                    <!-- NUST -->
+                    <div class="partner-logo nust-bg"><img src="images/partners/nust-logo.png" alt="NUST"></div>
+                    <!-- Importio -->
+                    <div class="partner-logo importio-bg"><img src="images/partners/importio-logo.png" alt="Importio">
+                    </div>
+                    <!-- Kalambot -->
+                    <div class="partner-logo"><img src="images/partners/kalambot-logo.png" alt="Kalambot"></div>
+                    <!-- DenseFusion -->
+                    <div class="partner-logo"><img src="images/partners/densefusion-logo.png" alt="DenseFusion"></div>
+                    <!-- Wallgram -->
+                    <div class="partner-logo"><img src="images/partners/wallgram-logo.png" alt="Wallgram"></div>
+                    <!-- SDND Co. -->
+                    <div class="partner-logo"><img src="images/partners/sdnd-co-logo.png" alt="SDND Co."></div>
+                    <!-- CMC -->
+                    <div class="partner-logo"><img src="images/partners/cmc-logo.png" alt="CMC"></div>
+                    <!-- AvionAI -->
+                    <div class="partner-logo"><img src="images/partners/avionai-logo.png" alt="AvionAI"></div>
+                    <!-- Duplicate for seamless loop -->
+                    <div class="partner-logo"><img
+                            src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg"
+                            alt="Microsoft Azure"></div>
+                    <div class="partner-logo"><img
+                            src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/googlecloud/googlecloud-original.svg"
+                            alt="Google Cloud"></div>
+                    <div class="partner-logo"><img
+                            src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg"
+                            alt="AWS"></div>
+                    <div class="partner-logo"><img src="https://www.vectorlogo.zone/logos/nvidia/nvidia-icon.svg"
+                            alt="NVIDIA"></div>
+                    <div class="partner-logo"><img src="images/partners/thesolanalabs-logo.png" alt="TheSolanaLabs">
+                    </div>
+                    <div class="partner-logo"><img src="images/partners/gellf-tech-logo.png" alt="Gellf Tech">
+                    </div>
+                    <div class="partner-logo nust-bg"><img src="images/partners/nust-logo.png" alt="NUST">
+                    </div>
+                    <div class="partner-logo importio-bg"><img src="images/partners/importio-logo.png" alt="Importio">
+                    </div>
+                    <div class="partner-logo"><img src="images/partners/kalambot-logo.png" alt="Kalambot">
+                    </div>
+                    <div class="partner-logo"><img src="images/partners/densefusion-logo.png" alt="DenseFusion">
+                    </div>
+                    <div class="partner-logo"><img src="images/partners/wallgram-logo.png" alt="Wallgram">
+                    </div>
+                    <div class="partner-logo"><img src="images/partners/sdnd-co-logo.png" alt="SDND Co.">
+                    </div>
+                    <div class="partner-logo"><img src="images/partners/cmc-logo.png" alt="CMC">
+                    </div>
+                    <div class="partner-logo"><img src="images/partners/avionai-logo.png" alt="AvionAI">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <!-- Animated Background Elements -->
+        <div class="about-bg-animation">
+            <!-- Brain Icon -->
+            <svg class="about-bg-icon brain-1" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                    d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"
+                    opacity="0.1">
+                    <animate attributeName="opacity" values="0.05;0.15;0.05" dur="4s" repeatCount="indefinite" />
+                </path>
+            </svg>
+            <svg class="about-bg-icon brain-2" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                    d="M13 9h-2V7h2m0 10h-2v-6h2m-1-9A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2z"
+                    opacity="0.1">
+                    <animate attributeName="opacity" values="0.08;0.18;0.08" dur="5s" repeatCount="indefinite" />
+                </path>
+            </svg>
+            <!-- Lightbulb Icon -->
+            <svg class="about-bg-icon lightbulb-1" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                    d="M12 2C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7zm2 15H10v-1h4v1zm0-2H10v-1h4v1zm-3-5V7h2v3h3l-4 4-4-4h3z"
+                    opacity="0.1">
+                    <animate attributeName="opacity" values="0.06;0.14;0.06" dur="3.5s" repeatCount="indefinite" />
+                </path>
+            </svg>
+            <!-- Gear Icons -->
+            <svg class="about-bg-icon gear-1" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                    d="M12 10c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm7-7H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.11 0 2-.9 2-2V5c0-1.1-.89-2-2-2zm-1.75 9c0 .23-.02.46-.05.68l1.48 1.16c.13.11.17.3.08.45l-1.4 2.42c-.09.15-.27.21-.43.15l-1.74-.7c-.36.28-.76.51-1.18.69l-.26 1.85c-.03.17-.18.3-.35.3h-2.8c-.17 0-.32-.13-.35-.29l-.26-1.85c-.43-.18-.82-.41-1.18-.69l-1.74.7c-.16.06-.34 0-.43-.15l-1.4-2.42c-.09-.15-.05-.34.08-.45l1.48-1.16c-.03-.23-.05-.46-.05-.69 0-.23.02-.46.05-.68l-1.48-1.16c-.13-.11-.17-.3-.08-.45l1.4-2.42c.09-.15.27-.21.43-.15l1.74.7c.36-.28.76-.51 1.18-.69l.26-1.85c.03-.17.18-.3.35-.3h2.8c.17 0 .32.13.35.29l.26 1.85c.43.18.82.41 1.18.69l1.74-.7c.16-.06.34 0 .43.15l1.4 2.42c.09.15.05.34-.08.45l-1.48 1.16c.03.23.05.46.05.69z"
+                    opacity="0.08">
+                    <animateTransform attributeName="transform" type="rotate" from="0 12 12" to="360 12 12" dur="20s"
+                        repeatCount="indefinite" />
+                </path>
+            </svg>
+            <svg class="about-bg-icon gear-2" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                    d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"
+                    opacity="0.06">
+                    <animateTransform attributeName="transform" type="rotate" from="360 12 12" to="0 12 12" dur="25s"
+                        repeatCount="indefinite" />
+                </path>
+            </svg>
+            <!-- Circuit Pattern -->
+            <svg class="about-bg-icon circuit-1" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                    d="M7 2v2h1V3h6v1h1V2h-8m9 10c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2m0 3c-.6 0-1-.4-1-1s.4-1 1-1 1 .4 1 1-.4 1-1 1M8 11c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2m0 3c-.6 0-1-.4-1-1s.4-1 1-1 1 .4 1 1-.4 1-1 1m4-9c-3.3 0-6 2.7-6 6 0 1 .2 1.9.6 2.7L2 18.3l1.4 1.4 4.6-4.6c.8.4 1.7.6 2.7.6h1.3l4.6 4.6 1.4-1.4-4.6-4.6c.4-.8.6-1.7.6-2.7 0-3.3-2.7-6-6-6m0 10c-2.2 0-4-1.8-4-4s1.8-4 4-4 4 1.8 4 4-1.8 4-4 4z"
+                    opacity="0.08">
+                    <animate attributeName="opacity" values="0.05;0.12;0.05" dur="6s" repeatCount="indefinite" />
+                </path>
+            </svg>
+        </div>
+
+        <!-- Gradient Mesh Overlay -->
+        <div class="about-gradient-mesh"></div>
+
+        <!-- Animated Particles -->
+        <div class="about-particles">
+            <div class="about-particle"></div>
+            <div class="about-particle"></div>
+            <div class="about-particle"></div>
+            <div class="about-particle"></div>
+            <div class="about-particle"></div>
+        </div>
+
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Who We Are</span>
+                <h2 class="section-title">Building AI That <span class="gradient-text">Feels Natural</span></h2>
+            </div>
+
+            <!-- About Carousel -->
+            <div class="about-carousel" id="about-carousel">
+                <div class="carousel-track">
+                    <!-- Slide 1: Mission -->
+                    <div class="carousel-slide active">
+                        <div class="slide-image">
+                            <img src="images/about/mission.png" alt="AI Mission - Human and Robot Connection">
+                        </div>
+                        <div class="slide-content">
+                            <div class="slide-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <path d="M12 16v-4M12 8h.01" />
+                                </svg>
+                            </div>
+                            <h3>Our Mission</h3>
+                            <p class="slide-text">AI should adapt to people — not the other way around. We build
+                                technology
+                                that understands you.</p>
+                        </div>
+                    </div>
+
+                    <!-- Slide 2: Trust -->
+                    <div class="carousel-slide">
+                        <div class="slide-image">
+                            <img src="images/about/security.png" alt="Enterprise Security Shield">
+                        </div>
+                        <div class="slide-content">
+                            <div class="slide-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                                </svg>
+                            </div>
+                            <h3>Enterprise-Grade Security</h3>
+                            <p class="slide-text">Bank-level encryption. HIPAA-ready infrastructure. Your data stays
+                                yours —
+                                always.</p>
+                        </div>
+                    </div>
+
+                    <!-- Slide 3: Experience -->
+                    <div class="carousel-slide">
+                        <div class="slide-image">
+                            <img src="images/about/performance.png" alt="Lightning Fast AI Performance">
+                        </div>
+                        <div class="slide-content">
+                            <div class="slide-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                                </svg>
+                            </div>
+                            <h3>Lightning Performance</h3>
+                            <p class="slide-text">Real-time AI responses. Sub-second latency. Built for scale from day
+                                one.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Slide 4: Expertise -->
+                    <div class="carousel-slide">
+                        <div class="slide-image">
+                            <img src="images/about/expertise.png" alt="Expert AI Team Collaboration">
+                        </div>
+                        <div class="slide-content">
+                            <div class="slide-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                                    <polyline points="22 4 12 14.01 9 11.01" />
+                                </svg>
+                            </div>
+                            <h3>Proven Expertise</h3>
+                            <p class="slide-text">50+ projects delivered. 5 AI specializations. Trusted by enterprises
+                                worldwide.</p>
+                        </div>
+                    </div>
+
+                    <!-- Slide 5: Approach -->
+                    <div class="carousel-slide">
+                        <div class="slide-image">
+                            <img src="images/about/human-design.png" alt="Human-Centered Design Approach">
+                        </div>
+                        <div class="slide-content">
+                            <div class="slide-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                                    <circle cx="9" cy="7" r="4" />
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+                                </svg>
+                            </div>
+                            <h3>Human-First Design</h3>
+                            <p class="slide-text">Every solution starts with people. Intuitive interfaces. Meaningful
+                                interactions. Real impact.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Carousel Navigation -->
+                <div class="carousel-nav">
+                    <button class="carousel-btn prev" aria-label="Previous slide">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M15 18l-6-6 6-6" />
+                        </svg>
+                    </button>
+                    <div class="carousel-dots">
+                        <button class="dot active" data-slide="0" aria-label="Show slide 1"></button>
+                        <button class="dot" data-slide="1" aria-label="Show slide 2"></button>
+                        <button class="dot" data-slide="2" aria-label="Show slide 3"></button>
+                        <button class="dot" data-slide="3" aria-label="Show slide 4"></button>
+                        <button class="dot" data-slide="4" aria-label="Show slide 5"></button>
+                    </div>
+                    <button class="carousel-btn next" aria-label="Next slide">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 18l6-6-6-6" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Supporting app portfolio -->
+    <section class="app-portfolio" id="products" aria-labelledby="app-portfolio-title">
+        <div class="container">
+            <div class="app-portfolio-heading"><h2 id="app-portfolio-title">Also built at StelloLabs</h2><p>A few of our consumer applications.</p></div>
+            <div class="app-portfolio-grid">
+                <article class="app-portfolio-item"><span class="app-symbol health" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6V3Z"/></svg></span><div class="app-portfolio-label"><h3>AI Doctor</h3><span>Coming soon</span></div><p>A personal health companion for guidance and insights.</p></article>
+                <article class="app-portfolio-item"><span class="app-symbol driving" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 2-5h10l2 5M4 9h16v9H4zM6 18v2m12-2v2M7 13h1m8 0h1"/></svg></span><div class="app-portfolio-label"><h3>DMV Practice Test CA</h3></div><p>Practice tests and flashcards for California’s written driving test.</p></article>
+                <article class="app-portfolio-item"><span class="app-symbol games" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8v5a4 4 0 0 1-8 0V3Zm0 2H4v3a4 4 0 0 0 5 4m7-7h4v3a4 4 0 0 1-5 4M12 12v7m-4 2h8m-7-2h6"/></svg></span><div class="app-portfolio-label"><h3>Skorer</h3></div><p>A simple scorekeeper for games with friends.</p></article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <!-- Animated Background -->
+        <div class="testimonials-bg-animation">
+            <!-- Quote marks floating -->
+            <svg class="testimonial-bg-icon quote-1" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z" />
+                <animate attributeName="opacity" values="0.05;0.12;0.05" dur="4s" repeatCount="indefinite" />
+            </svg>
+            <svg class="testimonial-bg-icon quote-2" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z" />
+                <animate attributeName="opacity" values="0.08;0.15;0.08" dur="5s" repeatCount="indefinite" />
+            </svg>
+            <!-- Heart/Love icons -->
+            <svg class="testimonial-bg-icon heart-1" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                    d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                <animate attributeName="opacity" values="0.06;0.14;0.06" dur="3s" repeatCount="indefinite" />
+            </svg>
+            <!-- Star icon -->
+            <svg class="testimonial-bg-icon star-bg" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                <animate attributeName="opacity" values="0.04;0.1;0.04" dur="6s" repeatCount="indefinite" />
+            </svg>
+        </div>
+
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Client Stories</span>
+                <h2 class="section-title">Trusted by <span class="gradient-text">Visionaries</span></h2>
+                <p class="section-subtitle">
+                    Hear from the leaders who are transforming their industries with StelloLabs AI
+                </p>
+            </div>
+
+            <div class="testimonials-grid">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-quote-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M14.017 21L14.017 18C14.017 16.8954 14.9124 16 16.017 16H19.017C19.5693 16 20.017 15.5523 20.017 15V9C20.017 8.44772 19.5693 8 19.017 8H15.017C14.4647 8 14.017 7.55228 14.017 7V3H19.017C20.6739 3 22.017 4.34315 22.017 6V15C22.017 18.3137 19.3307 21 16.017 21H14.017ZM5.0166 21L5.0166 18C5.0166 16.8954 5.91203 16 7.0166 16H10.0166C10.5689 16 11.0166 15.5523 11.0166 15V9C11.0166 8.44772 10.5689 8 10.0166 8H6.0166C5.46432 8 5.0166 7.55228 5.0166 7V3H10.0166C11.6735 3 13.0166 4.34315 13.0166 6V15C13.0166 18.3137 10.3303 21 7.0166 21H5.0166Z" />
+                            </svg>
+                        </div>
+                        <div class="testimonial-stars">
+                            ★★★★★
+                        </div>
+                    </div>
+                    <p class="testimonial-text">
+                        "StelloLabs didn't just build us a tool; they completely revolutionized our patient triaging
+                        process. The AI Doctor prototype has already saved our staff countless hours."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <img src="https://ui-avatars.com/api/?name=Sarah+Chen&background=0D8ABC&color=fff"
+                                alt="Sarah Chen">
+                        </div>
+                        <div class="author-info">
+                            <h4 class="author-name">Sarah Chen</h4>
+                            <span class="author-role">CTO at MedLife Systems</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-quote-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M14.017 21L14.017 18C14.017 16.8954 14.9124 16 16.017 16H19.017C19.5693 16 20.017 15.5523 20.017 15V9C20.017 8.44772 19.5693 8 19.017 8H15.017C14.4647 8 14.017 7.55228 14.017 7V3H19.017C20.6739 3 22.017 4.34315 22.017 6V15C22.017 18.3137 19.3307 21 16.017 21H14.017ZM5.0166 21L5.0166 18C5.0166 16.8954 5.91203 16 7.0166 16H10.0166C10.5689 16 11.0166 15.5523 11.0166 15V9C11.0166 8.44772 10.5689 8 10.0166 8H6.0166C5.46432 8 5.0166 7.55228 5.0166 7V3H10.0166C11.6735 3 13.0166 4.34315 13.0166 6V15C13.0166 18.3137 10.3303 21 7.0166 21H5.0166Z" />
+                            </svg>
+                        </div>
+                        <div class="testimonial-stars">
+                            ★★★★★
+                        </div>
+                    </div>
+                    <p class="testimonial-text">
+                        "The level of precision in their computer vision models for our satellite imagery analysis was
+                        astounding. They achieved 98% accuracy where others failed."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <img src="https://ui-avatars.com/api/?name=James+Ross&background=4299e1&color=fff"
+                                alt="James Ross">
+                        </div>
+                        <div class="author-info">
+                            <h4 class="author-name">James Ross</h4>
+                            <span class="author-role">Director of Innovation, GeoMapping Inc.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-quote-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M14.017 21L14.017 18C14.017 16.8954 14.9124 16 16.017 16H19.017C19.5693 16 20.017 15.5523 20.017 15V9C20.017 8.44772 19.5693 8 19.017 8H15.017C14.4647 8 14.017 7.55228 14.017 7V3H19.017C20.6739 3 22.017 4.34315 22.017 6V15C22.017 18.3137 19.3307 21 16.017 21H14.017ZM5.0166 21L5.0166 18C5.0166 16.8954 5.91203 16 7.0166 16H10.0166C10.5689 16 11.0166 15.5523 11.0166 15V9C11.0166 8.44772 10.5689 8 10.0166 8H6.0166C5.46432 8 5.0166 7.55228 5.0166 7V3H10.0166C11.6735 3 13.0166 4.34315 13.0166 6V15C13.0166 18.3137 10.3303 21 7.0166 21H5.0166Z" />
+                            </svg>
+                        </div>
+                        <div class="testimonial-stars">
+                            ★★★★★
+                        </div>
+                    </div>
+                    <p class="testimonial-text">
+                        "Finally, an AI partner that understands the human side of technology. Their design-first
+                        approach made adoption across our teams seamless and enthusiastic."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <img src="https://ui-avatars.com/api/?name=Aisha+Malik&background=63b3ed&color=fff"
+                                alt="Aisha Malik">
+                        </div>
+                        <div class="author-info">
+                            <h4 class="author-name">Aisha Malik</h4>
+                            <span class="author-role">VP Product, FinTech Solutions</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="cta-title">Ready to Transform Your Business with AI?</h2>
+                <p class="cta-subtitle">Let's discuss how we can help you build intelligent solutions</p>
+                <a href="#contact" class="btn btn-primary btn-large">
+                    <span>Start a Conversation</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="tech-bg">
+            <div class="hex-grid"></div>
+        </div>
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <span class="section-tag">Get In Touch</span>
+                    <h2 class="section-title">Let's Build <span class="gradient-text">Together</span></h2>
+                    <p class="contact-text">
+                        Ready to transform your business with AI? We'd love to hear from you.
+                        Reach out to discuss your project or learn more about our services.
+                    </p>
+
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path
+                                        d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                                    <polyline points="22,6 12,13 2,6" />
+                                </svg>
+                            </div>
+                            <div class="contact-item-content">
+                                <h4>Email</h4>
+                                <a href="mailto:stellolabs@gmail.com">stellolabs@gmail.com</a>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                                    <circle cx="12" cy="10" r="3" />
+                                </svg>
+                            </div>
+                            <div class="contact-item-content">
+                                <h4>Location</h4>
+                                <span>Islamabad, Pakistan</span>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path
+                                        d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                                    <rect x="2" y="9" width="4" height="12" />
+                                    <circle cx="4" cy="4" r="2" />
+                                </svg>
+                            </div>
+                            <div class="contact-item-content">
+                                <h4>LinkedIn</h4>
+                                <a href="https://www.linkedin.com/company/stellolabs" target="_blank"
+                                    rel="noopener">StelloLabs</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form-wrapper">
+                    <form class="contact-form" id="contact-form">
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" name="name" placeholder="Your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" name="subject" placeholder="How can we help?">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="5" placeholder="Tell us about your product, defect types, current inspection process, and project goals..."
+                                required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">
+                            <span>Open Email Draft</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <line x1="22" y1="2" x2="11" y2="13" />
+                                <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                            </svg>
+                        </button>
+                        <p class="form-email-note" id="email-draft-note">This opens your email app with a draft. Review and send it there, or email <a href="mailto:stellolabs@gmail.com">stellolabs@gmail.com</a> directly.</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="#" class="footer-logo">
+                        <img src="logo.png" alt="StelloLabs" class="logo-img">
+                        <span class="logo-text">StelloLabs</span>
+                    </a>
+                    <p class="footer-tagline">AI Designed Around People</p>
+                    <p class="footer-description">Building intelligent applications that make expert support more
+                        accessible, personal, and easy to use.</p>
+                </div>
+
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Quick Links</h4>
+                        <ul>
+                            <li><a href="#services">Services</a></li>
+                            <li><a href="#about">About</a></li>
+                            <li><a href="#products">Products</a></li>
+                            <li><a href="#testimonials">Stories</a></li>
+                            <li><a href="#contact">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Services</h4>
+                        <ul>
+                            <li><a href="#services">Generative AI</a></li>
+                            <li><a href="#services">Computer Vision</a></li>
+                            <li><a href="#services">Bioinformatics</a></li>
+                            <li><a href="#services">GeoSpatial AI</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Connect</h4>
+                        <ul>
+                            <li><a href="mailto:stellolabs@gmail.com">Email Us</a></li>
+                            <li><a href="https://www.linkedin.com/company/stellolabs" target="_blank"
+                                    rel="noopener">LinkedIn</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 StelloLabs. All rights reserved.</p>
+                <div class="footer-social">
+                    <a href="https://www.linkedin.com/company/stellolabs" target="_blank" rel="noopener"
+                        aria-label="LinkedIn">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                            <rect x="2" y="9" width="4" height="12" />
+                            <circle cx="4" cy="4" r="2" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="main.js"></script>
+</body>
+
+</html>

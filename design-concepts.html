@@ -1,0 +1,1750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StelloLabs Redesign Concepts | Design Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-canvas: #090B10;
+            --surface-1: #11141D;
+            --surface-2: #181C28;
+            --surface-3: #222738;
+            --text-main: #F3F4F6;
+            --text-muted: #9CA3AF;
+            --text-dim: #64748B;
+            --accent-cyan: #06B6D4;
+            --accent-violet: #8B5CF6;
+            --accent-emerald: #10B981;
+            --accent-amber: #F59E0B;
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --border-bright: rgba(255, 255, 255, 0.16);
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-full: 9999px;
+            --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-canvas);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Top Bar */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(9, 11, 16, 0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .brand-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-badge {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(139, 92, 246, 0.2));
+            color: #38BDF8;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            padding: 4px 10px;
+            border-radius: var(--radius-full);
+        }
+
+        .brand-title {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: #FFF;
+        }
+
+        /* Direction Switcher Pills */
+        .concept-switcher {
+            display: flex;
+            background: var(--surface-1);
+            border: 1px solid var(--border-subtle);
+            padding: 4px;
+            border-radius: var(--radius-full);
+            gap: 4px;
+        }
+
+        .switch-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 8px 18px;
+            border-radius: var(--radius-full);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: inherit;
+        }
+
+        .switch-btn:hover {
+            color: #FFF;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .switch-btn.active {
+            background: linear-gradient(135deg, #2563EB, #7C3AED);
+            color: #FFF;
+            box-shadow: 0 4px 14px rgba(124, 58, 237, 0.35);
+        }
+
+        .switch-btn .indicator {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: currentColor;
+            opacity: 0.7;
+        }
+
+        /* Container */
+        .main-container {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 40px 24px 100px;
+        }
+
+        /* Header Brief */
+        .brief-header {
+            text-align: center;
+            margin-bottom: 48px;
+            padding: 32px 0 16px;
+        }
+
+        .brief-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--accent-cyan);
+            background: rgba(6, 182, 212, 0.1);
+            border: 1px solid rgba(6, 182, 212, 0.25);
+            padding: 6px 14px;
+            border-radius: var(--radius-full);
+            margin-bottom: 16px;
+        }
+
+        .brief-title {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.15;
+            margin-bottom: 16px;
+            background: linear-gradient(180deg, #FFFFFF 0%, #94A3B8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .brief-desc {
+            max-width: 680px;
+            margin: 0 auto;
+            font-size: 16px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* Concept Pane */
+        .concept-pane {
+            display: none;
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        .concept-pane.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Concept Info Header */
+        .concept-meta-card {
+            background: var(--surface-1);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 28px 32px;
+            margin-bottom: 32px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            align-items: center;
+        }
+
+        @media (max-width: 860px) {
+            .concept-meta-card {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+
+        .concept-name-tag {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .concept-headline {
+            font-size: 24px;
+            font-weight: 700;
+            color: #FFF;
+            margin-bottom: 8px;
+            letter-spacing: -0.02em;
+        }
+
+        .concept-pitch {
+            color: var(--text-muted);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .concept-traits {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .trait-box {
+            background: var(--surface-2);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 12px 16px;
+        }
+
+        .trait-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            font-family: var(--font-mono);
+            color: var(--text-dim);
+            margin-bottom: 4px;
+        }
+
+        .trait-val {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        /* Live Preview Canvas Container */
+        .preview-frame {
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-bright);
+            overflow: hidden;
+            box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.7);
+            margin-bottom: 48px;
+            position: relative;
+        }
+
+        .frame-header {
+            background: #0D1017;
+            padding: 12px 20px;
+            border-bottom: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .frame-dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .frame-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #2D3748;
+        }
+        .frame-dot.red { background: #EF4444; }
+        .frame-dot.yellow { background: #F59E0B; }
+        .frame-dot.green { background: #10B981; }
+
+        .frame-url {
+            background: #181E2B;
+            border-radius: 6px;
+            padding: 4px 16px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--text-dim);
+        }
+
+        .frame-actions {
+            font-size: 11px;
+            color: var(--text-dim);
+            font-family: var(--font-mono);
+        }
+
+        /* ==============================================================
+           THEME 1: DEEP TECH / OBSIDIAN (Cognition & Linear Style)
+           ============================================================== */
+        .theme-obsidian {
+            background: #07090E;
+            color: #E2E8F0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .obsidian-grid-bg {
+            position: absolute;
+            inset: 0;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            mask-image: radial-gradient(circle at 50% 30%, black, transparent 80%);
+            pointer-events: none;
+        }
+
+        .obsidian-glow-top {
+            position: absolute;
+            top: -120px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(14, 165, 233, 0.25) 0%, rgba(139, 92, 246, 0.15) 50%, transparent 70%);
+            filter: blur(80px);
+            pointer-events: none;
+        }
+
+        /* Obsidian Mock Nav */
+        .obsidian-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 40px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            position: relative;
+            z-index: 10;
+        }
+
+        .obsidian-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: #FFF;
+        }
+
+        .obsidian-logo-mark {
+            width: 28px;
+            height: 28px;
+            background: linear-gradient(135deg, #0284C7, #6366F1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 16px rgba(2, 132, 199, 0.5);
+        }
+
+        .obsidian-nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .obsidian-nav-links a {
+            color: #94A3B8;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .obsidian-nav-links a:hover {
+            color: #FFF;
+        }
+
+        .obsidian-cta-btn {
+            background: #FFF;
+            color: #000;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 8px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+            box-shadow: 0 2px 8px rgba(255, 255, 255, 0.1);
+        }
+
+        .obsidian-cta-btn:hover {
+            background: #F1F5F9;
+            transform: translateY(-1px);
+        }
+
+        /* Obsidian Hero */
+        .obsidian-hero {
+            padding: 70px 40px 60px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .obsidian-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            background: rgba(14, 165, 233, 0.08);
+            border: 1px solid rgba(14, 165, 233, 0.25);
+            border-radius: var(--radius-full);
+            font-size: 12px;
+            color: #38BDF8;
+            font-family: var(--font-mono);
+            margin-bottom: 24px;
+        }
+
+        .obsidian-pill-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #38BDF8;
+            box-shadow: 0 0 8px #38BDF8;
+            animation: pulseDot 2s infinite;
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.8); }
+        }
+
+        .obsidian-headline {
+            font-size: clamp(34px, 5.5vw, 64px);
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            line-height: 1.08;
+            max-width: 860px;
+            margin: 0 auto 20px;
+            color: #F8FAFC;
+        }
+
+        .obsidian-headline span {
+            background: linear-gradient(135deg, #38BDF8 0%, #818CF8 50%, #C084FC 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .obsidian-lead {
+            font-size: 17px;
+            color: #94A3B8;
+            max-width: 600px;
+            margin: 0 auto 36px;
+            line-height: 1.6;
+        }
+
+        .obsidian-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 48px;
+        }
+
+        .obsidian-btn-primary {
+            background: linear-gradient(135deg, #0284C7, #6366F1);
+            color: #FFF;
+            padding: 12px 26px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 20px rgba(99, 102, 241, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .obsidian-btn-secondary {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #E2E8F0;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        /* Obsidian Command Center Mock */
+        .obsidian-terminal-mock {
+            max-width: 880px;
+            margin: 0 auto 60px;
+            background: #0B0E17;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 16px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+            overflow: hidden;
+            text-align: left;
+        }
+
+        .terminal-header {
+            background: #111522;
+            padding: 12px 18px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .terminal-status-chips {
+            display: flex;
+            gap: 8px;
+        }
+
+        .status-chip {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2px 8px;
+            border-radius: 4px;
+            color: #94A3B8;
+        }
+
+        .status-chip.active {
+            background: rgba(16, 185, 129, 0.15);
+            color: #34D399;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .terminal-body {
+            padding: 20px 24px;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 24px;
+        }
+
+        @media (max-width: 768px) {
+            .terminal-body { grid-template-columns: 1fr; }
+        }
+
+        .terminal-left {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            line-height: 1.8;
+            color: #94A3B8;
+        }
+
+        .terminal-code-line {
+            display: flex;
+            gap: 12px;
+        }
+
+        .code-num { color: #475569; user-select: none; }
+        .code-kw { color: #C084FC; }
+        .code-fn { color: #38BDF8; }
+        .code-str { color: #34D399; }
+        .code-res { color: #E2E8F0; }
+
+        .terminal-right {
+            background: #131726;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 10px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .meter-row {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .meter-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            font-family: var(--font-mono);
+        }
+
+        .meter-bar {
+            height: 6px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .meter-fill {
+            height: 100%;
+            border-radius: 3px;
+        }
+        .fill-blue { width: 99.4%; background: linear-gradient(90deg, #38BDF8, #818CF8); }
+        .fill-green { width: 94.8%; background: linear-gradient(90deg, #34D399, #10B981); }
+        .fill-purple { width: 88.2%; background: linear-gradient(90deg, #A855F7, #EC4899); }
+
+        /* Obsidian Capabilities Grid */
+        .obsidian-grid-section {
+            padding: 20px 40px 60px;
+        }
+
+        .obsidian-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        @media (max-width: 900px) {
+            .obsidian-cards-grid { grid-template-columns: 1fr; }
+        }
+
+        .obsidian-card {
+            background: rgba(17, 21, 34, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            padding: 24px;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .obsidian-card:hover {
+            border-color: rgba(56, 189, 248, 0.4);
+            transform: translateY(-2px);
+            background: rgba(17, 21, 34, 0.95);
+        }
+
+        .obsidian-card-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(14, 165, 233, 0.1);
+            border: 1px solid rgba(14, 165, 233, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #38BDF8;
+            margin-bottom: 16px;
+        }
+
+        .obsidian-card-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: #FFF;
+            margin-bottom: 8px;
+        }
+
+        .obsidian-card-desc {
+            font-size: 13px;
+            color: #94A3B8;
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+
+        .obsidian-card-tag {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: #38BDF8;
+        }
+
+        /* ==============================================================
+           THEME 2: HUMAN-CENTRIC EDITORIAL (Stripe & Notion Style)
+           ============================================================== */
+        .theme-editorial {
+            background: #0E121A;
+            color: #F1F5F9;
+            font-family: 'Inter', sans-serif;
+            position: relative;
+        }
+
+        .editorial-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 24px 48px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .editorial-brand-logo {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .editorial-nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .editorial-nav-links a {
+            color: #94A3B8;
+            font-size: 14px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .editorial-nav-links a:hover {
+            color: #FFF;
+        }
+
+        .editorial-btn-quote {
+            background: #F8FAFC;
+            color: #0F172A;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+
+        .editorial-hero {
+            padding: 80px 48px 60px;
+            max-width: 1080px;
+            margin: 0 auto;
+        }
+
+        .editorial-badge {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #F59E0B;
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid rgba(245, 158, 11, 0.25);
+            padding: 6px 14px;
+            border-radius: 20px;
+            margin-bottom: 24px;
+        }
+
+        .editorial-headline {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(38px, 6vw, 68px);
+            font-weight: 600;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            margin-bottom: 24px;
+            color: #FFFFFF;
+        }
+
+        .editorial-headline em {
+            font-style: italic;
+            font-weight: 400;
+            color: #93C5FD;
+        }
+
+        .editorial-sub {
+            font-size: 19px;
+            color: #94A3B8;
+            max-width: 640px;
+            line-height: 1.6;
+            margin-bottom: 40px;
+        }
+
+        .editorial-cta-row {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 60px;
+        }
+
+        .editorial-main-btn {
+            background: #2563EB;
+            color: #FFF;
+            padding: 14px 28px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 15px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 18px rgba(37, 99, 235, 0.35);
+        }
+
+        .editorial-link-btn {
+            color: #CBD5E1;
+            font-weight: 500;
+            font-size: 15px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .editorial-link-btn:hover {
+            color: #FFF;
+        }
+
+        /* Editorial Showcase Gallery */
+        .editorial-showcase-row {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .editorial-showcase-row { grid-template-columns: 1fr; }
+        }
+
+        .editorial-case-card {
+            background: #141923;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 32px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .case-tag {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #60A5FA;
+            margin-bottom: 12px;
+        }
+
+        .case-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #FFF;
+            margin-bottom: 12px;
+        }
+
+        .case-summary {
+            font-size: 14px;
+            color: #94A3B8;
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+
+        .case-stat-badge {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+        }
+
+        .stat-big {
+            font-size: 32px;
+            font-weight: 800;
+            color: #38BDF8;
+            letter-spacing: -0.03em;
+        }
+
+        .stat-desc {
+            font-size: 12px;
+            color: #94A3B8;
+        }
+
+        /* ==============================================================
+           THEME 3: SPATIAL BENTO LAB (Vercel & Apple Spatial Style)
+           ============================================================== */
+        .theme-bento {
+            background: #0B0D13;
+            color: #F8FAFC;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            position: relative;
+        }
+
+        .bento-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 36px;
+            background: rgba(15, 18, 26, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .bento-brand {
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: #FFF;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .bento-brand-badge {
+            font-size: 10px;
+            padding: 3px 8px;
+            background: #3B82F6;
+            color: #FFF;
+            border-radius: 6px;
+            font-weight: 700;
+        }
+
+        .bento-hero {
+            padding: 60px 36px 40px;
+            text-align: center;
+        }
+
+        .bento-title {
+            font-size: clamp(34px, 5.5vw, 60px);
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            line-height: 1.1;
+            margin-bottom: 16px;
+        }
+
+        .bento-title .gradient {
+            background: linear-gradient(135deg, #60A5FA, #C084FC, #F472B6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .bento-sub {
+            font-size: 16px;
+            color: #94A3B8;
+            max-width: 580px;
+            margin: 0 auto 40px;
+        }
+
+        /* Bento Grid Layout */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 18px;
+            padding: 0 36px 60px;
+        }
+
+        .bento-box {
+            background: #121622;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 18px;
+            padding: 24px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.25s ease;
+        }
+
+        .bento-box:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .col-8 { grid-column: span 8; }
+        .col-4 { grid-column: span 4; }
+        .col-6 { grid-column: span 6; }
+        .col-12 { grid-column: span 12; }
+
+        @media (max-width: 900px) {
+            .col-8, .col-4, .col-6 { grid-column: span 12; }
+        }
+
+        .bento-card-label {
+            font-size: 11px;
+            font-family: var(--font-mono);
+            text-transform: uppercase;
+            color: #94A3B8;
+            letter-spacing: 0.08em;
+            margin-bottom: 8px;
+        }
+
+        .bento-card-title {
+            font-size: 19px;
+            font-weight: 700;
+            color: #FFF;
+            margin-bottom: 8px;
+        }
+
+        .bento-card-desc {
+            font-size: 13px;
+            color: #94A3B8;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        /* Live Interactive Simulators in Bento */
+        .interactive-sim {
+            background: #0A0C13;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 16px;
+        }
+
+        .sim-input-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .sim-input {
+            flex: 1;
+            background: #141926;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 8px;
+            padding: 8px 12px;
+            color: #FFF;
+            font-size: 12px;
+            font-family: var(--font-mono);
+        }
+
+        .sim-run-btn {
+            background: #3B82F6;
+            color: #FFF;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 16px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .sim-output-box {
+            background: #111522;
+            border-radius: 8px;
+            padding: 12px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: #34D399;
+            min-height: 48px;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Vision Inspector Mock in Bento */
+        .vision-inspector-mock {
+            position: relative;
+            height: 160px;
+            background: linear-gradient(135deg, #161D2E, #0F131F);
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .bounding-box {
+            position: absolute;
+            top: 25%;
+            left: 30%;
+            width: 140px;
+            height: 80px;
+            border: 2px solid #F59E0B;
+            border-radius: 4px;
+            box-shadow: 0 0 16px rgba(245, 158, 11, 0.3);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 4px;
+        }
+
+        .bbox-tag {
+            background: #F59E0B;
+            color: #000;
+            font-size: 9px;
+            font-weight: 700;
+            font-family: var(--font-mono);
+            padding: 2px 4px;
+            border-radius: 2px;
+            width: fit-content;
+        }
+
+        .bbox-conf {
+            font-size: 9px;
+            font-family: var(--font-mono);
+            color: #F59E0B;
+            align-self: flex-end;
+            background: rgba(0,0,0,0.6);
+            padding: 1px 4px;
+            border-radius: 2px;
+        }
+
+        /* Comparison Table Section */
+        .comparison-section {
+            margin-top: 60px;
+            background: var(--surface-1);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 36px 32px;
+        }
+
+        .section-subhead {
+            font-size: 22px;
+            font-weight: 700;
+            color: #FFF;
+            margin-bottom: 12px;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        .comparison-table th, .comparison-table td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .comparison-table th {
+            color: var(--text-dim);
+            font-family: var(--font-mono);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .comparison-table td {
+            color: var(--text-main);
+        }
+
+        .comparison-table tr:hover td {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        /* Next Steps Actions Card */
+        .action-banner {
+            margin-top: 40px;
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.15), rgba(124, 58, 237, 0.15));
+            border: 1px solid rgba(124, 58, 237, 0.3);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        @media (max-width: 768px) {
+            .action-banner {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        .action-banner h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #FFF;
+            margin-bottom: 6px;
+        }
+
+        .action-banner p {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .btn-choose {
+            background: #FFF;
+            color: #000;
+            font-weight: 700;
+            font-size: 14px;
+            padding: 12px 24px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: all 0.2s;
+        }
+
+        .btn-choose:hover {
+            background: #E2E8F0;
+            transform: scale(1.02);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Sticky Bar -->
+    <header class="topbar">
+        <div class="brand-area">
+            <span class="brand-title">StelloLabs</span>
+            <span class="brand-badge">2026 Redesign Studio</span>
+        </div>
+
+        <!-- Interactive Concept Switcher -->
+        <nav class="concept-switcher" aria-label="Design Directions">
+            <button class="switch-btn active" onclick="switchConcept('obsidian', this)">
+                <span class="indicator"></span>
+                <span>1. Deep Tech Obsidian</span>
+            </button>
+            <button class="switch-btn" onclick="switchConcept('editorial', this)">
+                <span class="indicator"></span>
+                <span>2. Editorial Human-First</span>
+            </button>
+            <button class="switch-btn" onclick="switchConcept('bento', this)">
+                <span class="indicator"></span>
+                <span>3. Spatial Bento Lab</span>
+            </button>
+        </nav>
+
+        <a href="redesign-preview.html" style="background: linear-gradient(135deg, #0284C7, #6366F1); color: #FFF; padding: 8px 16px; border-radius: 9999px; font-size: 13px; font-weight: 700; text-decoration: none; display: flex; align-items: center; gap: 6px; box-shadow: 0 4px 14px rgba(2, 132, 199, 0.4); border: 1px solid rgba(255,255,255,0.2);">
+            <span>🚀 View Full Homepage</span>
+            <span aria-hidden="true">→</span>
+        </a>
+    </header>
+
+    <main class="main-container">
+
+        <!-- Briefing Header -->
+        <section class="brief-header">
+            <div class="brief-tag">
+                <span>✦</span>
+                <span>STELLOLABS BRAND EVOLUTION</span>
+            </div>
+            <h1 class="brief-title">Transforming StelloLabs into a Tier-1 AI Studio</h1>
+            <p class="brief-desc">
+                We've formulated 3 strategic visual and architectural directions for StelloLabs. Use the switcher above to examine the mockups, interactive components, and aesthetic profiles of each design.
+            </p>
+        </section>
+
+        <!-- ==============================================================
+             CONCEPT 1: DEEP TECH / OBSIDIAN
+             ============================================================== -->
+        <section id="pane-obsidian" class="concept-pane active">
+            <!-- Concept Meta Box -->
+            <div class="concept-meta-card">
+                <div>
+                    <div class="concept-name-tag" style="color: #38BDF8;">
+                        <span>Option 01</span>
+                        <span>•</span>
+                        <span>Linear & Cognition Style</span>
+                    </div>
+                    <h2 class="concept-headline">Deep Tech Obsidian</h2>
+                    <p class="concept-pitch">
+                        Tailored for enterprise buyers, venture-backed startups, and technical leadership. Emphasizes mathematical precision, elite engineering capabilities, and high-speed execution with dark-mode elegance.
+                    </p>
+                </div>
+                <div class="concept-traits">
+                    <div class="trait-box">
+                        <div class="trait-label">Primary Palette</div>
+                        <div class="trait-val">Obsidian (#07090E), Ice Cyan (#38BDF8), Electric Violet</div>
+                    </div>
+                    <div class="trait-box">
+                        <div class="trait-label">Typography</div>
+                        <div class="trait-val">Plus Jakarta Sans + JetBrains Mono (Code/Metrics)</div>
+                    </div>
+                    <div class="trait-box">
+                        <div class="trait-label">Hero Focal Point</div>
+                        <div class="trait-val">Interactive AI Command Center & Live Telemetry</div>
+                    </div>
+                    <div class="trait-box">
+                        <div class="trait-label">Best Suited For</div>
+                        <div class="trait-val">Enterprise AI, Edge Vision & Agentic Automation</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Live Mockup Preview Frame -->
+            <div class="preview-frame theme-obsidian">
+                <div class="frame-header">
+                    <div class="frame-dots">
+                        <span class="frame-dot red"></span>
+                        <span class="frame-dot yellow"></span>
+                        <span class="frame-dot green"></span>
+                    </div>
+                    <div class="frame-url">https://stellolabs.com (Concept 1: Deep Tech)</div>
+                    <div class="frame-actions">PRECISION ENGINEERING</div>
+                </div>
+
+                <div class="obsidian-grid-bg"></div>
+                <div class="obsidian-glow-top"></div>
+
+                <!-- Nav Mock -->
+                <nav class="obsidian-nav">
+                    <div class="obsidian-brand">
+                        <div class="obsidian-logo-mark">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="2.5">
+                                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                            </svg>
+                        </div>
+                        <span>StelloLabs</span>
+                    </div>
+                    <ul class="obsidian-nav-links">
+                        <li><a href="#services">Capabilities</a></li>
+                        <li><a href="#vision">Computer Vision</a></li>
+                        <li><a href="#work">Selected Work</a></li>
+                        <li><a href="#partners">Ecosystem</a></li>
+                    </ul>
+                    <a href="#contact" class="obsidian-cta-btn">
+                        <span>Deploy AI</span>
+                        <span>→</span>
+                    </a>
+                </nav>
+
+                <!-- Hero Section Mock -->
+                <div class="obsidian-hero">
+                    <div class="obsidian-pill">
+                        <span class="obsidian-pill-dot"></span>
+                        <span>STELLOLABS ENGINE v2.4 ACTIVE</span>
+                    </div>
+                    <h1 class="obsidian-headline">
+                        Engineering Intelligence <br>
+                        <span>That Deploys Into Production.</span>
+                    </h1>
+                    <p class="obsidian-lead">
+                        From edge computer vision for industrial manufacturing to high-scale agentic workflows, StelloLabs builds reliable AI architectures that solve critical problems.
+                    </p>
+                    <div class="obsidian-actions">
+                        <a href="#contact" class="obsidian-btn-primary">
+                            <span>Schedule Technical Discovery</span>
+                            <span>↗</span>
+                        </a>
+                        <a href="#case-studies" class="obsidian-btn-secondary">Explore Proof of Concepts</a>
+                    </div>
+
+                    <!-- Command Center Telemetry Widget -->
+                    <div class="obsidian-terminal-mock">
+                        <div class="terminal-header">
+                            <div class="terminal-status-chips">
+                                <span class="status-chip active">● LIVE INFERENCE</span>
+                                <span class="status-chip">NODE: US-EAST-ACCEL</span>
+                                <span class="status-chip">FP16 OPTIMIZED</span>
+                            </div>
+                            <span class="status-chip">LATENCY: 18ms</span>
+                        </div>
+                        <div class="terminal-body">
+                            <div class="terminal-left">
+                                <div class="terminal-code-line"><span class="code-num">01</span><span><span class="code-kw">import</span> { StelloEngine } <span class="code-kw">from</span> <span class="code-str">'@stello/vision'</span>;</span></div>
+                                <div class="terminal-code-line"><span class="code-num">02</span><span><span class="code-kw">const</span> model = <span class="code-kw">await</span> StelloEngine.<span class="code-fn">loadDefectDetector</span>();</span></div>
+                                <div class="terminal-code-line"><span class="code-num">03</span><span><span class="code-kw">const</span> telemetry = <span class="code-kw">await</span> model.<span class="code-fn">scanHighSpeedFabric</span>(frame);</span></div>
+                                <div class="terminal-code-line"><span class="code-num">04</span><span><span class="code-res">// Status: 0 anomalies, confidence: 99.8%</span></span></div>
+                            </div>
+                            <div class="terminal-right">
+                                <div class="meter-row">
+                                    <div class="meter-labels">
+                                        <span style="color: #94A3B8;">Defect Detection Precision</span>
+                                        <span style="color: #38BDF8;">99.4%</span>
+                                    </div>
+                                    <div class="meter-bar"><div class="meter-fill fill-blue"></div></div>
+                                </div>
+                                <div class="meter-row">
+                                    <div class="meter-labels">
+                                        <span style="color: #94A3B8;">Multi-Agent Pipeline Health</span>
+                                        <span style="color: #34D399;">94.8%</span>
+                                    </div>
+                                    <div class="meter-bar"><div class="meter-fill fill-green"></div></div>
+                                </div>
+                                <div class="meter-row">
+                                    <div class="meter-labels">
+                                        <span style="color: #94A3B8;">Bio-Sequence Parsing Speed</span>
+                                        <span style="color: #C084FC;">1,420 seq/sec</span>
+                                    </div>
+                                    <div class="meter-bar"><div class="meter-fill fill-purple"></div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3 Pillars Cards -->
+                <div class="obsidian-grid-section">
+                    <div class="obsidian-cards-grid">
+                        <div class="obsidian-card">
+                            <div class="obsidian-card-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="3"/>
+                                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                                </svg>
+                            </div>
+                            <h3 class="obsidian-card-title">Computer Vision & Edge</h3>
+                            <p class="obsidian-card-desc">Sub-millisecond defect detection, high-speed industrial textile analysis, and multi-camera visual telemetry.</p>
+                            <span class="obsidian-card-tag">TensorRT • YOLO • OpenCV</span>
+                        </div>
+                        <div class="obsidian-card">
+                            <div class="obsidian-card-icon" style="color: #C084FC; background: rgba(192, 132, 252, 0.1); border-color: rgba(192, 132, 252, 0.2);">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                                </svg>
+                            </div>
+                            <h3 class="obsidian-card-title">Agentic AI Workflows</h3>
+                            <p class="obsidian-card-desc">Autonomous multi-agent orchestration that executes multi-step research, automated synthesis, and data structuring.</p>
+                            <span class="obsidian-card-tag" style="color: #C084FC;">LangGraph • VectorDB • Reasoning</span>
+                        </div>
+                        <div class="obsidian-card">
+                            <div class="obsidian-card-icon" style="color: #34D399; background: rgba(52, 211, 153, 0.1); border-color: rgba(52, 211, 153, 0.2);">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                                </svg>
+                            </div>
+                            <h3 class="obsidian-card-title">Bioinformatics & Health</h3>
+                            <p class="obsidian-card-desc">Transforming vast biological sequences and clinical health data into actionable diagnostics and predictive markers.</p>
+                            <span class="obsidian-card-tag" style="color: #34D399;">Genomics • HIPAA Ready • PyTorch</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================================================
+             CONCEPT 2: EDITORIAL HUMAN-FIRST
+             ============================================================== -->
+        <section id="pane-editorial" class="concept-pane">
+            <div class="concept-meta-card">
+                <div>
+                    <div class="concept-name-tag" style="color: #F59E0B;">
+                        <span>Option 02</span>
+                        <span>•</span>
+                        <span>Stripe & Studio Archetype</span>
+                    </div>
+                    <h2 class="concept-headline">Editorial Human-First</h2>
+                    <p class="concept-pitch">
+                        Directly answers your brand ethos: <em>"AI Designed Around People"</em>. Uses warm typography, story-driven case studies, and humane interaction design that establishes deep trust.
+                    </p>
+                </div>
+                <div class="concept-traits">
+                    <div class="trait-box">
+                        <div class="trait-label">Primary Palette</div>
+                        <div class="trait-val">Charcoal Canvas (#0E121A), Warm Gold (#F59E0B), Soft Alabaster</div>
+                    </div>
+                    <div class="trait-box">
+                        <div class="trait-label">Typography</div>
+                        <div class="trait-val">Playfair Display (Serif Headings) + Inter (Clean Sans)</div>
+                    </div>
+                    <div class="trait-box">
+                        <div class="trait-label">Hero Focal Point</div>
+                        <div class="trait-val">Human Narrative & Interactive Problem-to-Solution Cards</div>
+                    </div>
+                    <div class="trait-box">
+                        <div class="trait-label">Best Suited For</div>
+                        <div class="trait-val">Healthcare AI (AI Doctor), Consumer Apps & Design Consultancies</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Preview Frame -->
+            <div class="preview-frame theme-editorial">
+                <div class="frame-header">
+                    <div class="frame-dots">
+                        <span class="frame-dot red"></span>
+                        <span class="frame-dot yellow"></span>
+                        <span class="frame-dot green"></span>
+                    </div>
+                    <div class="frame-url">https://stellolabs.com (Concept 2: Editorial Human-First)</div>
+                    <div class="frame-actions">HUMAN-CENTERED DESIGN</div>
+                </div>
+
+                <nav class="editorial-nav">
+                    <div class="editorial-brand-logo">
+                        <span>StelloLabs</span>
+                    </div>
+                    <ul class="editorial-nav-links">
+                        <li><a href="#">Philosophy</a></li>
+                        <li><a href="#">AI Solutions</a></li>
+                        <li><a href="#">Our Products</a></li>
+                        <li><a href="#">Case Studies</a></li>
+                    </ul>
+                    <a href="#" class="editorial-btn-quote">Start a Conversation</a>
+                </nav>
+
+                <div class="editorial-hero">
+                    <span class="editorial-badge">Human-Centered Engineering</span>
+                    <h1 class="editorial-headline">
+                        Intelligent systems, crafted with <em>human intuition</em> at their core.
+                    </h1>
+                    <p class="editorial-sub">
+                        Technology should adapt to human beings — not the other way around. We design and engineer purposeful AI solutions that feel remarkably natural to use.
+                    </p>
+                    <div class="editorial-cta-row">
+                        <a href="#" class="editorial-main-btn">
+                            <span>Explore Our Work</span>
+                            <span>→</span>
+                        </a>
+                        <a href="#" class="editorial-link-btn">
+                            <span>Read our design philosophy</span>
+                            <span>↗</span>
+                        </a>
+                    </div>
+
+                    <!-- Editorial Case Highlights -->
+                    <div class="editorial-showcase-row">
+                        <div class="editorial-case-card">
+                            <span class="case-tag">Healthcare Innovation</span>
+                            <h3 class="case-title">AI Doctor: Transforming Triage</h3>
+                            <p class="case-summary">
+                                Combining clinical knowledge bases with empathy-driven conversational interfaces. Enabling accessible symptom assessment while safeguarding patient data privacy.
+                            </p>
+                            <div class="case-stat-badge">
+                                <span class="stat-big">70%</span>
+                                <span class="stat-desc">faster initial triage and intake guidance</span>
+                            </div>
+                        </div>
+
+                        <div class="editorial-case-card">
+                            <span class="case-tag">Industrial Craft</span>
+                            <h3 class="case-title">High-Precision Textile Detection</h3>
+                            <p class="case-summary">
+                                Giving factory artisans and inspectors the power of sub-millimeter visual verification without disruptive machinery changes.
+                            </p>
+                            <div class="case-stat-badge">
+                                <span class="stat-big">99.8%</span>
+                                <span class="stat-desc">consistent defect identification rate</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================================================
+             CONCEPT 3: SPATIAL BENTO LAB
+             ============================================================== -->
+        <section id="pane-bento" class="concept-pane">
+            <div class="concept-meta-card">
+                <div>
+                    <div class="concept-name-tag" style="color: #C084FC;">
+                        <span>Option 03</span>
+                        <span>•</span>
+                        <span>Vercel & Apple Spatial Aesthetic</span>
+                    </div>
+                    <h2 class="concept-headline">Spatial Bento Lab</h2>
+                    <p class="concept-pitch">
+                        Modern, modular bento-grid layout with live interactive micro-simulators. Gives visitors an immediate tactile sense of StelloLabs' AI capabilities directly on the page.
+                    </p>
+                </div>
+                <div class="concept-traits">
+                    <div class="trait-box">
+                        <div class="trait-label">Primary Palette</div>
+                        <div class="trait-val">Deep Midnight (#0B0D13), Holographic Gradients, Glass Chrome</div>
+                    </div>
+                    <div class="trait-box">
+                        <div class="trait-label">Typography</div>
+                        <div class="trait-val">Plus Jakarta Sans (Weight 800) + Clean Mono Accents</div>
+                    </div>
+                    <div class="trait-box">
+                        <div class="trait-label">Hero Focal Point</div>
+                        <div class="trait-val">Interactive Bento Grid with Live Run Buttons</div>
+                    </div>
+                    <div class="trait-box">
+                        <div class="trait-label">Best Suited For</div>
+                        <div class="trait-val">High-Velocity Startups, Product Studios & Multi-App Portfolios</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bento Preview Frame -->
+            <div class="preview-frame theme-bento">
+                <div class="frame-header">
+                    <div class="frame-dots">
+                        <span class="frame-dot red"></span>
+                        <span class="frame-dot yellow"></span>
+                        <span class="frame-dot green"></span>
+                    </div>
+                    <div class="frame-url">https://stellolabs.com (Concept 3: Spatial Bento Lab)</div>
+                    <div class="frame-actions">MODULAR BENTO ARCHITECTURE</div>
+                </div>
+
+                <nav class="bento-nav">
+                    <div class="bento-brand">
+                        <span>StelloLabs</span>
+                        <span class="bento-brand-badge">BENTO LAB</span>
+                    </div>
+                    <div style="font-size: 13px; color: #94A3B8;">Built with Vanilla ES6+ & Zero bloat</div>
+                    <a href="#" style="background: #2563EB; color: #FFF; padding: 6px 14px; border-radius: 6px; font-size: 12px; font-weight: 600; text-decoration: none;">Launch Console</a>
+                </nav>
+
+                <div class="bento-hero">
+                    <h1 class="bento-title">
+                        Everything AI. <br>
+                        <span class="gradient">Designed in One Unified Platform.</span>
+                    </h1>
+                    <p class="bento-sub">
+                        Explore our modular AI building blocks across computer vision, agentic automation, and consumer intelligent apps.
+                    </p>
+                </div>
+
+                <!-- Bento Grid -->
+                <div class="bento-grid">
+                    <!-- Bento Box 1: Computer Vision Scanner -->
+                    <div class="bento-box col-8">
+                        <div class="bento-card-label">MODULE 01 • REAL-TIME VISION</div>
+                        <h3 class="bento-card-title">Textile & Defect Detection Visualizer</h3>
+                        <p class="bento-card-desc">Interactive inspection model simulating edge-level yarn and weave flaw categorization in under 12ms.</p>
+                        
+                        <div class="vision-inspector-mock">
+                            <div style="font-size: 12px; color: #64748B; font-family: var(--font-mono);">[LIVE CAMERA FEED: FRAME #8491]</div>
+                            <div class="bounding-box">
+                                <span class="bbox-tag">WEFT FLAW #2</span>
+                                <span class="bbox-conf">99.8% CONF</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bento Box 2: Live Prompt to Agent Simulator -->
+                    <div class="bento-box col-4">
+                        <div class="bento-card-label">MODULE 02 • AGENTIC DISPATCH</div>
+                        <h3 class="bento-card-title">Live Agent Simulator</h3>
+                        <p class="bento-card-desc">Type a test task to watch our agent routing pipeline trigger:</p>
+                        
+                        <div class="interactive-sim">
+                            <div class="sim-input-row">
+                                <input type="text" id="demo-sim-input" class="sim-input" value="Analyze genomic mutations in dataset A">
+                                <button class="sim-run-btn" onclick="runSim()">Dispatch</button>
+                            </div>
+                            <div class="sim-output-box" id="demo-sim-output">
+                                ✓ Dispatched to BioInformatics Agent Node #3 [Time: 42ms]
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bento Box 3: Consumer Apps Ecosystem -->
+                    <div class="bento-box col-6">
+                        <div class="bento-card-label">PORTFOLIO APPS</div>
+                        <h3 class="bento-card-title">DMVCA & Skorer Apps</h3>
+                        <p class="bento-card-desc">High-engagement consumer apps built on top of robust, lightning-fast native & web architectures with tens of thousands of active sessions.</p>
+                        <div style="display: flex; gap: 10px;">
+                            <span style="font-size: 11px; background: rgba(59, 130, 246, 0.15); color: #60A5FA; padding: 4px 10px; border-radius: 6px;">DMV California Prep</span>
+                            <span style="font-size: 11px; background: rgba(16, 185, 129, 0.15); color: #34D399; padding: 4px 10px; border-radius: 6px;">Skorer Game Companion</span>
+                            <span style="font-size: 11px; background: rgba(245, 158, 11, 0.15); color: #FBBF24; padding: 4px 10px; border-radius: 6px;">AI Doctor (Upcoming)</span>
+                        </div>
+                    </div>
+
+                    <!-- Bento Box 4: Compute Infrastructure Partners -->
+                    <div class="bento-box col-6">
+                        <div class="bento-card-label">GLOBAL INFRASTRUCTURE</div>
+                        <h3 class="bento-card-title">NVIDIA, Azure, GCP & AWS Accelerated</h3>
+                        <p class="bento-card-desc">Zero vendor lock-in. Optimized for TensorRT, CUDA kernels, and serverless edge functions across top cloud providers.</p>
+                        <div style="font-family: var(--font-mono); font-size: 12px; color: #38BDF8;">
+                            ● 99.9% Production SLA Guaranteed
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================================================
+             STRATEGIC COMPARISON & ARCHITECTURAL UPGRADES
+             ============================================================== -->
+        <section class="comparison-section">
+            <h2 class="section-subhead">Head-to-Head Comparison & Recommendations</h2>
+            <p style="color: var(--text-muted); font-size: 14px;">How each redesign direction compares to the current website:</p>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Dimension</th>
+                        <th>Current StelloLabs Site</th>
+                        <th>Concept 1: Deep Tech</th>
+                        <th>Concept 2: Human-First</th>
+                        <th>Concept 3: Spatial Bento</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>First Impression</strong></td>
+                        <td>Generic template with floating gear/shield icons</td>
+                        <td>Tier-1 engineering powerhouse (Cognition / Scale)</td>
+                        <td>Thoughtful, premium AI product studio (Stripe / Linear)</td>
+                        <td>Modern tech laboratory with modular widgets (Vercel)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Hero Conversion</strong></td>
+                        <td>Static text + basic sweep animation</td>
+                        <td>Live telemetry command center with code snippet</td>
+                        <td>Compelling story + quantitative metric callouts</td>
+                        <td>Interactive live playground (users can test inputs)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Codebase Weight</strong></td>
+                        <td>94KB CSS (styles.css + refresh.css merged)</td>
+                        <td>~25KB ultra-lean, modern CSS with native flex/grid</td>
+                        <td>~20KB minimal typography-driven CSS</td>
+                        <td>~28KB modern bento grid + micro-interactions</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Mobile Experience</strong></td>
+                        <td>Long vertical scroll with repeated badges</td>
+                        <td>Compact high-density cards & responsive drawer</td>
+                        <td>Luxe editorial swipe cards & touch carousels</td>
+                        <td>Stacked modular bento cards with responsive taps</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Ideal Audience</strong></td>
+                        <td>General audience</td>
+                        <td>Enterprise CTOs & technical founders</td>
+                        <td>Healthcare leaders, design directors & consumers</td>
+                        <td>Fast-moving AI startups & product managers</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- Next Steps Call to Action -->
+            <div class="action-banner">
+                <div>
+                    <h3>Ready to bring one of these designs to life?</h3>
+                    <p>Tell me which direction resonates most with you, or if you'd like to combine elements (for example, Deep Tech Obsidian palette with Spatial Bento interactive modules).</p>
+                </div>
+                <button class="btn-choose" onclick="alert('Choose Concept 1, 2, or 3, or request a hybrid in the chat!')">
+                    Select Your Favorite
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        function switchConcept(conceptId, btn) {
+            // Remove active from all buttons
+            document.querySelectorAll('.switch-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            // Hide all panes
+            document.querySelectorAll('.concept-pane').forEach(p => p.classList.remove('active'));
+
+            // Show selected pane
+            const targetPane = document.getElementById('pane-' + conceptId);
+            if (targetPane) {
+                targetPane.classList.add('active');
+            }
+        }
+
+        function runSim() {
+            const input = document.getElementById('demo-sim-input');
+            const output = document.getElementById('demo-sim-output');
+            output.innerHTML = '<span style="color: #38BDF8;">⚡ Routing query across LangGraph multi-agent cluster...</span>';
+            setTimeout(() => {
+                output.innerHTML = '✓ Output: Synthesized 42 citations & extracted 3 candidate mutations (Latency: 28ms)';
+            }, 700);
+        }
+    </script>
+</body>
+</html>

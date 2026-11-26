@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StelloLabs | Applied AI Systems & Engineering Studio</title>
+    <meta name="description" content="StelloLabs is a senior AI engineering studio specializing in Computer Vision, Speech AI, Multimodal Systems, and Domain-Tuned LLMs. Proven deployments for government institutions, industrial manufacturing, and enterprise startups.">
+    
+    <!-- Robotic & Futuristic Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Orbitron:wght@500;600;700;800;900&family=Rajdhani:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="logo.png">
+    <!-- OpenGraph & Social Sharing Meta Tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="StelloLabs | Applied AI Systems & Engineering Studio">
+    <meta property="og:description" content="Senior AI engineering studio specializing in Computer Vision, Live Speech AI, and Domain-Tuned LLMs. 8+ years experience, 50+ models deployed.">
+    <meta property="og:image" content="images/services/vehicle-detection.gif">
+    <meta name="twitter:card" content="summary_large_image">
+
+
+    <link rel="stylesheet" href="redesign.css">
+</head>
+<body>
+
+    <!-- Ambient Grid & Glow Overlay -->
+    <div class="ambient-bg" aria-hidden="true">
+        <div class="ambient-grid"></div>
+        <div class="glow-orb-1"></div>
+        <div class="glow-orb-2"></div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="navbar">
+        <div class="container nav-content">
+            <a href="#" class="brand-link">
+                <img src="logo.png" alt="StelloLabs Logo" class="brand-logo-img">
+                <span class="brand-name">StelloLabs</span>
+                <span class="brand-status-tag">
+                    <span class="status-dot"></span>
+                    <span>AI Engineering</span>
+                </span>
+            </a>
+
+            <ul class="nav-menu">
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#capabilities">Specializations</a></li>
+                <li><a href="#protocol">How We Work</a></li>
+                <li><a href="#stack">Tech Stack</a></li>
+                <li><a href="#products">Apps</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="btn-copy-email" onclick="copyEmail('stellolabs@gmail.com')" title="Click to copy email address">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                    <span>stellolabs@gmail.com</span>
+                </button>
+                <a href="#contact" class="btn-nav-cta">
+                    <span>Consult Architect</span>
+                    <span aria-hidden="true">→</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <!-- Cybernetic Ambient Detection Background -->
+            <div class="hero-ambient-detection">
+                <img src="images/services/vehicle-detection.gif" alt="Autonomous Vision Neural Stream" class="hero-detection-video-stream">
+                <div class="hero-cyber-grid-overlay"></div>
+                <div class="hero-scanline-fx"></div>
+            </div>
+
+            <div class="container">
+                <div class="hero-cyber-row">
+                    <!-- Left Column: Robotic Heading & Vision Positioning -->
+                    <div class="hero-left-col">
+                        <div class="hero-announcement">
+                            <span class="hero-announcement-highlight">FLAGSHIP DELIVERY</span>
+                            <span>Speech AI &amp; Industrial Vision Studio</span>
+                        </div>
+
+                        <h1 class="hero-title robotic-glow">
+                            APPLIED AI &amp; <br>
+                            <span class="gradient-text">ROBOTIC VISION SYSTEMS</span>
+                        </h1>
+
+                        <p class="hero-desc">
+                            Over <strong>8+ years of engineering battle-tested machine intelligence</strong> for enterprise, defense, and industrial automation. From live legislative speech transcription to edge computer vision, real-time object tracking, and generative reasoning pipelines.
+                        </p>
+
+                        <div class="hero-actions">
+                            <a href="#projects" class="btn-primary-hero">
+                                <span>Explore 12+ Deployed Projects</span>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                            </a>
+                            <a href="#contact" class="btn-secondary-hero">
+                                <span>Book 30-Min Architecture Call</span>
+                                <span aria-hidden="true">↗</span>
+                            </a>
+                        </div>
+
+                        <div class="hero-hud-ticker">
+                            <span><span class="ticker-dot"></span> CUDA: 16,384 CORES // INFERENCE: 8.2ms // 99.4% PRECISION</span>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Cybernetic Live Target HUD Viewport -->
+                    <div class="hero-right-col">
+                        <div class="hero-hud-viewport">
+                            <div class="hud-bracket br-tl"></div>
+                            <div class="hud-bracket br-tr"></div>
+                            <div class="hud-bracket br-bl"></div>
+                            <div class="hud-bracket br-br"></div>
+                            
+                            <div class="hud-top-bar">
+                                <div class="hud-camera-tag">
+                                    <span class="hud-rec-dot"></span>
+                                    <span id="hud-cam-label">CAM-01 // REALTIME_DETECTION_STREAM</span>
+                                </div>
+                                <div class="hud-fps-counter">
+                                    <span>● 59.94 FPS</span>
+                                    <span style="color: var(--text-tertiary);">| TENSORRT-FP16</span>
+                                </div>
+                            </div>
+
+                            <div class="hud-media-screen">
+                                <img id="hud-stream-img" src="images/services/vehicle-detection.gif" alt="Live Computer Vision Stream" class="hud-screen-img">
+                                <div class="hud-radar-sweep"></div>
+                                <div class="hud-crosshair-center">
+                                    <div class="reticle-ring"></div>
+                                    <span class="reticle-cross">+</span>
+                                </div>
+                                <div class="hud-bbox-animated box-1">
+                                    <span class="hud-bbox-title" id="bbox-tag-1">TARGET_VEHICLE #04 [99.4%]</span>
+                                </div>
+                                <div class="hud-bbox-animated box-2">
+                                    <span class="hud-bbox-title" id="bbox-tag-2">PEDESTRIAN [98.1%]</span>
+                                </div>
+                            </div>
+
+                            <div class="hud-bottom-bar">
+                                <div class="hud-cam-switchers">
+                                    <button class="cam-btn active" onclick="switchHudCamera('vehicle', this)">[01] VEHICLES</button>
+                                    <button class="cam-btn" onclick="switchHudCamera('code', this)">[02] CODE SYNTH</button>
+                                    <button class="cam-btn" onclick="switchHudCamera('medical', this)">[03] CLINICAL</button>
+                                    <button class="cam-btn" onclick="switchHudCamera('fabric', this)">[04] TEXTILE</button>
+                                </div>
+                                <div class="hud-latency-pill">
+                                    <span style="color: var(--cyan-bright);">CUDA LATENCY:</span> 8.4ms
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Interactive Telemetry Console -->
+                <div class="telemetry-console">
+                    <div class="console-header">
+                        <div class="window-controls">
+                            <span class="window-dot dot-red"></span>
+                            <span class="window-dot dot-yellow"></span>
+                            <span class="window-dot dot-green"></span>
+                            <span style="font-family: var(--font-mono); font-size: 11px; color: var(--text-tertiary); margin-left: 8px;">stellolabs-telemetry-cluster</span>
+                        </div>
+
+                        <!-- Console Tab Switcher -->
+                        <div class="console-tabs" role="tablist">
+                            <button class="console-tab-btn active" onclick="switchConsoleTab('tab-speech', this)">
+                                <span>01. Legislative Speech API</span>
+                            </button>
+                            <button class="console-tab-btn" onclick="switchConsoleTab('tab-wav2lip', this)">
+                                <span>02. Wav2Lip Translation</span>
+                            </button>
+                            <button class="console-tab-btn" onclick="switchConsoleTab('tab-vision', this)">
+                                <span>03. Industrial Vision</span>
+                            </button>
+                            <button class="console-tab-btn" onclick="switchConsoleTab('tab-llm', this)">
+                                <span>04. DeepSeek & LLMs</span>
+                            </button>
+                        </div>
+
+                        <div class="console-badge-live">
+                            <span class="status-dot"></span>
+                            <span>INFERENCE ACTIVE</span>
+                        </div>
+                    </div>
+
+                    <div class="console-body">
+                        <!-- Tab 1: Live Speech API (Interactive Simulator) -->
+                        <div id="tab-speech" class="console-panel active">
+                            <div class="code-container">
+                                <div class="sim-control-bar">
+                                    <button id="btn-speech-sim" class="btn-sim-run" onclick="simulateSpeechASR()">
+                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                                        <span>▶ Run Live Transcription Simulation</span>
+                                    </button>
+                                    <div style="font-family: var(--font-mono); font-size: 11px; color: var(--emerald-glow);">
+                                        ● WHISPER-LARGE-V3 ACTIVE
+                                    </div>
+                                </div>
+                                <div class="transcript-stream-box" id="transcript-stream-target">
+                                    <span style="color: var(--text-tertiary);">[Click '▶ Run Live Transcription Simulation' to stream official proceedings audio...]</span>
+                                </div>
+                                <div style="margin-top: 14px;">
+                                    <span class="c-cm">// StelloLabs Live Speech-to-Text Pipeline (Delivered for Government Proceedings)</span><br>
+                                    <span class="c-kw">const</span> engine = <span class="c-kw">new</span> <span class="c-fn">WhisperStreamingAPI</span>({<br>
+                                    &nbsp;&nbsp;model: <span class="c-str">"whisper-large-v3-optimized"</span>,<br>
+                                    &nbsp;&nbsp;multilingual: <span class="c-kw">true</span>,<br>
+                                    &nbsp;&nbsp;endpoint: <span class="c-str">"/api/v1/proceedings/transcribe-live"</span>,<br>
+                                    &nbsp;&nbsp;exportBindings: [<span class="c-str">"REST"</span>, <span class="c-str">"WebSocket"</span>, <span class="c-str">"C# Native SDK"</span>]<br>
+                                    });<br><br>
+                                    <span class="c-kw">const</span> stream = <span class="c-kw">await</span> engine.<span class="c-fn">listenLiveStream</span>(audioFeed);
+                                </div>
+                            </div>
+
+                            <div class="console-metrics-card">
+                                <div>
+                                    <div class="metric-header-title">
+                                        <span>INSTITUTIONAL METRICS</span>
+                                        <span style="color: var(--cyan-glow);">GOVERNMENT PROCEEDINGS</span>
+                                    </div>
+                                    <div class="waveform-box">
+                                        <div class="audio-wave-bars">
+                                            <div class="wave-bar" style="animation-duration: 0.9s;"></div>
+                                            <div class="wave-bar" style="animation-duration: 1.4s;"></div>
+                                            <div class="wave-bar" style="animation-duration: 1.1s;"></div>
+                                            <div class="wave-bar" style="animation-duration: 1.6s;"></div>
+                                            <div class="wave-bar" style="animation-duration: 0.8s;"></div>
+                                            <div class="wave-bar" style="animation-duration: 1.3s;"></div>
+                                            <div class="wave-bar" style="animation-duration: 1.7s;"></div>
+                                            <div class="wave-bar" style="animation-duration: 1.0s;"></div>
+                                            <div class="wave-bar" style="animation-duration: 1.5s;"></div>
+                                        </div>
+                                        <div style="font-family: var(--font-mono); font-size: 11px; color: var(--emerald-glow);">
+                                            ✓ Universal API: Ready for Web, C#, and Mobile
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="telemetry-row">
+                                    <div class="telemetry-info">
+                                        <span style="color: var(--text-tertiary);">Live Transcription Latency</span>
+                                        <span style="color: var(--cyan-glow);">142 ms</span>
+                                    </div>
+                                    <div class="telemetry-bar-bg"><div class="telemetry-bar-fill" style="width: 95%; background: var(--cyan-glow);"></div></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tab 2: Wav2Lip Translation Pipeline -->
+                        <div id="tab-wav2lip" class="console-panel">
+                            <div class="code-container">
+                                <span class="c-cm">// End-to-End Multilingual Dubbing & Lip-Sync Pipeline</span><br>
+                                <span class="c-kw">from</span> stello_pipeline <span class="c-kw">import</span> VideoDubbingEngine<br><br>
+                                pipeline = VideoDubbingEngine(<br>
+                                &nbsp;&nbsp;asr=<span class="c-str">"whisper-v3"</span>, source_lang=<span class="c-str">"et"</span>, <span class="c-cm"># Estonian</span><br>
+                                &nbsp;&nbsp;translator=<span class="c-str">"llama-3-translation"</span>, target_lang=<span class="c-str">"en"</span>,<br>
+                                &nbsp;&nbsp;tts=<span class="c-str">"tortoise-voice-clone"</span>,<br>
+                                &nbsp;&nbsp;lipsync=<span class="c-str">"wav2lip-gan-enhanced"</span><br>
+                                )<br>
+                                synchronized_video = pipeline.process(<span class="c-str">"input_speech.mp4"</span>)<br>
+                                <span class="c-res"># Output: Viseme & phoneme temporal sync alignment complete.</span>
+                            </div>
+
+                            <div class="console-metrics-card">
+                                <div class="metric-header-title">
+                                    <span>LIP-SYNC & TRANSLATION</span>
+                                    <span style="color: var(--emerald-glow);">ESTONIAN → ENGLISH</span>
+                                </div>
+                                <div class="telemetry-row">
+                                    <div class="telemetry-info">
+                                        <span style="color: var(--text-tertiary);">Voice Cloned Timbre Fidelity</span>
+                                        <span style="color: var(--emerald-glow);">98.8%</span>
+                                    </div>
+                                    <div class="telemetry-bar-bg"><div class="telemetry-bar-fill" style="width: 98%; background: var(--emerald-glow);"></div></div>
+                                </div>
+                                <div class="telemetry-row">
+                                    <div class="telemetry-info">
+                                        <span style="color: var(--text-tertiary);">Lip-Sync Phoneme Coincidence</span>
+                                        <span style="color: var(--violet-glow);">99.1%</span>
+                                    </div>
+                                    <div class="telemetry-bar-bg"><div class="telemetry-bar-fill" style="width: 99%; background: var(--violet-glow);"></div></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tab 3: Industrial Vision & Defect Scanner -->
+                        <div id="tab-vision" class="console-panel">
+                            <div class="code-container">
+                                <span class="c-cm">// Sub-Millimeter Edge Textile Inspection (YOLOv8 + TensorRT)</span><br>
+                                <span class="c-kw">import</span> cv2, tensorrt<br>
+                                <span class="c-kw">from</span> stello_vision <span class="c-kw">import</span> FabricFlawDetector<br><br>
+                                model = FabricFlawDetector.load_engine(<span class="c-str">"textile_fp16.trt"</span>)<br>
+                                results = model.infer(frame_1080p_120fps)<br>
+                                <span class="c-res">// Detection: 0 anomalies in batch (Confidence: 99.4%)</span><br>
+                                <span class="c-res">// Billboard & LPR Engine: Trained across 40,000+ real samples.</span>
+                            </div>
+
+                            <div class="console-metrics-card">
+                                <div class="metric-header-title">
+                                    <span>EDGE INFERENCE SPECS</span>
+                                    <span style="color: var(--amber-glow);">120 FPS STREAM</span>
+                                </div>
+                                <div class="telemetry-row">
+                                    <div class="telemetry-info">
+                                        <span style="color: var(--text-tertiary);">Frame Evaluation Speed</span>
+                                        <span style="color: var(--amber-glow);">8.2 ms</span>
+                                    </div>
+                                    <div class="telemetry-bar-bg"><div class="telemetry-bar-fill" style="width: 96%; background: var(--amber-glow);"></div></div>
+                                </div>
+                                <div class="telemetry-row">
+                                    <div class="telemetry-info">
+                                        <span style="color: var(--text-tertiary);">LPR Recognition Accuracy</span>
+                                        <span style="color: var(--cyan-glow);">98.6%</span>
+                                    </div>
+                                    <div class="telemetry-bar-bg"><div class="telemetry-bar-fill" style="width: 98.6%; background: var(--cyan-glow);"></div></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tab 4: DeepSeek & LLMs -->
+                        <div id="tab-llm" class="console-panel">
+                            <div class="code-container">
+                                <span class="c-cm">// Specialized Fine-Tuning: DeepSeek Coder on Jinja Templating</span><br>
+                                <span class="c-kw">from</span> transformers <span class="c-kw">import</span> AutoModelForCausalLM<br>
+                                <span class="c-kw">from</span> peft <span class="c-kw">import</span> PeftModel<br><br>
+                                base = AutoModelForCausalLM.from_pretrained(<span class="c-str">"deepseek-ai/deepseek-coder-6.7b"</span>)<br>
+                                tuned = PeftModel.from_pretrained(base, <span class="c-str">"stello/jinja-syntax-v2"</span>)<br>
+                                output = tuned.generate(<span class="c-str">"Create dynamic multi-tier invoice template..."</span>)<br>
+                                <span class="c-res">// Zero hallucination rate on complex conditional filters.</span>
+                            </div>
+
+                            <div class="console-metrics-card">
+                                <div class="metric-header-title">
+                                    <span>LLM FINE-TUNING BENCHMARK</span>
+                                    <span style="color: var(--purple-glow);">DEEPSEEK & LLAMA 2</span>
+                                </div>
+                                <div class="telemetry-row">
+                                    <div class="telemetry-info">
+                                        <span style="color: var(--text-tertiary);">Jinja Templating Precision</span>
+                                        <span style="color: var(--purple-glow);">99.7%</span>
+                                    </div>
+                                    <div class="telemetry-bar-bg"><div class="telemetry-bar-fill" style="width: 99.7%; background: var(--purple-glow);"></div></div>
+                                </div>
+                                <div class="telemetry-row">
+                                    <div class="telemetry-info">
+                                        <span style="color: var(--text-tertiary);">Curriculum Alignment (Llama 2)</span>
+                                        <span style="color: var(--cyan-glow);">100% strictly bounded</span>
+                                    </div>
+                                    <div class="telemetry-bar-bg"><div class="telemetry-bar-fill" style="width: 100%; background: var(--cyan-glow);"></div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Institutional & Partner Ecosystem Strip -->
+        <section class="institutional-strip">
+            <div class="container">
+                <div class="strip-label">PROVEN DEPLOYMENTS ACROSS INSTITUTIONS, ENTERPRISES & RESEARCH</div>
+                <div class="strip-marquee">
+                    <div class="client-pill flagship">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 14v4M12 14v4M16 14v4"/></svg>
+                        <span>Government Proceedings</span>
+                    </div>
+                    <div class="client-pill">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg" class="client-logo-img" alt="Microsoft Azure">
+                        <span>Microsoft Azure</span>
+                    </div>
+                    <div class="client-pill">
+                        <img src="https://www.vectorlogo.zone/logos/nvidia/nvidia-icon.svg" class="client-logo-img" alt="NVIDIA">
+                        <span>NVIDIA TensorRT</span>
+                    </div>
+                    <div class="client-pill">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/googlecloud/googlecloud-original.svg" class="client-logo-img" alt="Google Cloud">
+                        <span>Google Cloud AI</span>
+                    </div>
+                    <div class="client-pill">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg" class="client-logo-img" alt="AWS">
+                        <span>AWS Cloud</span>
+                    </div>
+                    <div class="client-pill">
+                        <img src="images/partners/thesolanalabs-logo.png" class="client-logo-img" alt="TheSolanaLabs">
+                        <span>TheSolanaLabs</span>
+                    </div>
+                    <div class="client-pill">
+                        <img src="images/partners/densefusion-logo.png" class="client-logo-img" alt="DenseFusion">
+                        <span>DenseFusion</span>
+                    </div>
+                    <div class="client-pill">
+                        <img src="images/partners/nust-logo.png" class="client-logo-img" alt="NUST">
+                        <span>NUST University</span>
+                    </div>
+                    <div class="client-pill">
+                        <img src="images/partners/gellf-tech-logo.png" class="client-logo-img" alt="Gellf Tech">
+                        <span>Gellf Tech</span>
+                    </div>
+                    <div class="client-pill">
+                        <img src="images/partners/importio-logo.png" class="client-logo-img" alt="Importio">
+                        <span>Importio</span>
+                    </div>
+                    <div class="client-pill">
+                        <img src="images/partners/kalambot-logo.png" class="client-logo-img" alt="Kalambot">
+                        <span>Kalambot</span>
+                    </div>
+                    <div class="client-pill">
+                        <img src="images/partners/wallgram-logo.png" class="client-logo-img" alt="Wallgram">
+                        <span>Wallgram</span>
+                    </div>
+                    <div class="client-pill">
+                        <img src="images/partners/avionai-logo.png" class="client-logo-img" alt="AvionAI">
+                        <span>AvionAI</span>
+                    </div>
+                    <div class="client-pill">
+                        <img src="images/partners/cmc-logo.png" class="client-logo-img" alt="CMC">
+                        <span>CMC</span>
+                    </div>
+                    <div class="client-pill">
+                        <img src="images/partners/sdnd-co-logo.png" class="client-logo-img" alt="SDND Co.">
+                        <span>SDND Co.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Banner -->
+        <section class="container">
+            <div class="stats-banner">
+                <div class="stat-card">
+                    <div class="stat-num">8<span>+</span></div>
+                    <div class="stat-title">Years Experience</div>
+                    <div class="stat-sub">Machine learning, deep learning & computer vision engineering</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-num">50<span>+</span></div>
+                    <div class="stat-title">Production Models</div>
+                    <div class="stat-sub">Delivered across edge devices, cloud clusters, and web apps</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-num">40<span>k+</span></div>
+                    <div class="stat-title">Dataset Scale</div>
+                    <div class="stat-sub">Images trained for Billboard, LPR, and counterfeit brand detection</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-num">1<span>Mo</span></div>
+                    <div class="stat-title">Post-Launch Support</div>
+                    <div class="stat-sub">Free technical support & architecture handover with every delivery</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Selected Real Projects Showcase (Filterable) -->
+        <section class="container" id="projects" style="padding-top: 40px;">
+            <div class="section-header">
+                <span class="section-tag">PROVEN ENGINEERING TRACK RECORD</span>
+                <h2 class="section-title">Selected AI Deployments & Delivered Projects</h2>
+                <p class="section-subtitle">
+                    Every project below represents production code, trained architectures, and client deliveries engineered by our team.
+                </p>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="filter-controls">
+                <button class="filter-btn active" onclick="filterProjects('all', this)">All Projects (12)</button>
+                <button class="filter-btn" onclick="filterProjects('speech', this)">Speech & Audio</button>
+                <button class="filter-btn" onclick="filterProjects('vision', this)">Computer Vision & Edge</button>
+                <button class="filter-btn" onclick="filterProjects('llm', this)">LLMs & Fine-Tuning</button>
+                <button class="filter-btn" onclick="filterProjects('moderation', this)">Moderation & Safety</button>
+            </div>
+
+            <!-- Projects Grid -->
+            <div class="projects-grid">
+                
+                <!-- Project 1: Live Speech-to-Text Engine (Featured) -->
+                <div class="project-card featured" data-category="speech">
+                    <div class="card-media-banner">
+                        <div style="height: 100%; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at center, #0F172A 0%, #070A12 100%);">
+                            <div class="audio-wave-bars" style="width: 80%; height: 50px;">
+                                <div class="wave-bar" style="animation-duration: 0.8s;"></div>
+                                <div class="wave-bar" style="animation-duration: 1.2s;"></div>
+                                <div class="wave-bar" style="animation-duration: 0.9s;"></div>
+                                <div class="wave-bar" style="animation-duration: 1.5s;"></div>
+                                <div class="wave-bar" style="animation-duration: 0.7s;"></div>
+                                <div class="wave-bar" style="animation-duration: 1.3s;"></div>
+                                <div class="wave-bar" style="animation-duration: 1.6s;"></div>
+                                <div class="wave-bar" style="animation-duration: 1.0s;"></div>
+                                <div class="wave-bar" style="animation-duration: 1.4s;"></div>
+                                <div class="wave-bar" style="animation-duration: 0.8s;"></div>
+                            </div>
+                        </div>
+                        <div class="card-media-overlay"></div>
+                        <span class="card-media-badge">● STREAMING ASR</span>
+                    </div>
+                    <div class="card-top">
+                        <span class="project-category-badge badge-speech">INSTITUTIONAL • SPEECH AI</span>
+                        <span class="project-metric-pill" style="color: var(--cyan-glow); border-color: rgba(56,189,248,0.4);">LIVE PROCEEDINGS</span>
+                    </div>
+                    <h3 class="project-title">High-Throughput Speech-to-Text & Multilingual Transcriber</h3>
+                    <p class="project-desc">
+                        Delivered an OpenAI Whisper-based high-throughput live transcription engine for official government proceedings. Engineered as a high-performance cross-platform API callable seamlessly from web applications, C# desktop clients, and backend microservices with sub-second latency.
+                    </p>
+                    <div class="roi-metric-banner">
+                        <span>✓ SLA OUTCOME:</span> 500+ Hours Live Proceedings Transcribed • 0 Dropped Streams
+                    </div>
+                    <div class="project-meta-box">
+                        <div class="meta-line"><span class="meta-key">CLIENT:</span><span class="meta-val">Official Legislative Proceedings (Team ML Delivery)</span></div>
+                        <div class="meta-line"><span class="meta-key">ROLE:</span><span class="meta-val">ML Architecture, Whisper Fine-Tuning, Universal API Integration</span></div>
+                        <div class="meta-line"><span class="meta-key">METRICS:</span><span class="meta-val">Sub-second live streaming latency • Multilingual proceedings</span></div>
+                    </div>
+                    <div class="project-tech-pills">
+                        <span class="tech-pill">OpenAI Whisper</span>
+                        <span class="tech-pill">Universal REST/WebSocket API</span>
+                        <span class="tech-pill">C# Native Bindings</span>
+                        <span class="tech-pill">Python</span>
+                        <span class="tech-pill">PyTorch</span>
+                    </div>
+                </div>
+
+                <!-- Project 2: Wav2Lip Translation Pipeline -->
+                <div class="project-card" data-category="speech">
+                    <div class="card-media-banner">
+                        <img src="images/services/coding-dev.gif" alt="Wav2Lip Lip-Sync Pipeline" loading="lazy">
+                        <div class="card-media-overlay"></div>
+                        <span class="card-media-badge">● WAV2LIP GAN</span>
+                    </div>
+                    <div class="card-top">
+                        <span class="project-category-badge badge-speech">MULTIMODAL • TRANSLATION</span>
+                        <span class="project-metric-pill">Wav2Lip GAN</span>
+                    </div>
+                    <h3 class="project-title">Estonian-to-English Video Translation & Lip-Sync Pipeline</h3>
+                    <p class="project-desc">
+                        Full end-to-end automated video translation pipeline converting spoken Estonian into natural English. Couples Whisper ASR with LLM translation, Tortoise TTS voice cloning, and a Wav2Lip GAN model for seamless lip-sync animation.
+                    </p>
+                    <div class="roi-metric-banner">
+                        <span>✓ SLA OUTCOME:</span> 99.1% Phoneme-to-Lip Coincidence • End-to-End Automated
+                    </div>
+                    <div class="project-meta-box">
+                        <div class="meta-line"><span class="meta-key">TECH:</span><span class="meta-val">Whisper + Tortoise TTS + Wav2Lip GAN</span></div>
+                        <div class="meta-line"><span class="meta-key">OUTPUT:</span><span class="meta-val">Accurate phoneme-to-lip synch</span></div>
+                    </div>
+                    <div class="project-tech-pills">
+                        <span class="tech-pill">Wav2Lip GAN</span>
+                        <span class="tech-pill">Tortoise TTS</span>
+                        <span class="tech-pill">LLMs</span>
+                        <span class="tech-pill">Voice Cloning</span>
+                    </div>
+                </div>
+
+                <!-- Project 3: Audio Profanity Bleeper -->
+                <div class="project-card" data-category="moderation speech">
+                    <div class="card-media-banner">
+                        <div style="height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #0A0E1A; gap: 8px;">
+                            <div style="font-family: var(--font-mono); font-size: 11px; color: #EF4444; background: rgba(239,68,68,0.15); padding: 4px 10px; border-radius: 4px; border: 1px solid rgba(239,68,68,0.3);">
+                                [EXCISED PROFANITY: 00:04.120 - 00:04.680]
+                            </div>
+                            <div style="font-family: var(--font-mono); font-size: 10px; color: var(--emerald-glow);">✓ CENSOR BEEP INSERTED • LEVEL PRESERVED</div>
+                        </div>
+                        <div class="card-media-overlay"></div>
+                        <span class="card-media-badge">● DSP SANITIZER</span>
+                    </div>
+                    <div class="card-top">
+                        <span class="project-category-badge badge-safety">AUDIO SAFETY</span>
+                        <span class="project-metric-pill">Real-Time Bleeping</span>
+                    </div>
+                    <h3 class="project-title">Automated Audio Profanity Redaction Pipeline</h3>
+                    <p class="project-desc">
+                        Developed an automated acoustic word-boundary pipeline that detects swear words and offensive profanity in any audio stream, accurately muting or inserting censor bleep tones without degrading adjacent speech.
+                    </p>
+                    <div class="project-meta-box">
+                        <div class="meta-line"><span class="meta-key">CAPABILITY:</span><span class="meta-val">Sample-accurate profanity removal & tone insertion</span></div>
+                    </div>
+                    <div class="project-tech-pills">
+                        <span class="tech-pill">Whisper Timestamps</span>
+                        <span class="tech-pill">Acoustic Alignment</span>
+                        <span class="tech-pill">Audio DSP</span>
+                        <span class="tech-pill">Python</span>
+                    </div>
+                </div>
+
+                <!-- Project 4: Video Nudity Detection & Blurring -->
+                <div class="project-card" data-category="moderation vision">
+                    <div class="card-media-banner">
+                        <div style="height: 100%; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #131B2E, #090D18);">
+                            <div style="width: 110px; height: 75px; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); background: rgba(255,255,255,0.06); border: 2px dashed #F59E0B; border-radius: 6px; display: flex; align-items: center; justify-content: center;">
+                                <span style="font-size: 10px; color: #F59E0B; font-family: var(--font-mono); font-weight: 700;">BLUR MASK</span>
+                            </div>
+                        </div>
+                        <div class="card-media-overlay"></div>
+                        <span class="card-media-badge">● REAL-TIME BLUR</span>
+                    </div>
+                    <div class="card-top">
+                        <span class="project-category-badge badge-safety">TRUST & SAFETY</span>
+                        <span class="project-metric-pill">Real-Time Blur</span>
+                    </div>
+                    <h3 class="project-title">Automated Video Moderation & Sensitive Area Blurring</h3>
+                    <p class="project-desc">
+                        Real-time video stream content moderation engine. Automatically detects nudity and sensitive anatomical regions across video frames and applies dynamic Gaussian blurring in real time.
+                    </p>
+                    <div class="project-meta-box">
+                        <div class="meta-line"><span class="meta-key">PERFORMANCE:</span><span class="meta-val">Real-time video stream processing</span></div>
+                    </div>
+                    <div class="project-tech-pills">
+                        <span class="tech-pill">Computer Vision</span>
+                        <span class="tech-pill">YOLOv8 Segmentation</span>
+                        <span class="tech-pill">OpenCV</span>
+                        <span class="tech-pill">TensorRT</span>
+                    </div>
+                </div>
+
+                <!-- Project 5: Billboard Detection & LPR -->
+                <div class="project-card" data-category="vision">
+                    <div class="card-media-banner">
+                        <div style="height: 100%; display: flex; align-items: center; justify-content: center; background: #0B101D;">
+                            <div style="border: 2px solid #38BDF8; border-radius: 4px; padding: 6px 14px; background: rgba(56,189,248,0.1); display: flex; flex-direction: column; align-items: center;">
+                                <span style="font-family: var(--font-mono); font-size: 13px; font-weight: 800; letter-spacing: 0.1em; color: #FFF;">7XYZ982</span>
+                                <span style="font-family: var(--font-mono); font-size: 9px; color: var(--cyan-glow);">CONF: 99.1% • 40K DATASET</span>
+                            </div>
+                        </div>
+                        <div class="card-media-overlay"></div>
+                        <span class="card-media-badge">● LPR & BILLBOARD</span>
+                    </div>
+                    <div class="card-top">
+                        <span class="project-category-badge badge-vision">COMPUTER VISION</span>
+                        <span class="project-metric-pill">40,000 Dataset</span>
+                    </div>
+                    <h3 class="project-title">License Plate Recognition & 40k-Image Billboard Detection</h3>
+                    <p class="project-desc">
+                        Engineered an Automatic License Plate Recognition (LPR) system alongside an outdoor Billboard Detection model trained on over 40,000 real-world annotated images with superior accuracy across adverse angles and lighting.
+                    </p>
+                    <div class="project-meta-box">
+                        <div class="meta-line"><span class="meta-key">TRAINING:</span><span class="meta-val">40,000+ Annotated outdoor images</span></div>
+                        <div class="meta-line"><span class="meta-key">ACCURACY:</span><span class="meta-val">High precision in motion & harsh weather</span></div>
+                    </div>
+                    <div class="project-tech-pills">
+                        <span class="tech-pill">Faster R-CNN</span>
+                        <span class="tech-pill">YOLOv8</span>
+                        <span class="tech-pill">OpenCV</span>
+                        <span class="tech-pill">PyTorch</span>
+                    </div>
+                </div>
+
+                <!-- Project 6: Fake Brand Verification -->
+                <div class="project-card" data-category="vision">
+                    <div class="card-media-banner">
+                        <div style="height: 100%; display: flex; align-items: center; justify-content: center; gap: 14px; background: #0A0E1A;">
+                            <div style="text-align: center; border: 1px solid #10B981; border-radius: 6px; padding: 6px 12px; background: rgba(16,185,129,0.1);">
+                                <span style="font-size: 11px; font-weight: 700; color: #34D399; font-family: var(--font-mono);">GENUINE</span>
+                            </div>
+                            <span style="color: #475569; font-weight: bold;">VS</span>
+                            <div style="text-align: center; border: 1px solid #EF4444; border-radius: 6px; padding: 6px 12px; background: rgba(239,68,68,0.1);">
+                                <span style="font-size: 11px; font-weight: 700; color: #EF4444; font-family: var(--font-mono);">COUNTERFEIT</span>
+                            </div>
+                        </div>
+                        <div class="card-media-overlay"></div>
+                        <span class="card-media-badge">● 20K BRAND CORPUS</span>
+                    </div>
+                    <div class="card-top">
+                        <span class="project-category-badge badge-vision">BRAND PROTECTION</span>
+                        <span class="project-metric-pill">20,000 Images</span>
+                    </div>
+                    <h3 class="project-title">Counterfeit & Fake Brand Detection System</h3>
+                    <p class="project-desc">
+                        Scraped over 20,000 brand images across global e-commerce platforms and trained a computer vision classifier to reliably distinguish genuine branded products from subtle counterfeits and trademark infringements.
+                    </p>
+                    <div class="project-meta-box">
+                        <div class="meta-line"><span class="meta-key">DATASET:</span><span class="meta-val">20,000+ Scraped & cataloged brand assets</span></div>
+                    </div>
+                    <div class="project-tech-pills">
+                        <span class="tech-pill">Automated Scraping</span>
+                        <span class="tech-pill">Deep Metric Learning</span>
+                        <span class="tech-pill">PyTorch</span>
+                    </div>
+                </div>
+
+                <!-- Project 7: Industrial Textile Defect Detection -->
+                <div class="project-card" data-category="vision">
+                    <div class="card-media-banner">
+                        <img src="images/computer-vision.png" alt="Industrial Textile Defect Detection" loading="lazy">
+                        <span class="inspection-laser"></span>
+                        <div class="card-media-overlay"></div>
+                        <span class="card-media-badge">● 99.4% FLAW RECALL</span>
+                    </div>
+                    <div class="card-top">
+                        <span class="project-category-badge badge-vision">MANUFACTURING AI</span>
+                        <span class="project-metric-pill">99.4% Accuracy</span>
+                    </div>
+                    <h3 class="project-title">Industrial Fabric & Textile Flaw Inspection</h3>
+                    <p class="project-desc">
+                        Production computer vision system for continuous textile production lines. Detects weft breaks, hole defects, and oil stains on fast-moving cloth rolls with automated bounding-box alerts in under 12 milliseconds.
+                    </p>
+                    <div class="project-meta-box">
+                        <div class="meta-line"><span class="meta-key">LINE SPEED:</span><span class="meta-val">Sub-12ms frame inference on edge</span></div>
+                    </div>
+                    <div class="project-tech-pills">
+                        <span class="tech-pill">YOLOv8</span>
+                        <span class="tech-pill">TensorRT</span>
+                        <span class="tech-pill">Industrial Vision</span>
+                    </div>
+                </div>
+
+                <!-- Project 8: DeepSeek Coder Fine-Tuning -->
+                <div class="project-card" data-category="llm">
+                    <div class="card-media-banner">
+                        <img src="images/services/ai-code.gif" alt="DeepSeek Coder Synthesis" loading="lazy">
+                        <div class="card-media-overlay"></div>
+                        <span class="card-media-badge">● JINJA SYNTHESIS</span>
+                    </div>
+                    <div class="card-top">
+                        <span class="project-category-badge badge-llm">LLM FINE-TUNING</span>
+                        <span class="project-metric-pill">Jinja Templating</span>
+                    </div>
+                    <h3 class="project-title">Domain Fine-Tuning on DeepSeek Coder</h3>
+                    <p class="project-desc">
+                        Specialized fine-tuning of the DeepSeek Coder foundation model on Jinja templating syntax. Drastically enhanced syntax generation accuracy and reduced hallucinations for corporate website and CMS automation.
+                    </p>
+                    <div class="project-meta-box">
+                        <div class="meta-line"><span class="meta-key">MODEL:</span><span class="meta-val">DeepSeek Coder 6.7B / LoRA</span></div>
+                    </div>
+                    <div class="project-tech-pills">
+                        <span class="tech-pill">DeepSeek Coder</span>
+                        <span class="tech-pill">PEFT / LoRA</span>
+                        <span class="tech-pill">Jinja Templating</span>
+                        <span class="tech-pill">Hugging Face</span>
+                    </div>
+                </div>
+
+                <!-- Project 9: LLaMA 2 Course Education Bot -->
+                <div class="project-card" data-category="llm">
+                    <div class="card-media-banner">
+                        <img src="images/services/ai-chatbot.gif" alt="Academic Course Assistant" loading="lazy">
+                        <div class="card-media-overlay"></div>
+                        <span class="card-media-badge">● LLAMA 2 TUTOR</span>
+                    </div>
+                    <div class="card-top">
+                        <span class="project-category-badge badge-llm">LLM FINE-TUNING</span>
+                        <span class="project-metric-pill">Curriculum Bot</span>
+                    </div>
+                    <h3 class="project-title">Llama 2 Course-Syllabus Grounded Academic Tutor</h3>
+                    <p class="project-desc">
+                        Fine-tuned Meta’s LLaMA 2 on proprietary university course outlines to provide students with a customized assistant that answers complex conceptual questions strictly within the curriculum scope.
+                    </p>
+                    <div class="project-meta-box">
+                        <div class="meta-line"><span class="meta-key">GROUNDING:</span><span class="meta-val">Zero unverified hallucinations</span></div>
+                    </div>
+                    <div class="project-tech-pills">
+                        <span class="tech-pill">Meta LLaMA 2</span>
+                        <span class="tech-pill">Instruction Tuning</span>
+                        <span class="tech-pill">Vector DB RAG</span>
+                    </div>
+                </div>
+
+                <!-- Project 10: LLaMA 2 + Stable Diffusion Narrator -->
+                <div class="project-card" data-category="llm">
+                    <div class="card-media-banner">
+                        <img src="images/generative-ai.png" alt="Story Generation & Visual Synthesis" loading="lazy">
+                        <div class="card-media-overlay"></div>
+                        <span class="card-media-badge">● STABLE DIFFUSION</span>
+                    </div>
+                    <div class="card-top">
+                        <span class="project-category-badge badge-llm">MULTIMODAL STORYTELLING</span>
+                        <span class="project-metric-pill">Generative AI</span>
+                    </div>
+                    <h3 class="project-title">Story Generation Pipeline with Stable Diffusion</h3>
+                    <p class="project-desc">
+                        Engineered an autonomous creative pipeline: LLaMA 2 crafts narrative story arcs, while prompt-aligned Stable Diffusion generates rich visual scenes corresponding directly to character progression and storyline pacing.
+                    </p>
+                    <div class="project-tech-pills">
+                        <span class="tech-pill">LLaMA 2</span>
+                        <span class="tech-pill">Stable Diffusion</span>
+                        <span class="tech-pill">Midjourney Prompting</span>
+                    </div>
+                </div>
+
+                <!-- Project 11: Clinical Surgery Inquiry Bot -->
+                <div class="project-card" data-category="llm">
+                    <div class="card-media-banner">
+                        <img src="images/services/ai-chatbot.gif" alt="Medical Surgery Assistant" loading="lazy">
+                        <div class="card-media-overlay"></div>
+                        <span class="card-media-badge">● CLINICAL BOT</span>
+                    </div>
+                    <div class="card-top">
+                        <span class="project-category-badge badge-llm">HEALTHCARE AI</span>
+                        <span class="project-metric-pill">Clinical Inquiry</span>
+                    </div>
+                    <h3 class="project-title">Medical Surgery Inquiry & Pre-Op Assistant</h3>
+                    <p class="project-desc">
+                        Conversational chatbot deployed for surgical procedure inquiries, powered by GPT-4 with verified clinical guardrails to answer preparation guidelines, medication protocols, and patient FAQs.
+                    </p>
+                    <div class="project-tech-pills">
+                        <span class="tech-pill">GPT-4</span>
+                        <span class="tech-pill">Clinical Guardrails</span>
+                        <span class="tech-pill">HIPAA Alignment</span>
+                    </div>
+                </div>
+
+                <!-- Project 12: Surveillance & Behavior Analysis -->
+                <div class="project-card" data-category="vision">
+                    <div class="card-media-banner">
+                        <img src="images/services/vehicle-detection.gif" alt="Vehicle Tracking & Detection" loading="lazy">
+                        <div class="card-media-overlay"></div>
+                        <span class="card-media-badge">● LIVE TRACKING</span>
+                    </div>
+                    <div class="card-top">
+                        <span class="project-category-badge badge-vision">VIDEO ANALYTICS</span>
+                        <span class="project-metric-pill">Live Security</span>
+                    </div>
+                    <h3 class="project-title">Vehicle Tracking & Workplace Attention Analytics</h3>
+                    <p class="project-desc">
+                        Multi-camera deployment providing vehicle identification, employee attentiveness detection, and behavior anomaly tracking from security and surveillance camera streams.
+                    </p>
+                    <div class="project-tech-pills">
+                        <span class="tech-pill">Vehicle Tracking</span>
+                        <span class="tech-pill">Pose Estimation</span>
+                        <span class="tech-pill">Behavior Analytics</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Core Engineering Pillars -->
+        <section class="capabilities-section" id="capabilities">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">FULL-CYCLE AI SPECIALIZATIONS</span>
+                    <h2 class="section-title">End-to-End Capabilities Across the ML Stack</h2>
+                    <p class="section-subtitle">
+                        From custom dataset collection and model training to packaging low-latency REST/gRPC APIs and cross-platform native SDKs.
+                    </p>
+                </div>
+
+                <div class="pillars-grid">
+                    <!-- Pillar 1 -->
+                    <div class="pillar-card">
+                        <div class="pillar-thumb">
+                            <img src="images/about/performance.png" alt="Speech & Audio Systems" loading="lazy">
+                        </div>
+                        <div class="pillar-icon-box" style="background: rgba(56, 189, 248, 0.1); color: var(--cyan-glow);">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                        </div>
+                        <h3 class="pillar-title">Speech & Audio Systems</h3>
+                        <p class="pillar-desc">Production Whisper ASR streaming, multilingual video dubbing, Tortoise TTS voice cloning, and audio profanity sanitization.</p>
+                        <ul class="pillar-list">
+                            <li>OpenAI Whisper Fine-Tuning</li>
+                            <li>Wav2Lip GAN Neural Lip-Sync</li>
+                            <li>Acoustic Bleeping & Filtering</li>
+                            <li>Universal C# / Web REST APIs</li>
+                        </ul>
+                    </div>
+
+                    <!-- Pillar 2 -->
+                    <div class="pillar-card">
+                        <div class="pillar-thumb">
+                            <img src="images/computer-vision.png" alt="Computer Vision & Edge" loading="lazy">
+                        </div>
+                        <div class="pillar-icon-box" style="background: rgba(52, 211, 153, 0.1); color: var(--emerald-glow);">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                        </div>
+                        <h3 class="pillar-title">Computer Vision & Edge</h3>
+                        <p class="pillar-desc">Object detection, recognition, segmentation, and high-speed industrial quality control running on TensorRT edge devices.</p>
+                        <ul class="pillar-list">
+                            <li>YOLOv8 & Faster R-CNN</li>
+                            <li>Automated Nudity & Sensitive Blur</li>
+                            <li>Billboard & License Plate (LPR)</li>
+                            <li>Counterfeit Brand Verification</li>
+                        </ul>
+                    </div>
+
+                    <!-- Pillar 3 -->
+                    <div class="pillar-card">
+                        <div class="pillar-thumb">
+                            <img src="images/generative-ai.png" alt="LLMs & Custom Fine-Tuning" loading="lazy">
+                        </div>
+                        <div class="pillar-icon-box" style="background: rgba(192, 132, 252, 0.1); color: var(--purple-glow);">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                        </div>
+                        <h3 class="pillar-title">LLMs & Custom Tuning</h3>
+                        <p class="pillar-desc">Domain-grounded instruction fine-tuning, RAG vector retrieval architectures, and automated agentic decision workflows.</p>
+                        <ul class="pillar-list">
+                            <li>DeepSeek Coder Specialized Tuning</li>
+                            <li>Meta LLaMA 2 Curriculum Grounding</li>
+                            <li>RASA + GPT-4 Conversational AI</li>
+                            <li>Clinical & Surgical Pre-Op Triage</li>
+                        </ul>
+                    </div>
+
+                    <!-- Pillar 4 -->
+                    <div class="pillar-card">
+                        <div class="pillar-thumb">
+                            <img src="images/custom-ai.png" alt="Production Engineering" loading="lazy">
+                        </div>
+                        <div class="pillar-icon-box" style="background: rgba(245, 158, 11, 0.1); color: var(--amber-glow);">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                        </div>
+                        <h3 class="pillar-title">Production Engineering</h3>
+                        <p class="pillar-desc">End-to-end delivery: containerized microservices, high-throughput model serving, and zero-downtime integration.</p>
+                        <ul class="pillar-list">
+                            <li>Docker & Kubernetes Deployment</li>
+                            <li>CUDA & TensorRT Optimization</li>
+                            <li>Web & Mobile App Integration</li>
+                            <li>1-Month Technical Handover Support</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Frameworks Strip -->
+        <section class="tech-stack-strip" id="stack">
+            <div class="container">
+                <div class="strip-label">OUR CORE TECHNOLOGY STACK & FRAMEWORKS</div>
+                <div class="tech-badges-row">
+                    <span class="framework-chip">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" class="tech-icon" alt="Python">
+                        <strong>Python</strong> • 8+ Years
+                    </span>
+                    <span class="framework-chip">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytorch/pytorch-original.svg" class="tech-icon" alt="PyTorch">
+                        <strong>PyTorch</strong>
+                    </span>
+                    <span class="framework-chip">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg" class="tech-icon" alt="TensorFlow">
+                        <strong>TensorFlow & Keras</strong>
+                    </span>
+                    <span class="framework-chip">
+                        <svg class="tech-icon" viewBox="0 0 24 24" fill="#38BDF8"><path d="M22.28 9.56a5.55 5.55 0 0 0-.48-4.57 5.7 5.7 0 0 0-3.9-2.73 5.6 5.6 0 0 0-4.66.75A5.6 5.6 0 0 0 9.07 1.8a5.7 5.7 0 0 0-4.46 2.3 5.55 5.55 0 0 0-2.3 4.14 5.6 5.6 0 0 0 .73 4.67 5.55 5.55 0 0 0-.48 4.57 5.7 5.7 0 0 0 3.9 2.73 5.6 5.6 0 0 0 4.66-.75 5.6 5.6 0 0 0 4.17 1.21 5.7 5.7 0 0 0 4.46-2.3 5.55 5.55 0 0 0 2.3-4.14 5.6 5.6 0 0 0-.77-4.67zM13 20.35a4.34 4.34 0 0 1-2.61-.87l.14-.08 4.33-2.5a.69.69 0 0 0 .35-.6v-6.1l1.83 1.05a.07.07 0 0 1 .04.05v5.18a4.37 4.37 0 0 1-4.08 3.87zM4.1 16.53a4.35 4.35 0 0 1-.55-2.68l.14.08 4.33 2.5a.69.69 0 0 0 .7 0l5.28-3.05v2.1a.07.07 0 0 1-.03.06l-4.5 2.6a4.37 4.37 0 0 1-5.37-1.61zm-1.8-8.2a4.35 4.35 0 0 1 2.06-1.81l-.14.08v5a.69.69 0 0 0 .35.6l5.28 3.05-1.83 1.05a.07.07 0 0 1-.07 0l-4.5-2.6a4.37 4.37 0 0 1-1.15-5.37zm15.42 2.87l-5.28-3.05 1.83-1.05a.07.07 0 0 1 .07 0l4.5 2.6a4.37 4.37 0 0 1-1.12 7.05v-5a.69.69 0 0 0-.35-.6l.35.4zm2.18-2.68a4.35 4.35 0 0 1 .55 2.68l-.14-.08-4.33-2.5a.69.69 0 0 0-.7 0l-5.28 3.05v-2.1a.07.07 0 0 1 .03-.06l4.5-2.6a4.37 4.37 0 0 1 5.37 1.61zm-8.8-6.19a4.34 4.34 0 0 1 2.61.87l-.14.08-4.33 2.5a.69.69 0 0 0-.35.6v6.1l-1.83-1.05a.07.07 0 0 1-.04-.05V4.68a4.37 4.37 0 0 1 4.08-3.87zM12 13.62L9.5 12.18l2.5-1.44 2.5 1.44L12 13.62z"/></svg>
+                        <strong>OpenAI Whisper</strong>
+                    </span>
+                    <span class="framework-chip">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/opencv/opencv-original.svg" class="tech-icon" alt="OpenCV">
+                        <strong>OpenCV</strong>
+                    </span>
+                    <span class="framework-chip">
+                        <img src="https://www.vectorlogo.zone/logos/nvidia/nvidia-icon.svg" class="tech-icon" alt="NVIDIA">
+                        <strong>TensorRT & CUDA</strong>
+                    </span>
+                    <span class="framework-chip">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" class="tech-icon" alt="Docker">
+                        <strong>Docker</strong>
+                    </span>
+                    <span class="framework-chip">
+                        <img src="https://huggingface.co/front/assets/huggingface_logo-noborder.svg" class="tech-icon" alt="Hugging Face">
+                        <strong>Hugging Face & PEFT</strong>
+                    </span>
+                    <span class="framework-chip">
+                        <svg class="tech-icon" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24M14.83 14.83l4.24 4.24M14.83 9.17l4.24-4.24M4.93 19.07l4.24-4.24"/></svg>
+                        <strong>YOLOv8 & Faster R-CNN</strong>
+                    </span>
+                    <span class="framework-chip">
+                        <svg class="tech-icon" viewBox="0 0 24 24" fill="none" stroke="#C084FC" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                        <strong>Stable Diffusion</strong>
+                    </span>
+                    <span class="framework-chip">
+                        <svg class="tech-icon" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>
+                        <strong>DeepSeek & LLaMA 2</strong>
+                    </span>
+                    <span class="framework-chip">
+                        <svg class="tech-icon" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                        <strong>RASA NLU</strong>
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Consumer Apps -->
+        <section class="products-section" id="products">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">STELLOLABS INCUBATED PRODUCTS</span>
+                    <h2 class="section-title">Consumer Applications We've Built</h2>
+                    <p class="section-subtitle">
+                        In addition to enterprise AI consulting, we build high-engagement consumer mobile and web applications.
+                    </p>
+                </div>
+
+                <div class="products-grid">
+                    <div class="product-card">
+                        <div class="product-preview-frame">
+                            <img src="images/about/mission.png" alt="AI Doctor Interface" loading="lazy">
+                            <div class="product-preview-overlay"></div>
+                        </div>
+                        <div>
+                            <span class="product-badge badge-speech">HEALTHCARE COMPANION</span>
+                            <h3 class="product-title">AI Doctor</h3>
+                            <p class="product-desc">
+                                A personal AI health companion for rapid triage, clinical symptom guidance, and wellness insights with private on-device medical safety guardrails.
+                            </p>
+                        </div>
+                        <span style="font-family: var(--font-mono); font-size: 11px; color: var(--cyan-glow);">Coming Soon • Beta Waitlist</span>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-preview-frame">
+                            <img src="images/products/dmvca-hero.png" alt="DMV Practice Test CA Interface" loading="lazy">
+                            <div class="product-preview-overlay"></div>
+                        </div>
+                        <div>
+                            <span class="product-badge badge-vision">MOBILITY & TESTING</span>
+                            <h3 class="product-title">DMV Practice Test CA</h3>
+                            <p class="product-desc">
+                                Interactive California DMV written test simulator with personalized spaced-repetition flashcards and comprehensive road rules analysis.
+                            </p>
+                        </div>
+                        <span style="font-family: var(--font-mono); font-size: 11px; color: var(--emerald-glow);">Live on App Store</span>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-preview-frame">
+                            <img src="images/products/skorer-app.png" alt="Skorer App Interface" loading="lazy">
+                            <div class="product-preview-overlay"></div>
+                        </div>
+                        <div>
+                            <span class="product-badge badge-llm">GAMING UTILITY</span>
+                            <h3 class="product-title">Skorer</h3>
+                            <p class="product-desc">
+                                Clean, intuitive multi-player score tracking app with game analytics, round history, and real-time score keeping for friends and tournaments.
+                            </p>
+                        </div>
+                        <span style="font-family: var(--font-mono); font-size: 11px; color: var(--emerald-glow);">Live on App Store</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+                <!-- Engineering Protocol Section (How We Work) -->
+        <section class="protocol-section" id="protocol">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">ENGINEERING PROTOCOL</span>
+                    <h2 class="section-title">How We Engineer &amp; Deploy Applied AI</h2>
+                    <p class="section-subtitle">
+                        A battle-tested 4-step delivery pipeline designed to minimize technical risk, eliminate latency bottlenecks, and guarantee production SLA.
+                    </p>
+                </div>
+
+                <div class="protocol-grid">
+                    <!-- Step 01 -->
+                    <div class="protocol-card">
+                        <div>
+                            <div class="protocol-step-num">01</div>
+                            <span class="protocol-timeline-pill">DAYS 1 – 3</span>
+                            <h3 class="protocol-title">Feasibility Audit &amp; Architecture</h3>
+                            <p class="protocol-desc">
+                                We benchmark baseline models against your real dataset, audit inference latency requirements, and define exact compute targets (Edge TensorRT vs Cloud Cluster).
+                            </p>
+                        </div>
+                        <ul class="protocol-checklist">
+                            <li>Dataset Quality &amp; Annotation Review</li>
+                            <li>Compute &amp; Latency Feasibility Matrix</li>
+                            <li>Zero-Hallucination Guardrail Plan</li>
+                        </ul>
+                    </div>
+
+                    <!-- Step 02 -->
+                    <div class="protocol-card">
+                        <div>
+                            <div class="protocol-step-num">02</div>
+                            <span class="protocol-timeline-pill">WEEKS 1 – 2</span>
+                            <h3 class="protocol-title">Prototype Sprint &amp; Tuning</h3>
+                            <p class="protocol-desc">
+                                We fine-tune domain-specific weights (Whisper, YOLOv8, or DeepSeek/LLaMA), generate synthetic training augmentations, and deliver a working interactive prototype container.
+                            </p>
+                        </div>
+                        <ul class="protocol-checklist">
+                            <li>Weights Adaptation &amp; LoRA Tuning</li>
+                            <li>Synthetic Edge Case Injection</li>
+                            <li>Containerized Interactive Demo</li>
+                        </ul>
+                    </div>
+
+                    <!-- Step 03 -->
+                    <div class="protocol-card">
+                        <div>
+                            <div class="protocol-step-num">03</div>
+                            <span class="protocol-timeline-pill">WEEKS 3 – 4</span>
+                            <h3 class="protocol-title">Hardened Production Integration</h3>
+                            <p class="protocol-desc">
+                                Full production packaging: TensorRT FP16/INT8 quantization, universal REST/gRPC/WebSocket endpoints, and native desktop (C#) or mobile runtime SDKs.
+                            </p>
+                        </div>
+                        <ul class="protocol-checklist">
+                            <li>CUDA &amp; TensorRT Optimization</li>
+                            <li>Sub-Second WebSocket Pipeline</li>
+                            <li>Docker / K8s Deployment Cluster</li>
+                        </ul>
+                    </div>
+
+                    <!-- Step 04 -->
+                    <div class="protocol-card">
+                        <div>
+                            <div class="protocol-step-num">04</div>
+                            <span class="protocol-timeline-pill">POST-LAUNCH</span>
+                            <h3 class="protocol-title">30-Day Hypercare Handover</h3>
+                            <p class="protocol-desc">
+                                We don't vanish after delivery. Every client receives 1 month of dedicated free engineering support, complete codebase &amp; weights handover, and SLA monitoring.
+                            </p>
+                        </div>
+                        <ul class="protocol-checklist">
+                            <li>1-Month Free Dedicated Support</li>
+                            <li>Full IP &amp; Weights Transfer</li>
+                            <li>Zero-Downtime Telemetry Setup</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- High-Conversion Consultation & Inquiry Form -->
+        <section class="cta-section" id="contact">
+            <div class="container">
+                <div class="cta-box">
+                    <div>
+                        <span class="section-tag">DIRECT ARCHITECT ENGAGEMENT</span>
+                        <h2 class="cta-heading">Ready to Build Your Next AI Solution?</h2>
+                        <p class="cta-sub">
+                            Whether you need a live speech-to-text API like we built for official public proceedings, custom edge computer vision for defect inspection, or domain fine-tuning for your enterprise LLM, let’s scope your architecture.
+                        </p>
+                        <div class="cta-perks">
+                            <div>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>Direct discussion with a Senior Computer Vision & AI Consultant</span>
+                            </div>
+                            <div>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>100% Job Satisfaction & Milestone-driven delivery</span>
+                            </div>
+                            <div>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>1 Month of FREE post-launch technical support included</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Form -->
+                    <form class="consult-form" onsubmit="event.preventDefault(); alert('Thank you! We will review your project details and get back to you within 24 hours with an architectural proposal.');">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Your Name</label>
+                                <input type="text" class="form-input" placeholder="Alex Morgan" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Work Email</label>
+                                <input type="email" class="form-input" placeholder="alex@company.com" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Project Domain</label>
+                            <select class="form-select">
+                                <option>Speech AI / Whisper Live Transcription</option>
+                                <option>Computer Vision / Object Detection / LPR</option>
+                                <option>Video Moderation / Content Blurring</option>
+                                <option>Wav2Lip / Video Translation & Dubbing</option>
+                                <option>LLM Fine-Tuning (DeepSeek, LLaMA)</option>
+                                <option>Audio Profanity Filter / DSP</option>
+                                <option>Full Custom AI Web/Mobile Application</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Project Summary & Timeline</label>
+                            <textarea class="form-textarea" rows="3" placeholder="Tell us about your requirements, datasets, target models, and desired delivery timeframe..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-submit-form">
+                            <span>Request Architecture Review & Quote</span>
+                            <span aria-hidden="true">→</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <img src="logo.png" alt="StelloLabs" style="width: 26px; height: 26px; border-radius: 6px;">
+                <span style="font-weight: 700; color: #FFF; font-size: 15px;">StelloLabs</span>
+                <span class="footer-copy">© 2026 StelloLabs. All rights reserved.</span>
+            </div>
+
+            <ul class="footer-links">
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#capabilities">Specializations</a></li>
+                <li><a href="#stack">Tech Stack</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="mailto:stellolabs@gmail.com">stellolabs@gmail.com</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <!-- Interactive Console & Project Filter Script -->
+    <script src="redesign.js"></script>
+    <!-- Sticky Bottom Action Bar -->
+    <aside class="sticky-cta-bar" id="sticky-action-bar" aria-label="Quick Action">
+        <div class="sticky-cta-text">
+            <span class="status-dot"></span>
+            <span>AVAILABLE FOR Q4 / Q1 APPLIED AI ENGAGEMENTS</span>
+        </div>
+        <a href="#contact" class="sticky-cta-btn">Book 30-Min Architecture Call →</a>
+    </aside>
+</body>
+</html>

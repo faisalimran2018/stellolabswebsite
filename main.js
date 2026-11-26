@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initScrollAnimations();
     initContactForm();
     initCarousel();
+    initFloatingStars();
 });
 
 /* =====================================================
@@ -40,6 +41,7 @@ function initNavigation() {
     navToggle.addEventListener('click', () => {
         navToggle.classList.toggle('active');
         navMenu.classList.toggle('active');
+        navToggle.setAttribute('aria-expanded', String(navMenu.classList.contains('active')));
         document.body.style.overflow = navMenu.classList.contains('active') ? 'hidden' : '';
     });
 
@@ -47,15 +49,27 @@ function initNavigation() {
     navLinks.forEach(link => {
         link.addEventListener('click', () => {
             navToggle.classList.remove('active');
+            navToggle.setAttribute('aria-expanded', 'false');
             navMenu.classList.remove('active');
             document.body.style.overflow = '';
         });
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && navMenu.classList.contains('active')) {
+            navToggle.classList.remove('active');
+            navToggle.setAttribute('aria-expanded', 'false');
+            navMenu.classList.remove('active');
+            document.body.style.overflow = '';
+            navToggle.focus();
+        }
     });
 
     // Close mobile menu on resize
     window.addEventListener('resize', () => {
         if (window.innerWidth > 768) {
             navToggle.classList.remove('active');
+            navToggle.setAttribute('aria-expanded', 'false');
             navMenu.classList.remove('active');
             document.body.style.overflow = '';
         }
@@ -85,7 +99,7 @@ function initSmoothScroll() {
 
                 window.scrollTo({
                     top: targetPosition,
-                    behavior: 'smooth'
+                    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
                 });
             }
         });
@@ -130,47 +144,13 @@ function initContactForm() {
 
     if (!form) return;
 
-    form.addEventListener('submit', async (e) => {
+    form.addEventListener('submit', (e) => {
         e.preventDefault();
-
-        const formData = new FormData(form);
-        const data = Object.fromEntries(formData.entries());
-
-        // Get the submit button
-        const submitBtn = form.querySelector('button[type="submit"]');
-        const originalText = submitBtn.textContent;
-
-        // Show loading state
-        submitBtn.textContent = 'Sending...';
-        submitBtn.disabled = true;
-
-        // Simulate form submission (replace with actual endpoint)
-        try {
-            // For now, we'll create a mailto link as a fallback
-            const subject = encodeURIComponent(data.subject || 'Website Contact Form');
-            const body = encodeURIComponent(
-                `Name: ${data.name}\n` +
-                `Email: ${data.email}\n\n` +
-                `Message:\n${data.message}`
-            );
-
-            // Open email client
-            window.location.href = `mailto:stellolabs@gmail.com?subject=${subject}&body=${body}`;
-
-            // Reset form
-            setTimeout(() => {
-                form.reset();
-                submitBtn.textContent = originalText;
-                submitBtn.disabled = false;
-                showNotification('Opening your email client...', 'success');
-            }, 1000);
-
-        } catch (error) {
-            console.error('Form submission error:', error);
-            submitBtn.textContent = originalText;
-            submitBtn.disabled = false;
-            showNotification('Something went wrong. Please try again.', 'error');
-        }
+        const data = Object.fromEntries(new FormData(form).entries());
+        const subject = encodeURIComponent(data.subject || 'Project enquiry — StelloLabs');
+        const body = encodeURIComponent(`Name: ${data.name}\nEmail: ${data.email}\n\nMessage:\n${data.message}`);
+        window.location.href = `mailto:stellolabs@gmail.com?subject=${subject}&body=${body}`;
+        // Keep the enquiry available if no email application is configured.
     });
 }
 
@@ -774,3 +754,82 @@ function initPartnersCarousel() {
 }
 
 document.addEventListener('DOMContentLoaded', initPartnersCarousel);
+
+/* =====================================================
+   Floating Stars Background Effect
+   ===================================================== */
+function initFloatingStars() {
+    const container = document.getElementById('floating-stars');
+    if (!container) return;
+
+    // Star configuration
+    const starCount = 18;
+    const colors = [
+        { color: '#4299e1', shadow: 'rgba(66, 153, 225, 0.6)' },    // accent-blue
+        { color: '#63b3ed', shadow: 'rgba(99, 179, 237, 0.6)' },    // accent-light
+        { color: '#0ea5e9', shadow: 'rgba(14, 165, 233, 0.6)' },    // accent-cyan
+        { color: '#2c5282', shadow: 'rgba(44, 82, 130, 0.5)' },     // primary-light
+        { color: '#1a3a5c', shadow: 'rgba(26, 58, 92, 0.4)' }       // primary-blue
+    ];
+
+    // Create 4-pointed star SVG
+    function createStarSVG(color) {
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('viewBox', '0 0 50 50');
+        svg.setAttribute('fill', 'none');
+
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        // 4-pointed star path (matches Stello logo stars)
+        path.setAttribute('d', 'M25 0 L28 20 L50 25 L28 30 L25 50 L22 30 L0 25 L22 20 Z');
+        path.setAttribute('fill', color);
+
+        svg.appendChild(path);
+        return svg;
+    }
+
+    // Generate random value within range
+    function random(min, max) {
+        return Math.random() * (max - min) + min;
+    }
+
+    // Create stars
+    for (let i = 0; i < starCount; i++) {
+        const star = document.createElement('div');
+        star.className = 'floating-star';
+
+        // Random properties
+        const size = random(12, 45);
+        const colorSet = colors[Math.floor(Math.random() * colors.length)];
+        const left = random(0, 100);
+        const top = random(0, 100);
+        const delay = random(0, 8);
+        const floatDuration = random(15, 30);
+        const twinkleDuration = random(2, 5);
+        const rotation = random(0, 360);
+        const driftX = random(-60, 60);
+        const driftY = random(-80, 80);
+        const minOpacity = random(0.15, 0.35);
+        const maxOpacity = random(0.5, 0.85);
+
+        // Apply styles
+        star.style.cssText = `
+            width: ${size}px;
+            height: ${size}px;
+            left: ${left}%;
+            top: ${top}%;
+            --delay: ${delay}s;
+            --float-duration: ${floatDuration}s;
+            --twinkle-duration: ${twinkleDuration}s;
+            --rotation: ${rotation}deg;
+            --drift-x: ${driftX}px;
+            --drift-y: ${driftY}px;
+            --min-opacity: ${minOpacity};
+            --max-opacity: ${maxOpacity};
+            --star-color: ${colorSet.shadow};
+        `;
+
+        // Add SVG star
+        star.appendChild(createStarSVG(colorSet.color));
+        container.appendChild(star);
+    }
+}

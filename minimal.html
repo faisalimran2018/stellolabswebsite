@@ -1,0 +1,1869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StelloLabs — AI Designed Around People</title>
+<meta name="description" content="StelloLabs. Ultra-minimalist AI engineering studio. Computer Vision, Multimodal Speech, Domain LLMs, and Sensor Intelligence.">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@300;400;500&family=Inter:wght@200;300;400;500&display=swap" rel="stylesheet">
+<script>
+(function(){
+  try {
+    const s = localStorage.getItem('stello-theme');
+    const p = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+    if (s === 'light' || (!s && p)) {
+      document.documentElement.setAttribute('data-theme', 'light');
+    }
+  } catch(e) {}
+})();
+</script>
+<style>
+:root{
+  --bg:#040507;
+  --fg:#f2f4f8;
+  --dim:rgba(242,244,248,0.55);
+  --faint:rgba(242,244,248,0.22);
+  --border:rgba(255,255,255,0.08);
+  --border-focus:rgba(106,168,255,0.45);
+  --accent:#6aa8ff;
+  --accent-glow:rgba(106,168,255,0.3);
+  --ease:cubic-bezier(0.16, 1, 0.3, 1);
+  --mono:'JetBrains Mono', ui-monospace, monospace;
+  --font-robotic:'Orbitron', 'Chakra Petch', sans-serif;
+  --font-tech:'Chakra Petch', 'JetBrains Mono', monospace;
+  --header-bg:linear-gradient(180deg,rgba(4,5,7,0.7),transparent);
+  --controls-bg:rgba(4,5,7,0.65);
+  --pill-bg:#fff;
+  --pill-fg:#040507;
+  --scrim-stop1:rgba(4,5,7,0.95);
+  --scrim-stop2:rgba(4,5,7,0.4);
+  --scrim-stop3:rgba(4,5,7,0.2);
+  --scrim-side:rgba(4,5,7,0.7);
+  --hero-title-grad:linear-gradient(180deg,#ffffff 25%,rgba(255,255,255,0.38) 100%);
+  --logo-filter:invert(1) grayscale(1) brightness(2);
+  --partner-filter:grayscale(1) brightness(0) invert(1);
+  --partner-opacity:0.38;
+}
+
+[data-theme="light"]{
+  --bg:#f8f9fc;
+  --fg:#080a0f;
+  --dim:rgba(8,10,15,0.68);
+  --faint:rgba(8,10,15,0.30);
+  --border:rgba(0,0,0,0.09);
+  --border-focus:rgba(37,99,235,0.5);
+  --accent:#2563eb;
+  --accent-glow:rgba(37,99,235,0.25);
+  --header-bg:linear-gradient(180deg,rgba(248,249,252,0.92),rgba(248,249,252,0.6) 80%,transparent);
+  --controls-bg:rgba(255,255,255,0.92);
+  --pill-bg:#080a0f;
+  --pill-fg:#ffffff;
+  --scrim-stop1:rgba(248,249,252,0.96);
+  --scrim-stop2:rgba(248,249,252,0.60);
+  --scrim-stop3:rgba(248,249,252,0.15);
+  --scrim-side:rgba(248,249,252,0.75);
+  --hero-title-grad:linear-gradient(180deg,#080a0f 30%,rgba(8,10,15,0.55) 100%);
+  --logo-filter:grayscale(1) brightness(0.12);
+  --partner-filter:grayscale(1) brightness(0.18);
+  --partner-opacity:0.55;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--bg);transition:background .35s var(--ease), color .35s var(--ease)}
+body{
+  font-family:Inter,system-ui,sans-serif;
+  font-weight:300;
+  color:var(--fg);
+  background:var(--bg);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  transition:background .35s var(--ease), color .35s var(--ease);
+}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{background:none;border:none;color:inherit;font:inherit;cursor:pointer}
+
+/* Subtle Film Grain */
+.grain{
+  position:fixed;inset:0;width:100%;height:100%;
+  pointer-events:none;z-index:99;opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+[data-theme="light"] .grain{opacity:.02}
+
+/* Fluid Magnetic Cursor */
+.custom-cursor{
+  position:fixed;top:0;left:0;
+  width:8px;height:8px;border-radius:50%;
+  background:#fff;pointer-events:none;z-index:100;
+  transform:translate(-50%,-50%);
+  mix-blend-mode:difference;
+  transition:transform .08s ease-out, opacity .2s;
+}
+.cursor-pill{
+  position:fixed;top:0;left:0;
+  padding:6px 14px;border-radius:100px;
+  background:rgba(255,255,255,0.92);color:#040507;
+  font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.12em;
+  text-transform:uppercase;pointer-events:none;z-index:101;
+  transform:translate(-50%,-50%) scale(0);
+  transition:transform .22s var(--ease), opacity .22s;
+  box-shadow:0 8px 30px rgba(0,0,0,0.5);
+  white-space:nowrap;opacity:0;
+}
+.cursor-pill.active{transform:translate(-50%,-50%) scale(1);opacity:1}
+[data-theme="light"] .cursor-pill{background:#080a0f;color:#fff}
+
+/* Intro Overlay */
+.intro-mark{
+  position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(0.9);
+  z-index:80;display:flex;flex-direction:column;align-items:center;gap:14px;
+  pointer-events:none;opacity:0;transition:opacity .6s var(--ease), transform .8s var(--ease);
+}
+.intro-mark.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.intro-mark.hide{opacity:0;transform:translate(-50%,-50%) scale(1.15)}
+.intro-emblem{
+  font-size:26px;color:var(--accent);filter:drop-shadow(0 0 16px var(--accent));
+}
+.intro-text{
+  font-family:var(--mono);font-size:10px;letter-spacing:.45em;text-transform:uppercase;color:var(--fg);
+}
+
+/* Nav Header */
+header{
+  position:fixed;inset:0 0 auto 0;z-index:50;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:22px clamp(20px,5vw,64px);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  background:var(--header-bg);
+  opacity:0;transform:translateY(-16px);
+  transition:opacity .8s var(--ease), transform .8s var(--ease), background .35s var(--ease);
+}
+header.ready{opacity:1;transform:translateY(0)}
+.brand{display:flex;align-items:center;gap:14px}
+.brand img{height:24px;filter:var(--logo-filter);transition:filter .35s var(--ease)}
+.status-pill{
+  font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--dim);
+  display:inline-flex;align-items:center;gap:7px;text-transform:uppercase;
+}
+.status-dot{
+  width:6px;height:6px;border-radius:50%;background:#38ef7d;
+  box-shadow:0 0 10px #38ef7d;animation:pulse-dot 2.4s infinite;
+}
+@keyframes pulse-dot{0%,100%{opacity:1}50%{opacity:.35}}
+
+.header-right{display:flex;align-items:center;gap:24px}
+header nav{display:flex;gap:28px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-family:var(--mono)}
+header nav a{color:var(--dim);transition:color .3s;display:inline-block}
+header nav a:hover{color:var(--fg)}
+
+/* Minimalist Theme Toggle Button */
+.theme-toggle{
+  width:32px;height:32px;border-radius:50%;
+  border:1px solid var(--border);
+  background:var(--controls-bg);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  color:var(--dim);
+  display:grid;place-items:center;
+  cursor:pointer;
+  transition:all .25s var(--ease);
+}
+.theme-toggle:hover{
+  color:var(--fg);
+  border-color:var(--border-focus);
+  transform:scale(1.08);
+}
+.theme-toggle svg{
+  width:15px;height:15px;
+  transition:transform .4s var(--ease);
+}
+.sun-icon{display:block}
+.moon-icon{display:none}
+
+[data-theme="light"] .sun-icon{display:none}
+[data-theme="light"] .moon-icon{display:block}
+
+/* Hero Section */
+.hero{
+  position:relative;height:100svh;display:grid;place-items:center;
+  overflow:hidden;text-align:center;padding:0 24px;
+}
+#stars{position:absolute;inset:0;width:100%;height:100%}
+.hero-glow{
+  position:absolute;width:68vmin;height:68vmin;border-radius:50%;
+  background:radial-gradient(circle,rgba(106,168,255,0.2),rgba(40,80,180,0.05) 50%,transparent 70%);
+  filter:blur(40px);pointer-events:none;
+  animation:aurora 12s ease-in-out infinite alternate;
+}
+@keyframes aurora{
+  0%{transform:translate(-6%, -5%) scale(1)}
+  100%{transform:translate(6%, 5%) scale(1.2)}
+}
+.hero-content{position:relative;z-index:2;max-width:960px}
+.hero-tag{
+  font-family:var(--mono);font-size:11px;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:20px;display:inline-block;opacity:.85;
+}
+.hero h1{
+  font-weight:200;font-size:clamp(46px,9.5vw,144px);letter-spacing:-.045em;line-height:0.96;
+  background:var(--hero-title-grad);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p{
+  margin:28px auto 0;max-width:440px;font-size:14px;line-height:1.6;
+  color:var(--dim);letter-spacing:.02em;
+}
+.scroll-indicator{
+  position:absolute;bottom:32px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  font-family:var(--mono);font-size:10px;letter-spacing:.25em;color:var(--dim);
+  text-transform:uppercase;opacity:.65;
+}
+.scroll-line{
+  width:1px;height:48px;background:linear-gradient(var(--fg),transparent);
+  transform-origin:top;animation:drop 2.2s var(--ease) infinite;
+}
+@keyframes drop{
+  0%{transform:scaleY(0)}50%{transform:scaleY(1);opacity:1}100%{opacity:0;transform:scaleY(1)}
+}
+
+/* Domain Sections with Inline Project Carousels */
+.domain-section{
+  position:relative;
+  height:100svh;
+  min-height:680px;
+  overflow:hidden;
+  border-top:1px solid var(--border);
+  background:var(--bg);
+}
+
+/* Slides Container (Swipe & Drag Ready) */
+.slides-container{
+  position:relative;width:100%;height:100%;
+  cursor:grab;user-select:none;
+}
+.slides-container.dragging{cursor:grabbing}
+
+.project-slide{
+  position:absolute;inset:0;width:100%;height:100%;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:clamp(32px,6vw,96px);opacity:0;pointer-events:none;
+  transition:opacity .7s var(--ease), transform .7s var(--ease);
+  transform:scale(1.02);
+}
+.project-slide.active{
+  opacity:1;pointer-events:auto;transform:scale(1);z-index:2;
+}
+
+/* Background Media */
+.slide-bg{
+  position:absolute;inset:-4%;width:108%;height:108%;
+  object-fit:cover;filter:brightness(0.65) contrast(1.1);
+  transition:transform 1.2s var(--ease), filter .8s;
+  will-change:transform;
+}
+.project-slide:hover .slide-bg{filter:brightness(0.78) contrast(1.15)}
+
+/* Vignette / Scrim */
+.slide-scrim{
+  position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:
+    linear-gradient(to top, var(--scrim-stop1) 0%, var(--scrim-stop2) 45%, var(--scrim-stop3) 100%),
+    linear-gradient(to right, var(--scrim-side) 0%, transparent 60%);
+  transition:background .35s var(--ease);
+}
+
+/* HUD Overlays */
+.hud-layer{
+  position:absolute;inset:0;pointer-events:none;z-index:2;
+}
+.hud-box{
+  position:absolute;border:1px solid rgba(106,168,255,0.6);
+  box-shadow:0 0 24px rgba(106,168,255,0.18);
+  display:flex;flex-direction:column;justify-content:space-between;padding:10px;
+  animation:hud-float 6s ease-in-out infinite alternate;
+}
+[data-theme="light"] .hud-box{
+  border-color:rgba(37,99,235,0.45);
+  box-shadow:0 0 20px rgba(37,99,235,0.12);
+}
+[data-theme="light"] .hud-tag{
+  background:rgba(255,255,255,0.92);
+  color:var(--accent);
+  border:1px solid rgba(0,0,0,0.08);
+}
+[data-theme="light"] .partner-logo{
+  filter:var(--partner-filter);
+  opacity:var(--partner-opacity);
+}
+[data-theme="light"] .partner-logo:hover{
+  filter:none;
+  opacity:1;
+}
+[data-theme="light"] .contact-link{
+  border-bottom-color:var(--border-focus);
+}
+[data-theme="light"] .contact-terminal{
+  box-shadow:0 12px 36px rgba(0,0,0,0.06);
+}
+[data-theme="light"] .copy-btn{
+  background:rgba(0,0,0,0.04);
+  border-color:var(--border);
+  color:var(--dim);
+}
+[data-theme="light"] .copy-btn:hover{
+  background:rgba(0,0,0,0.08);
+  color:var(--fg);
+  border-color:rgba(37,99,235,0.35);
+}
+[data-theme="light"] .copy-btn.copied{
+  background:#2563eb;
+  color:#fff;
+  border-color:#2563eb;
+}
+[data-theme="light"] .slide-bg{filter:brightness(0.88) contrast(1.05)}
+[data-theme="light"] .hero-glow{
+  background:radial-gradient(circle,rgba(37,99,235,0.12),rgba(59,130,246,0.03) 50%,transparent 70%);
+}
+[data-theme="light"] .contact-aurora{
+  background:radial-gradient(circle,rgba(37,99,235,0.12),transparent 68%);
+}
+[data-theme="light"] .status-dot{
+  background:#10b981;
+  box-shadow:0 0 10px rgba(16,185,129,0.5);
+}
+[data-theme="light"] .bot-head-svg rect:first-of-type{
+  fill:#ffffff;
+}
+[data-theme="light"] .bot-head-svg line:last-of-type{
+  stroke:rgba(0,0,0,0.22);
+}
+[data-theme="light"] .bot-ring-bg{
+  stroke:rgba(0,0,0,0.08);
+}
+[data-theme="light"] .c-tab:hover{
+  background:rgba(0,0,0,0.05);
+}
+[data-theme="light"] .arrow-btn:hover{
+  background:rgba(0,0,0,0.06);
+}
+[data-theme="light"] .ai-bot-loader:hover{
+  border-color:var(--border-focus);
+  background:rgba(255,255,255,0.98);
+}
+@keyframes hud-float{
+  0%{transform:translateY(0)}
+  100%{transform:translateY(-8px)}
+}
+.hud-box::before, .hud-box::after{
+  content:"+";position:absolute;color:var(--accent);font-family:var(--mono);font-size:14px;
+}
+.hud-box::before{top:-8px;left:-6px}
+.hud-box::after{bottom:-8px;right:-6px}
+.hud-tag{
+  font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--accent);
+  background:rgba(4,5,7,0.8);padding:4px 8px;width:fit-content;border-radius:2px;
+}
+
+/* Specific HUD Coordinates */
+.hud-textile{top:32%;right:22%;width:250px;height:180px}
+.hud-plates{top:30%;right:24%;width:260px;height:170px}
+.hud-brand{top:34%;right:20%;width:260px;height:170px;border-color:rgba(255,190,92,0.65)}
+.hud-brand .hud-tag{color:#ffbe5c}
+.hud-vehicle{top:28%;right:26%;width:280px;height:160px;border-color:rgba(56,239,125,0.65)}
+.hud-vehicle .hud-tag{color:#38ef7d}
+.hud-speech{top:36%;right:24%;width:270px;height:140px}
+.hud-lipsync{top:30%;right:22%;width:260px;height:170px;border-color:rgba(180,120,255,0.65)}
+.hud-lipsync .hud-tag{color:#c490ff}
+.hud-code{top:34%;right:24%;width:270px;height:160px}
+
+/* Fixed Section Top Controls (Clean Header atop slides) */
+.slide-top{
+  position:absolute;
+  top:clamp(28px,5vw,72px);
+  left:clamp(24px,5vw,80px);
+  right:clamp(24px,5vw,80px);
+  z-index:20;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  pointer-events:none;
+}
+.slide-top > *{
+  pointer-events:auto;
+}
+.domain-badge{
+  display:flex;flex-direction:column;gap:6px;
+}
+.domain-number{
+  font-family:var(--mono);font-size:13px;letter-spacing:.25em;color:var(--accent);
+}
+
+/* Project Carousel Switcher Tabs */
+.carousel-controls{
+  display:flex;align-items:center;gap:14px;
+}
+.carousel-tabs{
+  display:flex;gap:6px;background:var(--controls-bg);
+  padding:4px;border-radius:100px;border:1px solid var(--border);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  transition:background .35s var(--ease), border-color .35s var(--ease);
+}
+.c-tab{
+  font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+  padding:6px 14px;border-radius:100px;color:var(--dim);
+  transition:all .25s var(--ease);display:inline-block;
+}
+.c-tab:hover{color:var(--fg);background:rgba(255,255,255,0.06)}
+.c-tab.active{
+  color:var(--pill-fg);background:var(--pill-bg);font-weight:500;
+  box-shadow:0 2px 10px rgba(0,0,0,0.2);
+}
+
+/* AI Robot Cycle Loader Badge (Intuitive Micro-Progress) */
+.ai-bot-loader{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  background:var(--controls-bg);
+  border:1px solid var(--border);
+  padding:4px 12px 4px 6px;
+  border-radius:100px;
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  cursor:pointer;
+  user-select:none;
+  transition:border-color .3s, background .3s, transform .2s var(--ease);
+}
+.ai-bot-loader:hover{
+  border-color:var(--border-focus);
+}
+.bot-icon-wrap{
+  position:relative;
+  width:32px;
+  height:32px;
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+}
+.bot-ring{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  transform:rotate(-90deg);
+}
+.bot-ring-bg{
+  fill:none;
+  stroke:rgba(255,255,255,0.08);
+  stroke-width:2.4;
+}
+.bot-ring-fill{
+  fill:none;
+  stroke:var(--accent);
+  stroke-width:2.4;
+  stroke-linecap:round;
+  stroke-dasharray:94.25;
+  stroke-dashoffset:94.25;
+  filter:drop-shadow(0 0 4px var(--accent));
+  transition:stroke-dashoffset 0.1s linear, stroke 0.3s;
+}
+.bot-face{
+  width:20px;
+  height:20px;
+  color:var(--dim);
+  display:grid;
+  place-items:center;
+  transition:transform .25s var(--ease);
+}
+.bot-head-svg{
+  width:100%;
+  height:100%;
+}
+.bot-visor{
+  animation:visor-pulse 2.2s ease-in-out infinite alternate;
+  filter:drop-shadow(0 0 3px var(--accent));
+  transition:fill .3s;
+}
+@keyframes visor-pulse{
+  0%{fill:var(--accent);filter:drop-shadow(0 0 2px var(--accent));opacity:0.85}
+  50%{opacity:1}
+  100%{fill:#9ec5fe;filter:drop-shadow(0 0 6px #9ec5fe);opacity:1}
+}
+.bot-antenna-dot{
+  animation:antenna-blink 1.8s ease-in-out infinite alternate;
+}
+@keyframes antenna-blink{
+  0%{fill:var(--accent);opacity:0.6}
+  100%{fill:#38ef7d;opacity:1;filter:drop-shadow(0 0 4px #38ef7d)}
+}
+/* Paused State */
+.ai-bot-loader.paused .bot-visor{
+  fill:#ffbe5c;
+  filter:drop-shadow(0 0 4px #ffbe5c);
+  animation:none;
+}
+.ai-bot-loader.paused .bot-ring-fill{
+  stroke:#ffbe5c;
+  filter:drop-shadow(0 0 4px #ffbe5c);
+}
+.ai-bot-loader.paused .bot-antenna-dot{
+  fill:#ffbe5c;
+  filter:drop-shadow(0 0 4px #ffbe5c);
+  animation:none;
+}
+.bot-info{
+  display:flex;
+  flex-direction:column;
+  line-height:1.2;
+}
+.bot-status-tag{
+  font-family:var(--mono);
+  font-size:9px;
+  font-weight:500;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--accent);
+  transition:color .3s;
+}
+.ai-bot-loader.paused .bot-status-tag{
+  color:#ffbe5c;
+}
+.bot-timer-readout{
+  font-family:var(--mono);
+  font-size:10px;
+  color:var(--dim);
+  letter-spacing:.08em;
+}
+
+/* Carousel Arrow Stepper */
+.carousel-arrows{
+  display:flex;align-items:center;gap:6px;
+  background:var(--controls-bg);padding:4px 8px;border-radius:100px;
+  border:1px solid var(--border);backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  transition:background .35s var(--ease), border-color .35s var(--ease);
+}
+.arrow-btn{
+  width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
+  font-family:var(--mono);font-size:12px;color:var(--dim);
+  transition:all .2s;
+}
+.arrow-btn:hover{color:var(--fg);background:rgba(255,255,255,0.1)}
+.stepper-count{
+  font-family:var(--mono);font-size:10px;letter-spacing:.15em;color:var(--dim);
+  padding:0 4px;user-select:none;
+}
+
+/* Bottom Slide Content & Masked Headline Reveals (Feature 5) */
+.slide-bottom{
+  position:relative;z-index:3;max-width:1100px;
+}
+.mask-clip{
+  overflow:hidden;
+  display:block;
+}
+.mask-clip > *{
+  transform:translateY(115%);
+  opacity:0;
+  transition:transform .85s var(--ease), opacity .85s var(--ease);
+  will-change:transform, opacity;
+}
+.project-slide.active .mask-clip > *{
+  transform:translateY(0%);
+  opacity:1;
+}
+.project-slide.active .mask-clip:nth-child(1) > *{transition-delay:0.06s}
+.project-slide.active .mask-clip:nth-child(2) > *{transition-delay:0.16s}
+.project-slide.active .mask-clip:nth-child(3) > *{transition-delay:0.26s}
+
+.project-spec{
+  font-family:var(--mono);font-size:11px;letter-spacing:.25em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:12px;display:flex;align-items:center;gap:10px;
+}
+.project-spec::before{
+  content:"";display:inline-block;width:24px;height:1px;background:var(--accent);
+}
+.project-title{
+  font-weight:200;font-size:clamp(48px,9.5vw,144px);
+  letter-spacing:-.045em;line-height:.94;margin-bottom:18px;
+}
+.project-desc{
+  font-size:clamp(14px,1.4vw,17px);color:var(--dim);
+  max-width:580px;line-height:1.6;font-weight:300;
+}
+
+/* Partner Logo Marquee */
+.partners-section{
+  padding:clamp(60px,10vw,120px) 0;
+  border-top:1px solid var(--border);
+  overflow:hidden;position:relative;background:var(--bg);
+}
+.partners-header{
+  text-align:center;font-family:var(--mono);font-size:11px;letter-spacing:.3em;
+  text-transform:uppercase;color:var(--faint);margin-bottom:48px;
+}
+.marquee{
+  display:flex;width:fit-content;gap:64px;
+  animation:scroll-marquee 32s linear infinite;
+  align-items:center;
+}
+.marquee:hover{animation-play-state:paused}
+@keyframes scroll-marquee{
+  0%{transform:translateX(0)}
+  100%{transform:translateX(-50%)}
+}
+.partner-logo{
+  height:36px;width:auto;max-width:140px;object-fit:contain;
+  filter:grayscale(1) brightness(0) invert(1);
+  opacity:.38;transition:opacity .35s, filter .35s;flex-shrink:0;
+}
+.partner-logo:hover{opacity:1;filter:grayscale(0) brightness(1.2) invert(0)}
+
+/* Direct Contact Section (Robotic Precision) */
+.contact{
+  position:relative;
+  min-height:90svh;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  padding:clamp(60px,10vw,120px) 24px;
+  border-top:1px solid var(--border);
+  overflow:hidden;
+  background:var(--bg);
+}
+.contact-aurora{
+  position:absolute;width:72vmin;height:72vmin;border-radius:50%;
+  background:radial-gradient(circle,rgba(106,168,255,0.14),transparent 68%);
+  filter:blur(60px);pointer-events:none;
+}
+.contact-inner{
+  position:relative;
+  z-index:2;
+  max-width:760px;
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+.contact-label{
+  font-family:var(--font-robotic);
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.3em;
+  text-transform:uppercase;
+  color:var(--accent);
+  margin-bottom:16px;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+}
+.contact-label::before, .contact-label::after{
+  content:"//";
+  opacity:0.5;
+  color:var(--dim);
+}
+.contact h2{
+  font-family:var(--font-robotic);
+  font-weight:600;
+  font-size:clamp(22px,3vw,38px);
+  letter-spacing:.02em;
+  line-height:1.28;
+  margin-bottom:14px;
+  text-transform:uppercase;
+  color:var(--fg);
+}
+.contact-sub{
+  font-family:var(--font-tech);
+  font-size:11px;
+  letter-spacing:.16em;
+  color:var(--dim);
+  text-transform:uppercase;
+  margin-bottom:34px;
+  max-width:480px;
+  line-height:1.6;
+}
+
+/* Robotic HUD Comms Terminal Card */
+.contact-terminal{
+  width:100%;
+  max-width:540px;
+  background:var(--controls-bg);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:24px 28px;
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  box-shadow:0 12px 40px rgba(0,0,0,0.25);
+  position:relative;
+  transition:border-color .35s, background .35s, box-shadow .35s;
+}
+.contact-terminal:hover{
+  border-color:var(--border-focus);
+}
+.contact-terminal::before, .contact-terminal::after{
+  content:"+";
+  position:absolute;
+  color:var(--accent);
+  font-family:var(--mono);
+  font-size:13px;
+  line-height:1;
+}
+.contact-terminal::before{top:8px;left:10px}
+.contact-terminal::after{bottom:8px;right:10px}
+
+.terminal-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding-bottom:14px;
+  margin-bottom:18px;
+  border-bottom:1px solid var(--border);
+  font-family:var(--font-tech);
+  font-size:10px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--dim);
+}
+.terminal-status{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  color:var(--accent);
+  font-family:var(--font-robotic);
+  font-size:9px;
+  letter-spacing:.12em;
+}
+.terminal-status-dot{
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:var(--accent);
+  box-shadow:0 0 8px var(--accent);
+  animation:pulse-dot 2s infinite;
+}
+
+.email-box{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:16px;
+}
+.contact-link{
+  font-family:var(--font-robotic);
+  font-weight:600;
+  font-size:clamp(16px,2vw,22px);
+  letter-spacing:.06em;
+  color:var(--fg);
+  border-bottom:1px solid var(--border-focus);
+  padding-bottom:6px;
+  transition:border-color .3s, color .3s, transform .25s var(--ease);
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+}
+.contact-link svg{
+  width:18px;
+  height:18px;
+  stroke:var(--accent);
+  transition:transform .3s var(--ease);
+}
+.contact-link:hover{
+  color:var(--accent);
+  border-bottom-color:var(--accent);
+  transform:translateY(-1px);
+}
+.contact-link:hover svg{
+  transform:translate(3px, -3px);
+}
+
+.copy-btn{
+  background:rgba(255,255,255,0.04);
+  border:1px solid var(--border);
+  color:var(--dim);
+  font-family:var(--font-robotic);
+  font-size:10px;
+  font-weight:500;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  padding:8px 18px;
+  border-radius:100px;
+  cursor:pointer;
+  transition:all .25s var(--ease);
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+}
+.copy-btn:hover{
+  background:rgba(255,255,255,0.08);
+  color:var(--fg);
+  border-color:var(--border-focus);
+}
+.copy-btn.copied{
+  background:#38ef7d;
+  color:#040507;
+  border-color:#38ef7d;
+}
+
+/* Footer */
+footer{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:32px clamp(20px,5vw,64px);border-top:1px solid var(--border);
+  font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--faint);
+  background:var(--bg);
+  transition:background .35s var(--ease), border-color .35s var(--ease);
+}
+footer a{color:var(--dim);transition:color .3s}
+footer a:hover{color:var(--fg)}
+
+/* Reveal Animations */
+.rv{
+  opacity:0;transform:translateY(32px);
+  transition:opacity 1.2s var(--ease), transform 1.2s var(--ease);
+}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:900px){
+  .status-pill{display:none}
+  .carousel-tabs{display:none}
+  .project-slide{padding:28px 20px}
+  .custom-cursor, .cursor-pill{display:none!important}
+  .hud-box{transform:scale(0.85);right:10%}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  .mask-clip > *{transform:none!important;opacity:1!important}
+}
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+<div class="custom-cursor" id="cursor"></div>
+<div class="cursor-pill" id="cursor-pill">View ↗</div>
+
+<!-- Constellation Logo Intro Mark (Feature 8) -->
+<div class="intro-mark" id="intro-mark">
+  <span class="intro-emblem">✦</span>
+  <span class="intro-text">STELLOLABS</span>
+</div>
+
+<!-- Header -->
+<header id="main-header">
+  <div class="brand">
+    <a href="#" class="magnetic"><img src="logo.png" alt="StelloLabs"></a>
+    <div class="status-pill">
+      <span class="status-dot"></span>
+      <span>Available for Select Engagements</span>
+    </div>
+  </div>
+  <div class="header-right">
+    <nav>
+      <a href="#vision" class="magnetic" data-cursor="Vision">Vision</a>
+      <a href="#speech" class="magnetic" data-cursor="Speech">Speech</a>
+      <a href="#language" class="magnetic" data-cursor="Language">Language</a>
+      <a href="#perception" class="magnetic" data-cursor="Perception">Perception</a>
+      <a href="#contact" class="magnetic" data-cursor="Talk">Contact</a>
+    </nav>
+    <button class="theme-toggle magnetic" id="theme-toggle" aria-label="Toggle light or dark theme" data-cursor="Theme" title="Toggle light/dark theme">
+      <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="5"></circle>
+        <line x1="12" y1="1" x2="12" y2="3"></line>
+        <line x1="12" y1="21" x2="12" y2="23"></line>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+        <line x1="1" y1="12" x2="3" y2="12"></line>
+        <line x1="21" y1="12" x2="23" y2="12"></line>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+      </svg>
+      <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+  <canvas id="stars"></canvas>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="mask-clip">
+      <span class="hero-tag">STELLOLABS // INTELLIGENCE STUDIO</span>
+    </div>
+    <div class="mask-clip">
+      <h1>AI, designed around people.</h1>
+    </div>
+    <div class="mask-clip">
+      <p>We build production-grade artificial intelligence systems with quiet precision and human-first engineering.</p>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <span>Scroll to explore projects</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- SECTION 01: COMPUTER VISION (WITH INLINE CAROUSEL) -->
+<section class="domain-section domain-carousel" id="vision" data-domain="vision">
+  <div class="slide-top">
+    <div class="domain-badge">
+      <span class="domain-number">01 // COMPUTER VISION</span>
+    </div>
+    <div class="carousel-controls">
+      <div class="carousel-tabs">
+        <button class="c-tab active magnetic" data-target="0">01 Textile QC</button>
+        <button class="c-tab magnetic" data-target="1">02 Plates &amp; Billboards</button>
+        <button class="c-tab magnetic" data-target="2">03 Brand Shield</button>
+      </div>
+
+      <!-- AI Robot Loader Badge -->
+      <div class="ai-bot-loader magnetic" data-cursor="Auto Cycle" title="Auto-advance cycle • Hover or click to pause">
+        <div class="bot-icon-wrap">
+          <svg class="bot-ring" viewBox="0 0 36 36">
+            <circle class="bot-ring-bg" cx="18" cy="18" r="15"></circle>
+            <circle class="bot-ring-fill" cx="18" cy="18" r="15"></circle>
+          </svg>
+          <div class="bot-face">
+            <svg class="bot-head-svg" viewBox="0 0 24 24" fill="none">
+              <line x1="12" y1="2" x2="12" y2="5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></line>
+              <circle class="bot-antenna-dot" cx="12" cy="2" r="1.2" fill="var(--accent)"></circle>
+              <rect x="4" y="5" width="16" height="14" rx="4" stroke="currentColor" stroke-width="1.4" fill="rgba(6,9,16,0.92)"></rect>
+              <rect class="bot-visor" x="7" y="9" width="10" height="4" rx="2" fill="var(--accent)"></rect>
+              <line x1="8" y1="16" x2="16" y2="16" stroke="rgba(255,255,255,0.3)" stroke-width="1" stroke-linecap="round" stroke-dasharray="1 2"></line>
+            </svg>
+          </div>
+        </div>
+        <div class="bot-info">
+          <span class="bot-status-tag">SCANNING</span>
+          <span class="bot-timer-readout">01 / 03</span>
+        </div>
+      </div>
+
+      <div class="carousel-arrows">
+        <button class="arrow-btn prev-btn magnetic" aria-label="Previous">←</button>
+        <button class="arrow-btn next-btn magnetic" aria-label="Next">→</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="slides-container">
+
+    <!-- Slide 1: Textile QC -->
+    <div class="project-slide active" data-index="0" data-cursor="Textile QC">
+      <img class="slide-bg" src="images/computer-vision.png" alt="Industrial Textile Flaw Inspection" loading="lazy">
+      <div class="slide-scrim"></div>
+      <div class="hud-layer" aria-hidden="true">
+        <div class="hud-box hud-textile">
+          <span class="hud-tag">YOLOV8 + TENSORRT // EDGE QC</span>
+          <span class="hud-tag">&lt; 12ms INFERENCE // 99.4% ACCURACY</span>
+        </div>
+      </div>
+      <div class="slide-bottom">
+        <div class="mask-clip">
+          <div class="project-spec">Industrial Manufacturing // Sub-Millimeter Inspection</div>
+        </div>
+        <div class="mask-clip">
+          <h2 class="project-title">Textile QC</h2>
+        </div>
+        <div class="mask-clip">
+          <p class="project-desc">Production computer vision system for continuous textile lines. Detects weft breaks, hole defects, and oil stains on high-speed looms in under 12 milliseconds with 99.4% verified accuracy.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 2: License Plate & Billboard Detection -->
+    <div class="project-slide" data-index="1" data-cursor="Detection">
+      <img class="slide-bg" src="images/geospatial.png" alt="Plate & Billboard Detection" loading="lazy">
+      <div class="slide-scrim"></div>
+      <div class="hud-layer" aria-hidden="true">
+        <div class="hud-box hud-plates">
+          <span class="hud-tag">OUTDOOR PERCEPTION MODEL</span>
+          <span class="hud-tag">40,000 ANNOTATED IMAGE DATASET</span>
+        </div>
+      </div>
+      <div class="slide-bottom">
+        <div class="mask-clip">
+          <div class="project-spec">Outdoor Spatial Analytics // High-Accuracy OCR</div>
+        </div>
+        <div class="mask-clip">
+          <h2 class="project-title">Perception OCR</h2>
+        </div>
+        <div class="mask-clip">
+          <p class="project-desc">Automatic license plate recognition (LPR) and outdoor billboard detection pipeline trained on over 40,000 real-world annotated images across adverse angles, motion blur, and variable lighting.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 3: Brand Shield -->
+    <div class="project-slide" data-index="2" data-cursor="Brand Shield">
+      <img class="slide-bg" src="images/custom-ai.png" alt="Counterfeit Brand Protection" loading="lazy">
+      <div class="slide-scrim"></div>
+      <div class="hud-layer" aria-hidden="true">
+        <div class="hud-box hud-brand">
+          <span class="hud-tag">GLOBAL TRADEMARK SCANNER</span>
+          <span class="hud-tag">20,000+ CATALOG IMAGES CLASSIFIED</span>
+        </div>
+      </div>
+      <div class="slide-bottom">
+        <div class="mask-clip">
+          <div class="project-spec">Brand Protection // E-Commerce Classification</div>
+        </div>
+        <div class="mask-clip">
+          <h2 class="project-title">Brand Shield</h2>
+        </div>
+        <div class="mask-clip">
+          <p class="project-desc">Computer vision classifier trained on 20,000+ scraped brand products across global e-commerce channels to reliably isolate counterfeit goods and trademark infringements.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SECTION 02: SPEECH & MULTIMODAL (WITH INLINE CAROUSEL) -->
+<section class="domain-section domain-carousel" id="speech" data-domain="speech">
+  <div class="slide-top">
+    <div class="domain-badge">
+      <span class="domain-number">02 // SPEECH &amp; MULTIMODAL</span>
+    </div>
+    <div class="carousel-controls">
+      <div class="carousel-tabs">
+        <button class="c-tab active magnetic" data-target="0">01 Live Transcriber</button>
+        <button class="c-tab magnetic" data-target="1">02 Lip-Sync GAN</button>
+        <button class="c-tab magnetic" data-target="2">03 Audio Redaction</button>
+      </div>
+
+      <!-- AI Robot Loader Badge -->
+      <div class="ai-bot-loader magnetic" data-cursor="Auto Cycle" title="Auto-advance cycle • Hover or click to pause">
+        <div class="bot-icon-wrap">
+          <svg class="bot-ring" viewBox="0 0 36 36">
+            <circle class="bot-ring-bg" cx="18" cy="18" r="15"></circle>
+            <circle class="bot-ring-fill" cx="18" cy="18" r="15"></circle>
+          </svg>
+          <div class="bot-face">
+            <svg class="bot-head-svg" viewBox="0 0 24 24" fill="none">
+              <line x1="12" y1="2" x2="12" y2="5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></line>
+              <circle class="bot-antenna-dot" cx="12" cy="2" r="1.2" fill="var(--accent)"></circle>
+              <rect x="4" y="5" width="16" height="14" rx="4" stroke="currentColor" stroke-width="1.4" fill="rgba(6,9,16,0.92)"></rect>
+              <rect class="bot-visor" x="7" y="9" width="10" height="4" rx="2" fill="var(--accent)"></rect>
+              <line x1="8" y1="16" x2="16" y2="16" stroke="rgba(255,255,255,0.3)" stroke-width="1" stroke-linecap="round" stroke-dasharray="1 2"></line>
+            </svg>
+          </div>
+        </div>
+        <div class="bot-info">
+          <span class="bot-status-tag">SCANNING</span>
+          <span class="bot-timer-readout">01 / 03</span>
+        </div>
+      </div>
+
+      <div class="carousel-arrows">
+        <button class="arrow-btn prev-btn magnetic" aria-label="Previous">←</button>
+        <button class="arrow-btn next-btn magnetic" aria-label="Next">→</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="slides-container">
+
+    <!-- Slide 1: Live Speech-to-Text -->
+    <div class="project-slide active" data-index="0" data-cursor="Whisper API">
+      <img class="slide-bg" src="images/generative-ai.png" alt="High-Throughput Speech Engine" loading="lazy">
+      <div class="slide-scrim"></div>
+      <div class="hud-layer" aria-hidden="true">
+        <div class="hud-box hud-speech">
+          <span class="hud-tag">OPENAI WHISPER ASR ENGINE</span>
+          <span class="hud-tag">LIVE PROCEEDINGS // SUB-SECOND LATENCY</span>
+        </div>
+      </div>
+      <div class="slide-bottom">
+        <div class="mask-clip">
+          <div class="project-spec">Institutional Speech AI // Official Proceedings</div>
+        </div>
+        <div class="mask-clip">
+          <h2 class="project-title">Transcriber</h2>
+        </div>
+        <div class="mask-clip">
+          <p class="project-desc">High-throughput speech-to-text transcription engine engineered for live government proceedings. Callable as a cross-platform API across web, desktop, and microservices.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 2: Lip-Sync GAN -->
+    <div class="project-slide" data-index="1" data-cursor="Lip-Sync">
+      <img class="slide-bg" src="images/services/ai-chatbot.gif" alt="Video Lip-Sync Pipeline" loading="lazy">
+      <div class="slide-scrim"></div>
+      <div class="hud-layer" aria-hidden="true">
+        <div class="hud-box hud-lipsync">
+          <span class="hud-tag">WAV2LIP GAN + TORTOISE TTS</span>
+          <span class="hud-tag">CROSS-LINGUAL SPEECH SYNCHRONIZATION</span>
+        </div>
+      </div>
+      <div class="slide-bottom">
+        <div class="mask-clip">
+          <div class="project-spec">Automated Dubbing // Video Lip-Sync Pipeline</div>
+        </div>
+        <div class="mask-clip">
+          <h2 class="project-title">LipSync AI</h2>
+        </div>
+        <div class="mask-clip">
+          <p class="project-desc">End-to-end automated video translation pipeline converting spoken foreign video into natural English, coupling Whisper ASR with LLM translation, voice cloning, and a Wav2Lip GAN model.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 3: Audio Redaction -->
+    <div class="project-slide" data-index="2" data-cursor="Safety">
+      <img class="slide-bg" src="images/services/coding-dev.gif" alt="Audio Profanity Redaction" loading="lazy">
+      <div class="slide-scrim"></div>
+      <div class="hud-layer" aria-hidden="true">
+        <div class="hud-box hud-speech">
+          <span class="hud-tag">AUDIO TRUST &amp; SAFETY ENGINE</span>
+          <span class="hud-tag">ACOUSTIC WORD-BOUNDARY REDACTION</span>
+        </div>
+      </div>
+      <div class="slide-bottom">
+        <div class="mask-clip">
+          <div class="project-spec">Audio Safety // Acoustic Boundary Detection</div>
+        </div>
+        <div class="mask-clip">
+          <h2 class="project-title">SafeAudio</h2>
+        </div>
+        <div class="mask-clip">
+          <p class="project-desc">Automated acoustic pipeline detecting offensive profanity across continuous audio streams, accurately inserting censor tones at exact word boundaries without degrading adjacent speech.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SECTION 03: DOMAIN LLMS & REASONING (WITH INLINE CAROUSEL) -->
+<section class="domain-section domain-carousel" id="language" data-domain="language">
+  <div class="slide-top">
+    <div class="domain-badge">
+      <span class="domain-number">03 // DOMAIN LLMS &amp; REASONING</span>
+    </div>
+    <div class="carousel-controls">
+      <div class="carousel-tabs">
+        <button class="c-tab active magnetic" data-target="0">01 Jinja Fine-Tune</button>
+        <button class="c-tab magnetic" data-target="1">02 Academic Tutor</button>
+        <button class="c-tab magnetic" data-target="2">03 Pre-Op Bot</button>
+      </div>
+
+      <!-- AI Robot Loader Badge -->
+      <div class="ai-bot-loader magnetic" data-cursor="Auto Cycle" title="Auto-advance cycle • Hover or click to pause">
+        <div class="bot-icon-wrap">
+          <svg class="bot-ring" viewBox="0 0 36 36">
+            <circle class="bot-ring-bg" cx="18" cy="18" r="15"></circle>
+            <circle class="bot-ring-fill" cx="18" cy="18" r="15"></circle>
+          </svg>
+          <div class="bot-face">
+            <svg class="bot-head-svg" viewBox="0 0 24 24" fill="none">
+              <line x1="12" y1="2" x2="12" y2="5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></line>
+              <circle class="bot-antenna-dot" cx="12" cy="2" r="1.2" fill="var(--accent)"></circle>
+              <rect x="4" y="5" width="16" height="14" rx="4" stroke="currentColor" stroke-width="1.4" fill="rgba(6,9,16,0.92)"></rect>
+              <rect class="bot-visor" x="7" y="9" width="10" height="4" rx="2" fill="var(--accent)"></rect>
+              <line x1="8" y1="16" x2="16" y2="16" stroke="rgba(255,255,255,0.3)" stroke-width="1" stroke-linecap="round" stroke-dasharray="1 2"></line>
+            </svg>
+          </div>
+        </div>
+        <div class="bot-info">
+          <span class="bot-status-tag">SCANNING</span>
+          <span class="bot-timer-readout">01 / 03</span>
+        </div>
+      </div>
+
+      <div class="carousel-arrows">
+        <button class="arrow-btn prev-btn magnetic" aria-label="Previous">←</button>
+        <button class="arrow-btn next-btn magnetic" aria-label="Next">→</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="slides-container">
+
+    <!-- Slide 1: Domain Fine-Tuning on Code -->
+    <div class="project-slide active" data-index="0" data-cursor="DeepSeek">
+      <img class="slide-bg" src="images/services/ai-code.gif" alt="Domain LLM Fine-Tuning" loading="lazy">
+      <div class="slide-scrim"></div>
+      <div class="hud-layer" aria-hidden="true">
+        <div class="hud-box hud-code">
+          <span class="hud-tag">DEEPSEEK CODER // JINJA FINE-TUNE</span>
+          <span class="hud-tag">HIGH SYNTAX ACCURACY // ZERO DRIFT</span>
+        </div>
+      </div>
+      <div class="slide-bottom">
+        <div class="mask-clip">
+          <div class="project-spec">Foundation Model Adaptation // Enterprise Syntax</div>
+        </div>
+        <div class="mask-clip">
+          <h2 class="project-title">Domain Coder</h2>
+        </div>
+        <div class="mask-clip">
+          <p class="project-desc">Specialized fine-tuning of DeepSeek Coder on Jinja templating syntax. Drastically enhanced syntax generation accuracy and suppressed hallucinations for automated corporate CMS workflows.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 2: Llama 2 Academic Tutor -->
+    <div class="project-slide" data-index="1" data-cursor="LLaMA 2">
+      <img class="slide-bg" src="images/bioinformatics.png" alt="Curriculum Grounded Assistant" loading="lazy">
+      <div class="slide-scrim"></div>
+      <div class="hud-layer" aria-hidden="true">
+        <div class="hud-box hud-code">
+          <span class="hud-tag">LLAMA 2 SYLLABUS GROUNDING</span>
+          <span class="hud-tag">CURRICULUM-CONSTRAINED REASONING</span>
+        </div>
+      </div>
+      <div class="slide-bottom">
+        <div class="mask-clip">
+          <div class="project-spec">Grounded Education // Course Outline Tuning</div>
+        </div>
+        <div class="mask-clip">
+          <h2 class="project-title">Tutor AI</h2>
+        </div>
+        <div class="mask-clip">
+          <p class="project-desc">Fine-tuned Meta’s LLaMA 2 on proprietary university course syllabi to provide students with a customized assistant answering complex conceptual questions strictly within curriculum scope.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 3: Pre-Op Assistant -->
+    <div class="project-slide" data-index="2" data-cursor="Healthcare">
+      <img class="slide-bg" src="images/predictive-ai.png" alt="Pre-Op Assistant" loading="lazy">
+      <div class="slide-scrim"></div>
+      <div class="hud-layer" aria-hidden="true">
+        <div class="hud-box hud-code">
+          <span class="hud-tag">GPT-4 CLINICAL GUARDRAILS</span>
+          <span class="hud-tag">SURGICAL PREPARATION PROTOCOLS</span>
+        </div>
+      </div>
+      <div class="slide-bottom">
+        <div class="mask-clip">
+          <div class="project-spec">Healthcare AI // Clinical Verification</div>
+        </div>
+        <div class="mask-clip">
+          <h2 class="project-title">Pre-Op AI</h2>
+        </div>
+        <div class="mask-clip">
+          <p class="project-desc">Conversational medical chatbot for surgical inquiries, powered by verified clinical guardrails to answer preparation guidelines, medication protocols, and patient questions safely.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SECTION 04: VIDEO ANALYTICS & PERCEPTION -->
+<section class="domain-section domain-carousel" id="perception" data-domain="perception">
+  <div class="slide-top">
+    <div class="domain-badge">
+      <span class="domain-number">04 // VIDEO ANALYTICS &amp; PERCEPTION</span>
+    </div>
+    <div class="carousel-controls">
+      <div class="carousel-tabs">
+        <button class="c-tab active magnetic" data-target="0">01 Vehicle Tracking</button>
+        <button class="c-tab magnetic" data-target="1">02 Stream Moderation</button>
+      </div>
+
+      <!-- AI Robot Loader Badge -->
+      <div class="ai-bot-loader magnetic" data-cursor="Auto Cycle" title="Auto-advance cycle • Hover or click to pause">
+        <div class="bot-icon-wrap">
+          <svg class="bot-ring" viewBox="0 0 36 36">
+            <circle class="bot-ring-bg" cx="18" cy="18" r="15"></circle>
+            <circle class="bot-ring-fill" cx="18" cy="18" r="15"></circle>
+          </svg>
+          <div class="bot-face">
+            <svg class="bot-head-svg" viewBox="0 0 24 24" fill="none">
+              <line x1="12" y1="2" x2="12" y2="5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></line>
+              <circle class="bot-antenna-dot" cx="12" cy="2" r="1.2" fill="var(--accent)"></circle>
+              <rect x="4" y="5" width="16" height="14" rx="4" stroke="currentColor" stroke-width="1.4" fill="rgba(6,9,16,0.92)"></rect>
+              <rect class="bot-visor" x="7" y="9" width="10" height="4" rx="2" fill="var(--accent)"></rect>
+              <line x1="8" y1="16" x2="16" y2="16" stroke="rgba(255,255,255,0.3)" stroke-width="1" stroke-linecap="round" stroke-dasharray="1 2"></line>
+            </svg>
+          </div>
+        </div>
+        <div class="bot-info">
+          <span class="bot-status-tag">SCANNING</span>
+          <span class="bot-timer-readout">01 / 02</span>
+        </div>
+      </div>
+
+      <div class="carousel-arrows">
+        <button class="arrow-btn prev-btn magnetic" aria-label="Previous">←</button>
+        <button class="arrow-btn next-btn magnetic" aria-label="Next">→</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="slides-container">
+
+    <!-- Slide 1: Vehicle Tracking & Attention Analytics -->
+    <div class="project-slide active" data-index="0" data-cursor="Fleet Video">
+      <img class="slide-bg" src="images/services/vehicle-detection.gif" alt="Real-time Vehicle Tracking" loading="lazy">
+      <div class="slide-scrim"></div>
+      <div class="hud-layer" aria-hidden="true">
+        <div class="hud-box hud-vehicle">
+          <span class="hud-tag">MULTI-CAMERA STREAM ANALYTICS</span>
+          <span class="hud-tag">VEHICLE IDENTIFICATION &amp; TRACKING</span>
+        </div>
+      </div>
+      <div class="slide-bottom">
+        <div class="mask-clip">
+          <div class="project-spec">Multi-Camera Streams // Behavior Tracking</div>
+        </div>
+        <div class="mask-clip">
+          <h2 class="project-title">Fleet Vision</h2>
+        </div>
+        <div class="mask-clip">
+          <p class="project-desc">Multi-camera deployment providing vehicle identification, workplace attentiveness detection, and behavior anomaly tracking from live security camera streams.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 2: Real-time Video Stream Moderation -->
+    <div class="project-slide" data-index="1" data-cursor="Blur Engine">
+      <img class="slide-bg" src="images/hero-bg.png" alt="Video Stream Moderation" loading="lazy">
+      <div class="slide-scrim"></div>
+      <div class="hud-layer" aria-hidden="true">
+        <div class="hud-box hud-vehicle">
+          <span class="hud-tag">DYNAMIC GAUSSIAN BLURRING</span>
+          <span class="hud-tag">REAL-TIME SENSITIVE REGION ISOLATION</span>
+        </div>
+      </div>
+      <div class="slide-bottom">
+        <div class="mask-clip">
+          <div class="project-spec">Live Stream Trust &amp; Safety // Edge Moderation</div>
+        </div>
+        <div class="mask-clip">
+          <h2 class="project-title">StreamBlur</h2>
+        </div>
+        <div class="mask-clip">
+          <p class="project-desc">Real-time video content moderation engine. Automatically detects sensitive anatomical regions across incoming video frames and applies dynamic Gaussian blurring with zero stream interruption.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Partner Logo Marquee -->
+<section class="partners-section">
+  <div class="partners-header">Trusted By Teams &amp; Partners Worldwide</div>
+  <div class="marquee" aria-hidden="true">
+    <img class="partner-logo" src="images/partners/avionai-logo.png" alt="Avion AI">
+    <img class="partner-logo" src="images/partners/cmc-logo.png" alt="CMC">
+    <img class="partner-logo" src="images/partners/densefusion-logo.png" alt="DenseFusion">
+    <img class="partner-logo" src="images/partners/gellf-tech-logo.png" alt="Gellf Tech">
+    <img class="partner-logo" src="images/partners/importio-logo.png" alt="Import.io">
+    <img class="partner-logo" src="images/partners/kalambot-logo.png" alt="Kalambot">
+    <img class="partner-logo" src="images/partners/nust-logo.png" alt="NUST">
+    <img class="partner-logo" src="images/partners/sdnd-co-logo.png" alt="SDND">
+    <img class="partner-logo" src="images/partners/thesolanalabs-logo.png" alt="Solana Labs">
+    <img class="partner-logo" src="images/partners/wallgram-logo.png" alt="Wallgram">
+    <!-- Duplicate for infinite seamless scroll -->
+    <img class="partner-logo" src="images/partners/avionai-logo.png" alt="Avion AI">
+    <img class="partner-logo" src="images/partners/cmc-logo.png" alt="CMC">
+    <img class="partner-logo" src="images/partners/densefusion-logo.png" alt="DenseFusion">
+    <img class="partner-logo" src="images/partners/gellf-tech-logo.png" alt="Gellf Tech">
+    <img class="partner-logo" src="images/partners/importio-logo.png" alt="Import.io">
+    <img class="partner-logo" src="images/partners/kalambot-logo.png" alt="Kalambot">
+    <img class="partner-logo" src="images/partners/nust-logo.png" alt="NUST">
+    <img class="partner-logo" src="images/partners/sdnd-co-logo.png" alt="SDND">
+    <img class="partner-logo" src="images/partners/thesolanalabs-logo.png" alt="Solana Labs">
+    <img class="partner-logo" src="images/partners/wallgram-logo.png" alt="Wallgram">
+  </div>
+</section>
+
+<!-- Direct Contact Section (Robotic Precision) -->
+<section class="contact" id="contact">
+  <div class="contact-aurora"></div>
+  <div class="contact-inner">
+    <span class="contact-label rv">INITIATE DIRECT TRANSMISSION</span>
+    <h2 class="rv">Have an ambitious challenge?<br>Let's build it.</h2>
+    <p class="contact-sub rv">Direct neural link to founder &amp; senior AI engineering team</p>
+    <div class="contact-terminal rv">
+      <div class="terminal-header">
+        <span>CHANNEL // COMMS PROTOCOL</span>
+        <span class="terminal-status"><span class="terminal-status-dot"></span>STANDBY READY</span>
+      </div>
+      <div class="email-box">
+        <a class="contact-link magnetic" href="mailto:faisal@stellolabs.com" data-cursor="Send Email">
+          <span>faisal@stellolabs.com</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+        </a>
+        <button class="copy-btn magnetic" id="copy-btn" type="button" aria-label="Copy email address to clipboard" data-cursor="Copy">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span id="copy-text">Copy Address</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <span>© <script>document.write(new Date().getFullYear())</script> StelloLabs · All rights reserved</span>
+  <a href="https://www.linkedin.com/company/stellolabs" target="_blank" rel="noopener" class="magnetic" data-cursor="LinkedIn">LinkedIn ↗</a>
+</footer>
+
+<script>
+// Reveal on scroll
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+// Custom Cursor & Magnetic Pill
+const cursor = document.getElementById('cursor');
+const pill = document.getElementById('cursor-pill');
+let mouseX = -100, mouseY = -100, curX = -100, curY = -100;
+
+window.addEventListener('mousemove', e => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+});
+
+function renderCursor() {
+  curX += (mouseX - curX) * 0.22;
+  curY += (mouseY - curY) * 0.22;
+  cursor.style.transform = `translate(${curX}px, ${curY}px) translate(-50%, -50%)`;
+  pill.style.transform = `translate(${curX}px, ${curY}px) translate(-50%, -50%) ${pill.classList.contains('active') ? 'scale(1)' : 'scale(0)'}`;
+  requestAnimationFrame(renderCursor);
+}
+requestAnimationFrame(renderCursor);
+
+function bindCursorPills() {
+  document.querySelectorAll('[data-cursor]').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      const text = el.getAttribute('data-cursor');
+      if (text) {
+        pill.textContent = text;
+        pill.classList.add('active');
+        cursor.style.opacity = '0';
+      }
+    });
+    el.addEventListener('mouseleave', () => {
+      pill.classList.remove('active');
+      cursor.style.opacity = '1';
+    });
+  });
+}
+bindCursorPills();
+
+// FEATURE 7: MAGNETIC BUTTONS (Nav links, logo, buttons, email)
+document.querySelectorAll('.magnetic').forEach(el => {
+  el.addEventListener('mousemove', e => {
+    const rect = el.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const dx = e.clientX - cx;
+    const dy = e.clientY - cy;
+    const strength = el.classList.contains('contact-link') ? 0.35 : 0.22;
+    el.style.transform = `translate(${dx * strength}px, ${dy * strength}px)`;
+    el.style.transition = 'transform 0.12s ease-out';
+  });
+  el.addEventListener('mouseleave', () => {
+    el.style.transform = 'translate(0px, 0px)';
+    el.style.transition = 'transform 0.45s cubic-bezier(0.16, 1, 0.3, 1)';
+  });
+});
+
+// FEATURE 8: CONSTELLATION LOGO INTRO ANIMATION & STARFIELD
+const canvas = document.getElementById('stars');
+const ctx = canvas.getContext('2d');
+const introMark = document.getElementById('intro-mark');
+const mainHeader = document.getElementById('main-header');
+let W, H, particles = [], pointer = { x: -9999, y: -9999 };
+let introStartTime = performance.now();
+let introPhase = 'assemble'; // 'assemble' -> 'burst' -> 'ambient'
+
+// Stello Constellation star target geometry
+const logoOffsets = [
+  { x: 0, y: -80 }, { x: 0, y: 80 }, { x: -80, y: 0 }, { x: 80, y: 0 },
+  { x: 0, y: -45 }, { x: 0, y: 45 }, { x: -45, y: 0 }, { x: 45, y: 0 },
+  { x: -30, y: -30 }, { x: 30, y: -30 }, { x: -30, y: 30 }, { x: 30, y: 30 },
+  { x: -16, y: -16 }, { x: 16, y: -16 }, { x: -16, y: 16 }, { x: 16, y: 16 },
+  { x: 0, y: 0 }
+];
+
+function resizeCanvas() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  W = canvas.width = canvas.offsetWidth * dpr;
+  H = canvas.height = canvas.offsetHeight * dpr;
+  const count = Math.min(110, Math.floor(canvas.offsetWidth / 13));
+  particles = Array.from({ length: count }, (_, i) => {
+    const isTarget = i < logoOffsets.length;
+    return {
+      x: isTarget ? W / 2 + (Math.random() - 0.5) * 600 * dpr : Math.random() * W,
+      y: isTarget ? H / 2 + (Math.random() - 0.5) * 600 * dpr : Math.random() * H,
+      vx: (Math.random() - 0.5) * 0.3 * dpr,
+      vy: (Math.random() - 0.5) * 0.3 * dpr,
+      r: (Math.random() * 1.2 + 0.6) * dpr,
+      alpha: Math.random() * 0.6 + 0.4,
+      targetX: isTarget ? W / 2 + logoOffsets[i].x * dpr : null,
+      targetY: isTarget ? H / 2 + logoOffsets[i].y * dpr : null
+    };
+  });
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+window.addEventListener('mousemove', e => {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const rect = canvas.getBoundingClientRect();
+  pointer.x = (e.clientX - rect.left) * dpr;
+  pointer.y = (e.clientY - rect.top) * dpr;
+});
+
+// Trigger intro emblem label
+setTimeout(() => {
+  introMark.classList.add('show');
+}, 200);
+
+(function animateStars(now) {
+  ctx.clearRect(0, 0, W, H);
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const elapsed = now - introStartTime;
+  const linkDist = 130 * dpr;
+
+  if (elapsed < 1600) {
+    // Phase 1: Stars pull into Stello Constellation star
+    const t = Math.min(1, elapsed / 1300);
+    const easeT = 0.08;
+    particles.forEach(p => {
+      if (p.targetX !== null) {
+        p.x += (p.targetX - p.x) * easeT;
+        p.y += (p.targetY - p.y) * easeT;
+      } else {
+        p.x += p.vx * 0.5;
+        p.y += p.vy * 0.5;
+      }
+    });
+  } else if (elapsed >= 1600 && introPhase === 'assemble') {
+    // Phase 2: Burst outward into ambient cosmos
+    introPhase = 'burst';
+    introMark.classList.remove('show');
+    introMark.classList.add('hide');
+    mainHeader.classList.add('ready');
+
+    particles.forEach(p => {
+      const angle = Math.atan2(p.y - H / 2, p.x - W / 2);
+      const speed = (Math.random() * 4 + 2) * dpr;
+      p.vx = Math.cos(angle) * speed;
+      p.vy = Math.sin(angle) * speed;
+    });
+
+    // Trigger hero masked titles reveal
+    document.querySelectorAll('.hero .mask-clip > *').forEach((el, idx) => {
+      setTimeout(() => {
+        el.style.transform = 'translateY(0%)';
+        el.style.opacity = '1';
+      }, idx * 160);
+    });
+  } else {
+    // Phase 3: Ambient space drifting with dampening on burst speed
+    particles.forEach(p => {
+      p.vx *= 0.985;
+      p.vy *= 0.985;
+      if (Math.abs(p.vx) < 0.25 * dpr) p.vx = (Math.random() - 0.5) * 0.3 * dpr;
+      if (Math.abs(p.vy) < 0.25 * dpr) p.vy = (Math.random() - 0.5) * 0.3 * dpr;
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.x < 0 || p.x > W) p.vx *= -1;
+      if (p.y < 0 || p.y > H) p.vy *= -1;
+    });
+  }
+
+  // Draw points & constellation lines
+  const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+  for (let i = 0; i < particles.length; i++) {
+    const p = particles[i];
+    ctx.fillStyle = isLight ? `rgba(18, 28, 50, ${p.alpha * 0.45})` : `rgba(255, 255, 255, ${p.alpha})`;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fill();
+
+    for (let j = i + 1; j < particles.length; j++) {
+      const q = particles[j];
+      const dist = Math.hypot(p.x - q.x, p.y - q.y);
+      if (dist < linkDist) {
+        ctx.strokeStyle = isLight
+          ? `rgba(37, 99, 235, ${(1 - dist / linkDist) * 0.22})`
+          : `rgba(130, 180, 255, ${(1 - dist / linkDist) * 0.28})`;
+        ctx.lineWidth = 0.6 * dpr;
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(q.x, q.y);
+        ctx.stroke();
+      }
+    }
+
+    const mDist = Math.hypot(p.x - pointer.x, p.y - pointer.y);
+    if (mDist < linkDist * 1.5) {
+      ctx.strokeStyle = isLight
+        ? `rgba(37, 99, 235, ${(1 - mDist / (linkDist * 1.5)) * 0.55})`
+        : `rgba(106, 168, 255, ${(1 - mDist / (linkDist * 1.5)) * 0.65})`;
+      ctx.lineWidth = 0.8 * dpr;
+      ctx.beginPath();
+      ctx.moveTo(p.x, p.y);
+      ctx.lineTo(pointer.x, pointer.y);
+      ctx.stroke();
+    }
+  }
+
+  requestAnimationFrame(animateStars);
+})(performance.now());
+
+// FEATURE 5 & 6: CAROUSEL WITH AI ROBOT LOADER, MASKED REVEALS, AND SWIPE/DRAG
+document.querySelectorAll('.domain-carousel').forEach(section => {
+  const slides = section.querySelectorAll('.project-slide');
+  const container = section.querySelector('.slides-container');
+  const botRing = section.querySelector('.bot-ring-fill');
+  const botStatus = section.querySelector('.bot-status-tag');
+  const botTimer = section.querySelector('.bot-timer-readout');
+  const botFace = section.querySelector('.bot-face');
+  const botLoader = section.querySelector('.ai-bot-loader');
+  const total = slides.length;
+  let currentIdx = 0;
+  let isHovered = false;
+  let isManualPaused = false;
+  let timerStart = performance.now();
+  const slideDuration = 6000; // 6s per slide
+  const circumference = 94.25;
+
+  function goToSlide(targetIdx) {
+    if (targetIdx < 0) targetIdx = total - 1;
+    if (targetIdx >= total) targetIdx = 0;
+    currentIdx = targetIdx;
+
+    slides.forEach((slide, idx) => {
+      slide.classList.toggle('active', idx === currentIdx);
+    });
+
+    // Update tab pills
+    section.querySelectorAll('.c-tab').forEach(tab => {
+      const tabTarget = parseInt(tab.getAttribute('data-target'), 10);
+      tab.classList.toggle('active', tabTarget === currentIdx);
+    });
+
+    // Update bot timer readout
+    if (botTimer) {
+      botTimer.textContent = `0${currentIdx + 1} / 0${total}`;
+    }
+
+    // Micro nod on robot face
+    if (botFace) {
+      botFace.style.transform = 'scale(1.2) rotate(4deg)';
+      setTimeout(() => {
+        botFace.style.transform = 'scale(1) rotate(0deg)';
+      }, 250);
+    }
+
+    // Reset auto-advance timer
+    timerStart = performance.now();
+    if (botRing) botRing.style.strokeDashoffset = circumference;
+  }
+
+  // Auto-advance loop with robot circular progress
+  function autoLoop(now) {
+    const isPaused = isHovered || isManualPaused;
+    if (!isPaused) {
+      const elapsed = now - timerStart;
+      const pct = Math.min(100, (elapsed / slideDuration) * 100);
+      if (botRing) {
+        const offset = circumference * (1 - pct / 100);
+        botRing.style.strokeDashoffset = offset;
+      }
+      if (botStatus) botStatus.textContent = 'SCANNING';
+      if (botLoader) botLoader.classList.remove('paused');
+
+      if (elapsed >= slideDuration) {
+        goToSlide(currentIdx + 1);
+      }
+    } else {
+      timerStart = now - ((circumference - parseFloat(botRing ? botRing.style.strokeDashoffset || circumference : circumference)) / circumference) * slideDuration;
+      if (botStatus) botStatus.textContent = 'PAUSED ⏸';
+      if (botLoader) botLoader.classList.add('paused');
+    }
+    requestAnimationFrame(autoLoop);
+  }
+  requestAnimationFrame(autoLoop);
+
+  // Pause on hover
+  section.addEventListener('mouseenter', () => { isHovered = true; });
+  section.addEventListener('mouseleave', () => { isHovered = false; });
+
+  // Toggle pause on clicking the robot loader
+  if (botLoader) {
+    botLoader.addEventListener('click', e => {
+      e.stopPropagation();
+      isManualPaused = !isManualPaused;
+      if (botStatus) botStatus.textContent = isManualPaused ? 'PAUSED ⏸' : 'SCANNING';
+      botLoader.classList.toggle('paused', isManualPaused);
+    });
+  }
+
+  // Tab & Arrow navigation
+  section.addEventListener('click', e => {
+    const tab = e.target.closest('.c-tab');
+    if (tab) {
+      const target = parseInt(tab.getAttribute('data-target'), 10);
+      if (!isNaN(target)) goToSlide(target);
+      return;
+    }
+    const prev = e.target.closest('.prev-btn');
+    if (prev) {
+      goToSlide(currentIdx - 1);
+      return;
+    }
+    const next = e.target.closest('.next-btn');
+    if (next) {
+      goToSlide(currentIdx + 1);
+      return;
+    }
+  });
+
+  // Touch Swipe & Mouse Drag
+  let startX = 0, currentX = 0, isDragging = false;
+  container.addEventListener('pointerdown', e => {
+    startX = e.clientX;
+    currentX = e.clientX;
+    isDragging = true;
+    container.classList.add('dragging');
+  });
+
+  window.addEventListener('pointermove', e => {
+    if (!isDragging) return;
+    currentX = e.clientX;
+  });
+
+  window.addEventListener('pointerup', () => {
+    if (!isDragging) return;
+    isDragging = false;
+    container.classList.remove('dragging');
+    const diff = currentX - startX;
+    if (Math.abs(diff) > 45) {
+      if (diff < 0) {
+        goToSlide(currentIdx + 1);
+      } else {
+        goToSlide(currentIdx - 1);
+      }
+    }
+  });
+});
+
+// Copy Email Feature
+const copyBtn = document.getElementById('copy-btn');
+const copyText = document.getElementById('copy-text');
+copyBtn.addEventListener('click', () => {
+  navigator.clipboard.writeText('faisal@stellolabs.com').then(() => {
+    copyBtn.classList.add('copied');
+    copyText.textContent = 'Copied to clipboard ✓';
+    setTimeout(() => {
+      copyBtn.classList.remove('copied');
+      copyText.textContent = 'Copy Address';
+    }, 2500);
+  });
+});
+
+// Theme Toggle & Mode Persistence
+const themeToggle = document.getElementById('theme-toggle');
+if (themeToggle) {
+  function updateThemeUI() {
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    const label = isLight ? 'Switch to dark theme' : 'Switch to light theme';
+    themeToggle.setAttribute('aria-label', label);
+    themeToggle.setAttribute('title', label);
+  }
+  updateThemeUI();
+
+  themeToggle.addEventListener('click', () => {
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    if (isLight) {
+      document.documentElement.removeAttribute('data-theme');
+      try { localStorage.setItem('stello-theme', 'dark'); } catch(e) {}
+    } else {
+      document.documentElement.setAttribute('data-theme', 'light');
+      try { localStorage.setItem('stello-theme', 'light'); } catch(e) {}
+    }
+    updateThemeUI();
+  });
+}
+</script>
+
+<!-- Lenis Smooth Scroll Engine -->
+<script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+<script>
+let lenisInstance = null;
+if (typeof Lenis !== 'undefined') {
+  lenisInstance = new Lenis({
+    duration: 1.15,
+    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    smoothWheel: true,
+    wheelMultiplier: 1.0,
+    touchMultiplier: 1.2,
+    infinite: false,
+  });
+
+  function raf(time) {
+    lenisInstance.raf(time);
+    requestAnimationFrame(raf);
+  }
+  requestAnimationFrame(raf);
+}
+
+// Smooth anchor gliding
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', e => {
+    const href = link.getAttribute('href');
+    if (!href || href === '#') return;
+    const target = document.querySelector(href);
+    if (target) {
+      e.preventDefault();
+      if (lenisInstance) {
+        lenisInstance.scrollTo(target, { duration: 1.2, offset: 0 });
+      } else {
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  });
+});
+
+// Subtle background optical parallax
+const slideBgs = document.querySelectorAll('.slide-bg');
+function updateParallax() {
+  const vh = window.innerHeight;
+  slideBgs.forEach(bg => {
+    const section = bg.closest('.domain-section');
+    if (!section) return;
+    const rect = section.getBoundingClientRect();
+    if (rect.bottom > 0 && rect.top < vh) {
+      const progress = (rect.top / vh) * -30;
+      bg.style.transform = `translateY(${progress}px) scale(1.03)`;
+    }
+  });
+}
+window.addEventListener('scroll', updateParallax, { passive: true });
+if (lenisInstance) {
+  lenisInstance.on('scroll', updateParallax);
+}
+</script>
+</body>
+</html>

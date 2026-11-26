@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StelloLabs — Ultra-Minimalist Brand Identity</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Orbitron:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-base: #06080D;
+            --bg-card: #0B0F19;
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --border-glow: rgba(0, 240, 255, 0.5);
+            --cyan-bright: #00F0FF;
+            --text-primary: #F8FAFC;
+            --text-secondary: #94A3B8;
+            --font-robotic: 'Orbitron', sans-serif;
+            --font-tech: 'Chakra Petch', sans-serif;
+            --font-sans: 'Plus Jakarta Sans', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            padding: 40px 20px 80px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .badge {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--cyan-bright);
+            background: rgba(0, 240, 255, 0.1);
+            border: 1px solid rgba(0, 240, 255, 0.35);
+            padding: 4px 14px;
+            border-radius: 9999px;
+            margin-bottom: 16px;
+        }
+
+        .title {
+            font-family: var(--font-robotic);
+            font-size: clamp(28px, 4.5vw, 42px);
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #FFF 20%, #00F0FF 80%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            color: var(--text-secondary);
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .back-nav {
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-family: var(--font-tech);
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            transition: color 0.2s;
+        }
+        .back-link:hover { color: var(--cyan-bright); }
+
+        /* Legacy Comparison Banner */
+        .comparison-strip {
+            background: rgba(11, 15, 25, 0.8);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 18px 24px;
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .current-logo-box {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .current-logo-img {
+            width: 48px;
+            height: 48px;
+            background: #FFF;
+            border-radius: 10px;
+            padding: 4px;
+            object-fit: contain;
+        }
+
+        /* 4 Logos Grid */
+        .logos-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 28px;
+            margin-bottom: 60px;
+        }
+
+        @media (max-width: 860px) {
+            .logos-grid { grid-template-columns: 1fr; }
+        }
+
+        .logo-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 26px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .logo-card:hover {
+            border-color: var(--border-glow);
+            transform: translateY(-3px);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.8), 0 0 25px rgba(0, 240, 255, 0.12);
+        }
+
+        .card-header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .concept-tag {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--cyan-bright);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .preview-canvas {
+            width: 100%;
+            height: 280px;
+            background: #020408;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .preview-canvas img {
+            width: 220px;
+            height: 220px;
+            object-fit: contain;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .logo-card:hover .preview-canvas img {
+            transform: scale(1.04);
+        }
+
+        .concept-title {
+            font-family: var(--font-tech);
+            font-size: 21px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: #FFF;
+            margin-bottom: 8px;
+        }
+
+        .concept-desc {
+            font-size: 13.5px;
+            color: var(--text-secondary);
+            margin-bottom: 18px;
+            line-height: 1.55;
+        }
+
+        /* Scales Row */
+        .scales-row {
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            margin-bottom: 20px;
+        }
+
+        .scale-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .scale-label {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: var(--text-secondary);
+        }
+
+        .scale-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #06080D;
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .scale-box img {
+            object-fit: contain;
+        }
+
+        .btn-apply-logo {
+            background: linear-gradient(135deg, #0284C7, #4F46E5);
+            color: #FFF;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 8px;
+            padding: 12px 20px;
+            font-family: var(--font-tech);
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+            width: 100%;
+        }
+
+        .btn-apply-logo:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 18px rgba(0, 240, 255, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <div class="back-nav">
+            <a href="index.html" class="back-link">
+                <span>← Back to StelloLabs Website</span>
+            </a>
+            <span style="font-family: var(--font-mono); font-size: 11px; color: var(--text-secondary);">
+                Active Server: Port 8000
+            </span>
+        </div>
+
+        <header class="header">
+            <div class="badge">TIER-1 DEEP TECH BRAND IDENTITY</div>
+            <h1 class="title">Ultra-Minimalist Logo Options</h1>
+            <p class="subtitle">
+                Zero complex 3D renders, zero busy circuits, zero clutter. Pure mathematical geometry designed to scale from a 16px browser favicon to high-res hardware badges.
+            </p>
+        </header>
+
+        <!-- Legacy Comparison Banner -->
+        <div class="comparison-strip">
+            <div class="current-logo-box">
+                <img src="logo.png" alt="Current Logo" class="current-logo-img">
+                <div>
+                    <div style="font-family: var(--font-mono); font-size: 11px; color: var(--text-secondary);">LEGACY CLIP-ART LOGO</div>
+                    <div style="font-weight: 700; font-size: 14px;">Original 185x158 mark (low-res, busy 3-star swoosh)</div>
+                </div>
+            </div>
+            <div style="font-family: var(--font-mono); font-size: 11px; color: var(--cyan-bright); font-weight: 600;">
+                REPLACING WITH ULTRA-MINIMAL MARK ↓
+            </div>
+        </div>
+
+        <!-- 4 Ultra Minimalist Logos Grid -->
+        <div class="logos-grid">
+
+            <!-- Concept A -->
+            <div class="logo-card">
+                <div class="card-header-row">
+                    <span class="concept-tag">[OPTION A] THE QUANTUM SPARK</span>
+                    <span style="color: #10B981; font-family: var(--font-mono); font-size: 11px;">● PURE VECTOR</span>
+                </div>
+                <div class="preview-canvas">
+                    <img src="images/logos/minimal-1-quantum-star.jpg" alt="Option A - The Quantum Spark">
+                </div>
+                <h3 class="concept-title">Option A: The Quantum Spark</h3>
+                <p class="concept-desc">
+                    Pure geometric 4-pointed celestial star in solid electric cyan on obsidian dark. Ultra-clean, razor-sharp, zero clutter. Like Anthropic or Vercel, it scales down effortlessly to 16×16.
+                </p>
+                <div class="scales-row">
+                    <div class="scale-item">
+                        <div class="scale-box" style="width: 28px; height: 28px;"><img src="images/logos/minimal-1-quantum-star.jpg" style="width: 24px; height: 24px;"></div>
+                        <span class="scale-label">Favicon 16/32</span>
+                    </div>
+                    <div class="scale-item">
+                        <div class="scale-box" style="width: 48px; height: 48px;"><img src="images/logos/minimal-1-quantum-star.jpg" style="width: 42px; height: 42px;"></div>
+                        <span class="scale-label">Navbar 48px</span>
+                    </div>
+                    <div class="scale-item">
+                        <div class="scale-box" style="width: 64px; height: 64px;"><img src="images/logos/minimal-1-quantum-star.jpg" style="width: 58px; height: 58px;"></div>
+                        <span class="scale-label">App Icon 64px</span>
+                    </div>
+                </div>
+                <button class="btn-apply-logo" onclick="setLogo('images/logos/minimal-1-quantum-star.jpg', 'Option A: The Quantum Spark')">
+                    Set Option A as Website Logo
+                </button>
+            </div>
+
+            <!-- Concept B -->
+            <div class="logo-card">
+                <div class="card-header-row">
+                    <span class="concept-tag">[OPTION B] THE LINEAR S-STAR</span>
+                    <span style="color: var(--cyan-bright); font-family: var(--font-mono); font-size: 11px;">● MONOGRAM</span>
+                </div>
+                <div class="preview-canvas">
+                    <img src="images/logos/minimal-2-s-star.jpg" alt="Option B - Linear S-Star">
+                </div>
+                <h3 class="concept-title">Option B: The Linear S-Star</h3>
+                <p class="concept-desc">
+                    Swiss-style geometric polygon ribbons forming an abstract modern 'S' with a sharp 4-pointed star in the central negative space. Clean cyan and white contrast.
+                </p>
+                <div class="scales-row">
+                    <div class="scale-item">
+                        <div class="scale-box" style="width: 28px; height: 28px;"><img src="images/logos/minimal-2-s-star.jpg" style="width: 24px; height: 24px;"></div>
+                        <span class="scale-label">Favicon 16/32</span>
+                    </div>
+                    <div class="scale-item">
+                        <div class="scale-box" style="width: 48px; height: 48px;"><img src="images/logos/minimal-2-s-star.jpg" style="width: 42px; height: 42px;"></div>
+                        <span class="scale-label">Navbar 48px</span>
+                    </div>
+                    <div class="scale-item">
+                        <div class="scale-box" style="width: 64px; height: 64px;"><img src="images/logos/minimal-2-s-star.jpg" style="width: 58px; height: 58px;"></div>
+                        <span class="scale-label">App Icon 64px</span>
+                    </div>
+                </div>
+                <button class="btn-apply-logo" onclick="setLogo('images/logos/minimal-2-s-star.jpg', 'Option B: The Linear S-Star')">
+                    Set Option B as Website Logo
+                </button>
+            </div>
+
+            <!-- Concept C -->
+            <div class="logo-card">
+                <div class="card-header-row">
+                    <span class="concept-tag">[OPTION C] TRI-STAR CONSTELLATION</span>
+                    <span style="color: #10B981; font-family: var(--font-mono); font-size: 11px;">● HERITAGE EVOLUTION</span>
+                </div>
+                <div class="preview-canvas">
+                    <img src="images/logos/minimal-3-tristar-spark.jpg" alt="Option C - Tri-Star Constellation">
+                </div>
+                <h3 class="concept-title">Option C: Tri-Star Constellation</h3>
+                <p class="concept-desc">
+                    Direct minimalist evolution of your original 3-star brand heritage. Stripped of all 90s clip-art clutter into three flat, razor-sharp geometric stars (one primary white, two cyan sparks).
+                </p>
+                <div class="scales-row">
+                    <div class="scale-item">
+                        <div class="scale-box" style="width: 28px; height: 28px;"><img src="images/logos/minimal-3-tristar-spark.jpg" style="width: 24px; height: 24px;"></div>
+                        <span class="scale-label">Favicon 16/32</span>
+                    </div>
+                    <div class="scale-item">
+                        <div class="scale-box" style="width: 48px; height: 48px;"><img src="images/logos/minimal-3-tristar-spark.jpg" style="width: 42px; height: 42px;"></div>
+                        <span class="scale-label">Navbar 48px</span>
+                    </div>
+                    <div class="scale-item">
+                        <div class="scale-box" style="width: 64px; height: 64px;"><img src="images/logos/minimal-3-tristar-spark.jpg" style="width: 58px; height: 58px;"></div>
+                        <span class="scale-label">App Icon 64px</span>
+                    </div>
+                </div>
+                <button class="btn-apply-logo" onclick="setLogo('images/logos/minimal-3-tristar-spark.jpg', 'Option C: Tri-Star Constellation')">
+                    Set Option C as Website Logo
+                </button>
+            </div>
+
+            <!-- Concept D -->
+            <div class="logo-card">
+                <div class="card-header-row">
+                    <span class="concept-tag">[OPTION D] ISOMETRIC HEX-S</span>
+                    <span style="color: var(--cyan-bright); font-family: var(--font-mono); font-size: 11px;">● DEEP TECH</span>
+                </div>
+                <div class="preview-canvas">
+                    <img src="images/logos/minimal-4-geometric-nexus.jpg" alt="Option D - Isometric Hex-S">
+                </div>
+                <h3 class="concept-title">Option D: Isometric Hex-S</h3>
+                <p class="concept-desc">
+                    A clean monoline geometric wireframe cube forming an angular 'S' surrounding an inner star in electric cyan. Precise, structured, and mathematical.
+                </p>
+                <div class="scales-row">
+                    <div class="scale-item">
+                        <div class="scale-box" style="width: 28px; height: 28px;"><img src="images/logos/minimal-4-geometric-nexus.jpg" style="width: 24px; height: 24px;"></div>
+                        <span class="scale-label">Favicon 16/32</span>
+                    </div>
+                    <div class="scale-item">
+                        <div class="scale-box" style="width: 48px; height: 48px;"><img src="images/logos/minimal-4-geometric-nexus.jpg" style="width: 42px; height: 42px;"></div>
+                        <span class="scale-label">Navbar 48px</span>
+                    </div>
+                    <div class="scale-item">
+                        <div class="scale-box" style="width: 64px; height: 64px;"><img src="images/logos/minimal-4-geometric-nexus.jpg" style="width: 58px; height: 58px;"></div>
+                        <span class="scale-label">App Icon 64px</span>
+                    </div>
+                </div>
+                <button class="btn-apply-logo" onclick="setLogo('images/logos/minimal-4-geometric-nexus.jpg', 'Option D: Isometric Hex-S')">
+                    Set Option D as Website Logo
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        function setLogo(imagePath, name) {
+            alert(`Selected ${name}!\nTell the AI assistant to set Option ${name.charAt(7)} as the active logo.`);
+        }
+    </script>
+</body>
+</html>
