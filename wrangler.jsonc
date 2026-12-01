@@ -1,0 +1,12 @@
+{
+  "name": "stellolabs-website",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "stellolabs.com/*", "zone_name": "stellolabs.com" },
+    { "pattern": "www.stellolabs.com/*", "zone_name": "stellolabs.com" }
+  ],
+  "assets": {
+    "directory": "./.cloudflare-site"
+  }
+}

@@ -12,9 +12,7 @@
 <script>
 (function(){
   try {
-    const s = localStorage.getItem('stello-theme');
-    const p = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-    if (s === 'light' || (!s && p)) {
+    if (localStorage.getItem('stello-theme') === 'light') {
       document.documentElement.setAttribute('data-theme', 'light');
     }
   } catch(e) {}
